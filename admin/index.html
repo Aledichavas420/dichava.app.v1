@@ -1348,7 +1348,7 @@ async function carregarInscricoes(){
 function renderInscricoes(){
   const c=document.getElementById('insc-lista');
   if(!_INSCR.length){ c.innerHTML='<div style="padding:8px;color:var(--txm)">Nenhuma inscrição ainda. Cole as respostas do Forms acima.</div>'; return; }
-  c.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0 8px;flex-wrap:wrap"><label style="font-size:12.5px;color:var(--txs);display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" onclick="inscSelAll(this.checked)"> Selecionar todos ('+_INSCR.length+')</label><button class="btn dg sm" onclick="inscApagarSel()">🗑 Apagar selecionados</button></div>'
+  c.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0 8px;flex-wrap:wrap"><label style="font-size:12.5px;color:var(--txs);display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" onclick="inscSelAll(this.checked)"> Selecionar todos ('+_INSCR.length+')</label><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" onclick="inscEmailSel()">✉️ E-mail aos selecionados</button><button class="btn dg sm" onclick="inscApagarSel()">🗑 Apagar selecionados</button></span></div>'
     +_INSCR.map(function(p){
     const tel=(p.telefone||'').replace(/\D/g,''); const num=tel?(tel.length<=11?('55'+tel):tel):'';
     const pn=p.nome?String(p.nome).trim().split(/\s+/)[0]:'';
@@ -1383,6 +1383,24 @@ async function inscEmail(id){
   }catch(e){ toast('Falhou: '+(e.message||''),5000); }
 }
 function inscSelAll(on){ document.querySelectorAll('#insc-lista .insc-chk').forEach(function(c){ c.checked=on; }); }
+async function inscEmailSel(){
+  const ids=[].slice.call(document.querySelectorAll('#insc-lista .insc-chk:checked')).map(function(c){ return c.value; });
+  const alvos=_INSCR.filter(function(p){ return ids.indexOf(p.id)>=0 && p.email; });
+  if(!alvos.length){ toast('Selecione inscrições que tenham e-mail.'); return; }
+  if(!confirm('Enviar e-mail de confirmação para '+alvos.length+' inscrito(s)?')) return;
+  let ok=0, fail=0; toast('Enviando '+alvos.length+'…');
+  for(const p of alvos){
+    try{
+      const {error}=await SB.functions.invoke('inscricao-email',{body:{to:p.email,nome:p.nome,roda:p.evento||'',quando:p.quando||'',grupo:GRUPO_WA}});
+      if(error) throw error;
+      await SB.from('inscricoes').update({email_em:new Date().toISOString()}).eq('id',p.id);
+      const r=_INSCR.find(function(x){ return x.id===p.id; }); if(r)r.email_em=new Date().toISOString();
+      ok++;
+    }catch(e){ fail++; }
+  }
+  renderInscricoes();
+  toast('✉️ '+ok+' enviado(s)'+(fail?(' · '+fail+' falhou'):''), fail?4000:2600);
+}
 async function inscApagarSel(){
   const ids=[].slice.call(document.querySelectorAll('#insc-lista .insc-chk:checked')).map(function(c){ return c.value; });
   if(!ids.length){ toast('Selecione ao menos uma inscrição.'); return; }
