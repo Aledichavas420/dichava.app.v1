@@ -12,11 +12,17 @@ create table if not exists public.inscricoes (
   nome       text        not null,
   email      text,
   telefone   text,
+  evento     text,          -- título da roda de conversa
+  quando     text,          -- ex: "02/12 às 19h"
   obs        text,
   criado_em  timestamptz not null default now(),
   grupo_em   timestamptz,   -- quando o link do grupo foi enviado
   email_em   timestamptz    -- quando a confirmação por e-mail foi enviada
 );
+
+-- se a tabela já existia sem essas colunas:
+alter table public.inscricoes add column if not exists evento text;
+alter table public.inscricoes add column if not exists quando text;
 
 alter table public.inscricoes enable row level security;
 

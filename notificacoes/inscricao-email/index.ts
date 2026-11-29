@@ -69,14 +69,16 @@ const shell = (label: string, inner: string) =>
      </div>
    </div></body></html>`;
 
-function corpo(nome: string, grupo: string) {
+function corpo(nome: string, roda: string, quando: string, grupo: string) {
   const primeiro = (nome || "").trim().split(/\s+/)[0] || "";
   const ola = primeiro ? `Olá, ${esc(primeiro)}!` : "Olá!";
   const P = (t: string) => `<p style="margin:0 0 14px">${t}</p>`;
+  const alvo = roda ? `na roda de conversa <b>"${esc(roda)}"</b>` : "na <b>Rede dichava</b>";
   return shell("Inscrição confirmada",
     `<div style="font-size:20px;font-weight:800;color:#1f3d2b;margin-bottom:14px">${ola}</div>` +
-    P("Sua <b>inscrição na Rede dichava</b> está confirmada. Que bom ter você com a gente. 🌱") +
-    P("Entre no nosso grupo de comunicações da rede para acompanhar os encontros, as rodas de conversa e os avisos:") +
+    P(`Sua inscrição ${alvo} está confirmada. 🌱`) +
+    (quando ? P(`Ela acontece <b>${esc(quando)}</b>.`) : "") +
+    P("O <b>link da sala</b> a gente envia no nosso grupo do WhatsApp. Entre no grupo para receber o link da sala e os avisos:") +
     btn(grupo, "Entrar no grupo do WhatsApp") +
     P(`Se o botão não funcionar, use este link:<br><a href="${grupo}" style="color:#2f7a4d;word-break:break-all">${esc(grupo)}</a>`) +
     P("Qualquer dúvida, é só responder este e-mail. 💚")
@@ -92,13 +94,16 @@ Deno.serve(async (req) => {
     const body = await req.json().catch(() => ({} as any));
     const to = String(body?.to || "").trim();
     const nome = String(body?.nome || "").trim();
+    const roda = String(body?.roda || "").trim();
+    const quando = String(body?.quando || "").trim();
     const grupo = String(body?.grupo || "").trim() || GRUPO_PADRAO;
     if (!to || !/.+@.+\..+/.test(to)) return J({ erro: "e-mail inválido" }, 400);
+    const subject = roda ? `Inscrição confirmada: ${roda}` : "Sua inscrição na Rede Dichava 💚";
 
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { "Authorization": `Bearer ${RESEND}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: FROM, to: [to], subject: "Sua inscrição na Rede Dichava 💚", html: corpo(nome, grupo) }),
+      body: JSON.stringify({ from: FROM, to: [to], subject, html: corpo(nome, roda, quando, grupo) }),
     });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { console.error("resend erro:", r.status, d); return J({ ok: false, erro: d }, 500); }
