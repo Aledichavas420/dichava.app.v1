@@ -200,6 +200,7 @@ tbody tr:hover{background:var(--card2)}
       <button class="atab" data-t="rede" onclick="adminTab('rede');carregarRedeAdmin()">🌐 Rede</button>
       <button class="atab" data-t="blog" onclick="adminTab('blog');carregarBlog();carregarBanners()">✍️ Blog</button>
       <button class="atab" data-t="certs" onclick="adminTab('certs');carregarCerts()">🎓 Certificados</button>
+      <button class="atab" data-t="inscr" onclick="adminTab('inscr');carregarInscricoes()">📝 Inscrições</button>
     </div>
 
     <!-- ══ VISÃO GERAL ══ -->
@@ -494,6 +495,18 @@ tbody tr:hover{background:var(--card2)}
     <div class="sec">Rodas e presenças</div>
     <div id="certs-lista" class="card" style="padding:12px"><div style="color:var(--txm);font-size:13px;padding:8px">Carregando…</div></div>
     </div><!-- /ap-certs -->
+
+    <div class="apane" id="ap-inscr">
+    <div class="sec">📝 Inscrições (pré-cadastro)</div>
+    <div class="card" style="padding:16px">
+      <div style="font-size:13px;color:var(--txs);margin-bottom:8px">Cole as respostas do Google Forms (uma pessoa por linha, com nome, e-mail e WhatsApp). Pré-visualize, importe, e depois envie o grupo e a confirmação por e-mail.</div>
+      <textarea id="insc-paste" placeholder="Maria Clara, maria@email.com, 27 99999-8888&#10;João Souza; joao@email.com; (11) 98888-7777" style="width:100%;min-height:120px;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font-size:13.5px;font-family:inherit;margin-bottom:8px"></textarea>
+      <div class="pacts"><button class="btn sm" onclick="inscPreview()">Pré-visualizar</button></div>
+      <div id="insc-prev"></div>
+    </div>
+    <div class="sec">Inscritos</div>
+    <div id="insc-lista" class="card" style="padding:12px"><div style="color:var(--txm);font-size:13px;padding:8px">Carregando…</div></div>
+    </div><!-- /ap-inscr -->
   </div>
 </div>
 
@@ -1340,6 +1353,93 @@ function certQR(link,titulo){
     +'<button class="btn" style="width:100%;margin-top:12px" onclick="fecharModal()">Fechar</button>'
   +'</div></div>';
   try{ new QRCode(document.getElementById('cert-qrbox'),{text:link,width:220,height:220,colorDark:'#143E27',colorLight:'#ffffff'}); }catch(e){ var b=document.getElementById('cert-qrbox'); if(b)b.textContent='QR indisponível'; }
+}
+
+/* ══ INSCRIÇÕES (pré-cadastro + grupo + e-mail) ══ */
+const GRUPO_WA='https://chat.whatsapp.com/Et1ZuG0NjRdCKEoFmP22Tm';
+let _INSCR=[], _INSCR_PARSED=[];
+function inscParse(txt){
+  const out=[];
+  String(txt||'').split(/\r?\n/).forEach(function(ln){
+    ln=ln.trim(); if(!ln) return;
+    const parts=ln.split(/\t|;|,|\s{2,}/).map(function(s){return s.trim();}).filter(Boolean);
+    let email='', tel='', rest=[];
+    parts.forEach(function(p){
+      if(/^\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4}/.test(p) || /^\d{1,2}:\d{2}/.test(p)) return; // ignora data/hora
+      if(!email && /@/.test(p) && /\./.test(p)){ email=p.toLowerCase(); return; }
+      const dg=p.replace(/\D/g,'');
+      if(!tel && dg.length>=10 && dg.length<=13 && !/[A-Za-zÀ-ÿ]{3,}/.test(p)){ tel=dg; return; }
+      rest.push(p);
+    });
+    const nome=rest.join(' ').replace(/\s{2,}/g,' ').trim();
+    if(!email && !tel && /mail|whats|telefone|carimbo|timestamp|nome/i.test(ln) && !/@/.test(ln)) return; // cabeçalho
+    if(!nome && !email && !tel) return;
+    out.push({nome:nome||(email?email.split('@')[0]:''), email:email, telefone:tel});
+  });
+  return out;
+}
+function inscPreview(){
+  _INSCR_PARSED=inscParse(document.getElementById('insc-paste').value);
+  const el=document.getElementById('insc-prev');
+  if(!_INSCR_PARSED.length){ el.innerHTML='<div style="font-size:12.5px;color:var(--txm);margin-top:8px">Nada reconhecido. Cole com nome, e-mail e WhatsApp por linha.</div>'; return; }
+  el.innerHTML='<div style="font-size:12.5px;color:var(--txm);margin:10px 0 6px">'+_INSCR_PARSED.length+' linha(s) reconhecida(s). Confira:</div>'
+    +_INSCR_PARSED.map(function(r){return '<div style="font-size:12.5px;padding:3px 0;border-bottom:1px solid var(--line)">'+esc(r.nome||'(sem nome)')+' · '+esc(r.email||'—')+' · '+esc(r.telefone||'—')+'</div>';}).join('')
+    +'<div class="pacts" style="margin-top:10px"><button class="btn sm" onclick="inscImportar()">Importar '+_INSCR_PARSED.length+'</button></div>';
+}
+async function inscImportar(){
+  if(!_INSCR_PARSED.length) return;
+  const existentes=new Set(_INSCR.map(function(x){return (x.email||'').toLowerCase();}).filter(Boolean));
+  const novos=_INSCR_PARSED.filter(function(r){ return !(r.email && existentes.has(r.email.toLowerCase())); });
+  if(!novos.length){ toast('Todos já estavam cadastrados.'); return; }
+  try{
+    const {error}=await SB.from('inscricoes').insert(novos.map(function(r){return {nome:r.nome||'(sem nome)', email:r.email||null, telefone:r.telefone||null};}));
+    if(error) throw error;
+    document.getElementById('insc-paste').value=''; document.getElementById('insc-prev').innerHTML='';
+    toast('✓ '+novos.length+' importada(s)'); carregarInscricoes();
+  }catch(e){ toast('Erro: '+(e.message||e),4000); }
+}
+async function carregarInscricoes(){
+  const c=document.getElementById('insc-lista'); if(!c) return;
+  if(!SB){ c.innerHTML='<div style="padding:8px;color:var(--txm)">Sem conexão.</div>'; return; }
+  c.innerHTML='<div style="padding:8px;color:var(--txm)">Carregando…</div>';
+  try{
+    const {data,error}=await SB.from('inscricoes').select('*').order('criado_em',{ascending:false});
+    if(error) throw error;
+    _INSCR=data||[]; renderInscricoes();
+  }catch(e){ c.innerHTML='<div style="padding:8px;color:#E7484D">Erro ao carregar. Você rodou o <b>inscricoes-setup.sql</b>? ('+esc(e.message||e)+')</div>'; }
+}
+function renderInscricoes(){
+  const c=document.getElementById('insc-lista');
+  if(!_INSCR.length){ c.innerHTML='<div style="padding:8px;color:var(--txm)">Nenhuma inscrição ainda. Cole as respostas do Forms acima.</div>'; return; }
+  c.innerHTML=_INSCR.map(function(p){
+    const tel=(p.telefone||'').replace(/\D/g,''); const num=tel?(tel.length<=11?('55'+tel):tel):'';
+    const pn=p.nome?String(p.nome).trim().split(/\s+/)[0]:'';
+    const msg='Oi'+(pn?', '+pn:'')+'! Sua inscrição na Rede dichava está confirmada. 💚\n\nEntra no nosso grupo de comunicações da rede: '+GRUPO_WA;
+    const wa=num?('<a class="btn wa sm" href="https://wa.me/'+num+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener" onclick="inscMarcar(\''+p.id+'\',\'grupo\')">💬 Grupo</a>'):'';
+    const mail=p.email?('<button class="btn ghost sm" onclick="inscEmail(\''+p.id+'\')">✉️ Confirmar por e-mail</button>'):'';
+    const st=[]; if(p.grupo_em)st.push('grupo ✓'); if(p.email_em)st.push('e-mail ✓');
+    return '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)">'
+      +'<div style="min-width:0;flex:1"><div style="font-weight:600;font-size:13.5px">'+esc(p.nome||'(sem nome)')+'</div>'
+      +'<div style="font-size:12px;color:var(--txm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(p.email||'—')+(p.telefone?' · '+esc(p.telefone):'')+(st.length?' · '+st.join(' · '):'')+'</div></div>'
+      +'<div style="display:flex;gap:6px;flex:none;flex-wrap:wrap">'+wa+mail+'</div></div>';
+  }).join('');
+}
+async function inscMarcar(id,tipo){
+  const campo=(tipo==='grupo')?'grupo_em':'email_em';
+  try{ const f={}; f[campo]=new Date().toISOString(); await SB.from('inscricoes').update(f).eq('id',id);
+    const r=_INSCR.find(function(x){return x.id===id;}); if(r)r[campo]=f[campo]; renderInscricoes();
+  }catch(e){}
+}
+async function inscEmail(id){
+  const p=_INSCR.find(function(x){return x.id===id;}); if(!p||!p.email) return;
+  toast('Enviando…');
+  try{
+    const {error}=await SB.functions.invoke('inscricao-email',{body:{to:p.email,nome:p.nome,grupo:GRUPO_WA}});
+    if(error){ let det=''; try{const b=await error.context.json();det=b&&(b.erro||b.motivo||'');}catch(_){ } throw new Error(det||error.message||'falha'); }
+    await SB.from('inscricoes').update({email_em:new Date().toISOString()}).eq('id',id);
+    const r=_INSCR.find(function(x){return x.id===id;}); if(r)r.email_em=new Date().toISOString(); renderInscricoes();
+    toast('✉️ Confirmação enviada para '+p.email);
+  }catch(e){ toast('Falhou: '+(e.message||''),5000); }
 }
 async function carregarSuporte(){
   try{
