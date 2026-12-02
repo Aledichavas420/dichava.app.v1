@@ -56,3 +56,15 @@ $$;
 
 grant execute on function public.cert_presenca_add(uuid,text,text,text,text,text) to anon, authenticated;
 grant execute on function public.cert_validar(text)                                to anon, authenticated;
+
+-- IMPORTANTE: recarrega o cache do PostgREST (senão a nova função com CPF
+-- pode não ser reconhecida e o formulário de presença falha ao enviar).
+notify pgrst, 'reload schema';
+
+-- ── Conferência rápida (opcional) ──
+-- Veja se a coluna existe e se há CPF gravado nos últimos registros:
+--   select nome, email, cpf, codigo, emitido_em
+--     from public.cert_presencas order by criado_em desc limit 5;
+-- Se 'cpf' vier NULL, essa presença foi registrada ANTES do CPF existir:
+-- refaça o preenchimento pelo link /presenca (o mesmo e-mail atualiza o CPF)
+-- e emita/valide o certificado de novo.
