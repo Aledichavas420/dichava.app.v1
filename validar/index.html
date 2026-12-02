@@ -122,7 +122,7 @@ function certA(d){
    +'<div class="title">Certificado</div>'
    +'<div class="introl">Certificamos que</div>'
    +'<div class="name">'+esc(d.nome)+'</div>'
-   +(d.cpf?'<div style="text-align:center;font-size:13px;letter-spacing:.4px;color:#5b6b58;margin:-4px 0 2px">CPF '+esc(fmtCPF(d.cpf))+'</div>':'')
+   +(d.cpf?'<div style="text-align:left;font-size:13px;letter-spacing:.4px;color:#5b6b58;margin:2px 0 2px">CPF '+esc(fmtCPF(d.cpf))+'</div>':'')
    +'<div class="body">participou da roda de conversa <b>"'+esc(d.evento)+'"</b>, promovida pela <b>Rede dichava</b>, realizada em <b>'+esc(dataLonga(d.data_evento))+'</b>'+(d.carga_horaria?', com carga horária de <b>'+esc(d.carga_horaria)+'</b>':'')+'.</div>'
    +'<div class="foot">'
      +'<div class="val"><div class="qr" id="qrbox"></div><div class="vt"><b>Autenticidade</b><br>Valide em dichava.app/validar<br>Código <span class="code">'+esc(d.codigo)+'</span></div></div>'
@@ -135,7 +135,7 @@ function certB(d){
    +'<div class="main">'
      +'<div class="introl">Certificamos que</div>'
      +'<div class="name">'+esc(d.nome)+'</div>'
-     +(d.cpf?'<div style="text-align:center;font-size:13px;letter-spacing:.4px;color:#5b6b58;margin:2px 0 0">CPF '+esc(fmtCPF(d.cpf))+'</div>':'')
+     +(d.cpf?'<div style="text-align:left;font-size:13px;letter-spacing:.4px;color:#5b6b58;margin:4px 0 0">CPF '+esc(fmtCPF(d.cpf))+'</div>':'')
      +'<div class="rule"></div>'
      +'<div class="body">participou da roda de conversa <b>"'+esc(d.evento)+'"</b>, promovida pela Rede dichava, um espaço de formação e troca entre profissionais de saúde na perspectiva da redução de danos.</div>'
      +'<div class="meta"><div class="m"><div class="ml">Data</div><div class="mv">'+esc(dataLonga(d.data_evento))+'</div></div>'
