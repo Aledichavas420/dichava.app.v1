@@ -153,7 +153,14 @@ async function boot(){
 
 function finishLogin(data, codigo, email){
   S={codigo:(data.codigo||codigo||'').trim(), email:(email||'').trim(), nome:data.nome||'', dados:data.dados||{}};
-  saveSess(); tab='sessoes'; carregarContratosPortal(); renderApp();
+  saveSess(); tab='sessoes'; carregarContratosPortal(); carregarExtras(); renderApp();
+}
+let CONTA=null, MATERIAIS=[], SESRESP={};
+async function carregarExtras(){
+  try{ const{data}=await SB.rpc('portal_conta',{p_codigo:S.codigo,p_email:S.email}); if(data) CONTA=data; }catch(e){}
+  try{ const{data}=await SB.rpc('portal_sessao_respostas_listar',{p_codigo:S.codigo,p_email:S.email}); SESRESP={}; (data||[]).forEach(r=>{ SESRESP[r.data]=r.tipo; }); }catch(e){}
+  try{ const{data}=await SB.rpc('portal_materiais_listar',{p_codigo:S.codigo,p_email:S.email}); MATERIAIS=data||[]; }catch(e){}
+  if(tab==='sessoes'||tab==='materiais'||tab==='config'){ try{ renderView(); }catch(e){} }
 }
 
 /* ---------- login ---------- */
@@ -234,6 +241,7 @@ const TABS=[
   {k:'pagamentos',l:'Pagamentos',i:'<rect x="2.5" y="6" width="19" height="12.5" rx="2.2"/><path d="M2.5 10h19"/>'},
   {k:'documentos',l:'Documentos',i:'<path d="M6 3h8l4 4v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v4h4"/>'},
   {k:'ferramentas',l:'Ferramentas',i:'<path d="M3 11.5a7 7 0 0 1 11.9-5"/><path d="M21 12.5a7 7 0 0 1-11.9 5"/><path d="M14.5 3.5l1 3-3 .5"/><path d="M9.5 20.5l-1-3 3-.5"/>'},
+  {k:'materiais',l:'Materiais', i:'<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2V5Z"/><path d="M19 18H6"/>'},
   {k:'anotacoes',l:'Anotações', i:'<path d="M5 3.5h14a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1Z"/><path d="M8 8h8M8 12h8M8 16h5"/>'},
 ];
 function renderApp(){
@@ -247,7 +255,7 @@ function renderApp(){
         <div class="logo">dichava<span>.app</span></div>
         <div class="sub">Portal do paciente</div>
       </div>
-      <button class="btn ghost sm" style="color:#fff;border-color:rgba(255,255,255,.4)" onclick="sair()">Sair</button>
+      <button class="btn ghost sm" style="color:#fff;border-color:rgba(255,255,255,.4)" onclick="setTab('config')" aria-label="Configurações"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin-right:2px"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1Z"/></svg>Config</button>
     </div>
     <div class="who">${S.nome?('Olá, '+esc(S.nome.split(' ')[0])+'. '):''}${prof?('Acompanhamento com '+esc(prof)+'.'):'Seu espaço de acompanhamento.'}</div>
   </div></header>
@@ -264,21 +272,46 @@ function renderView(){
   else if(tab==='pagamentos') v.innerHTML=viewPagamentos();
   else if(tab==='documentos'){ v.innerHTML=viewDocumentosBase(); carregarPedidos(); }
   else if(tab==='ferramentas') viewFerramentas(v);
+  else if(tab==='materiais') v.innerHTML=viewMateriais();
+  else if(tab==='config') v.innerHTML=viewConfig();
   else if(tab==='anotacoes'){ v.innerHTML=`<div class="sec-h">Minhas anotações</div><div id="notas-box"><div style="text-align:center;padding:20px"><span class="spin dark"></span></div></div>`; carregarNotas(); }
 }
 
 /* ===== Sessões ===== */
 const STL={agendado:['Agendada','mut'],confirmado:['Confirmada','ok'],atendido:['Realizada','ok'],faltou:['Falta','err'],cancelado:['Cancelada','mut']};
-function sessItem(s,showStatus){
+function sessItem(s,showStatus,acoes){
   const dd=fmtDia(s.data), st=STL[s.status]||['',''];
-  return `<div class="item">
+  let act='';
+  if(acoes){
+    const r=SESRESP[s.data];
+    const lbl={confirmado:['Você confirmou','ok'],remarcar:['Remarcação pedida','warn'],falta:['Você avisou que não vai','err']};
+    if(r && lbl[r]){ act=`<div style="margin-top:9px;display:flex;align-items:center;gap:9px"><span class="pill ${lbl[r][1]}">${lbl[r][0]}</span><button class="linkbtn" onclick="responderSessao('${s.data}','${esc(s.hora||'')}','mudar')">mudar</button></div>`; }
+    else { act=`<div style="margin-top:9px;display:flex;gap:7px;flex-wrap:wrap">
+      <button class="btn sm" onclick="responderSessao('${s.data}','${esc(s.hora||'')}','confirmado')">Confirmar</button>
+      <button class="btn ghost sm" onclick="responderSessao('${s.data}','${esc(s.hora||'')}','remarcar')">Remarcar</button>
+      <button class="btn ghost sm" onclick="responderSessao('${s.data}','${esc(s.hora||'')}','falta')">Não vou poder</button></div>`; }
+  }
+  return `<div class="item" style="flex-wrap:wrap">
     <div class="dateblk"><div class="d">${dd.d}</div><div class="m">${dd.m}</div></div>
     <div class="grow">
       <div style="font-weight:700">${esc(s.tipo||'Sessão')}${s.hora?` <span class="muted" style="font-weight:600">· ${esc(s.hora)}</span>`:''}</div>
       <div class="muted" style="font-size:12.5px">${fmtData(s.data)}${s.duracao?` · ${s.duracao} min`:''}</div>
     </div>
     ${showStatus?`<span class="pill ${st[1]}">${st[0]}</span>`:''}
+    ${act?`<div style="flex-basis:100%">${act}</div>`:''}
   </div>`;
+}
+async function responderSessao(data,hora,tipo){
+  if(tipo==='mudar'){ delete SESRESP[data]; renderView(); return; }
+  let msg=null;
+  if(tipo==='remarcar') msg=prompt('Quer deixar um recado para o profissional? (opcional)\nEx: dias/horários que funcionam melhor','');
+  else if(tipo==='falta') msg=prompt('Quer deixar um recado? (opcional)','');
+  if(msg===null && tipo!=='confirmado' && tipo!=='mudar'){ /* cancelou o prompt */ if(tipo!=='confirmado') return; }
+  try{
+    const{error}=await SB.rpc('portal_sessao_responder',{p_codigo:S.codigo,p_email:S.email,p_data:data,p_hora:hora,p_tipo:tipo,p_msg:msg||''});
+    if(error) throw error;
+    SESRESP[data]=tipo; toast(tipo==='confirmado'?'Presença confirmada':tipo==='remarcar'?'Pedido de remarcação enviado':'Aviso enviado'); renderView();
+  }catch(e){ toast('Não foi possível enviar agora.',1); }
 }
 function viewSessoes(){
   const d=S.dados||{};
@@ -286,7 +319,7 @@ function viewSessoes(){
   const upd=d.atualizado_em?('Atualizado em '+fmtData((d.atualizado_em||'').slice(0,10))):'';
   let h=contratoBannerHTML();
   h+=`<div class="sec-h">Próximas sessões</div>`;
-  h+= prox.length? `<div class="card">${prox.map(s=>sessItem(s,true)).join('')}</div>` : `<div class="card empty">Nenhuma sessão agendada por enquanto.</div>`;
+  h+= prox.length? `<div class="card">${prox.map(s=>sessItem(s,true,true)).join('')}</div>` : `<div class="card empty">Nenhuma sessão agendada por enquanto.</div>`;
   h+=`<div class="sec-h">Histórico</div>`;
   h+= hist.length? `<div class="card">${hist.map(s=>sessItem(s,true)).join('')}</div>` : `<div class="card empty">Seu histórico de sessões aparece aqui.</div>`;
   if(upd) h+=`<p class="muted" style="font-size:11.5px;text-align:center;margin-top:14px">${upd}</p>`;
@@ -480,7 +513,7 @@ async function apagarNota(id){
 /* ===== Ferramentas ===== */
 function viewFerramentas(v){
   v.innerHTML=`<div class="sec-h">Ferramentas do seu processo</div>
-  <details class="fq" id="f-registro"><summary>Registro entre sessões <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+  <details class="fq" id="f-registro"><summary>Preparar a próxima sessão <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
     <div class="bd" id="bd-registro"><div style="text-align:center;padding:12px"><span class="spin dark"></span></div></div></details>
   <details class="fq" id="f-plano"><summary>Plano de enfrentamento <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
     <div class="bd" id="bd-plano"><div style="text-align:center;padding:12px"><span class="spin dark"></span></div></div></details>`;
@@ -498,29 +531,86 @@ async function carregarFerramenta(chave){
     if(chave==='registro') renderRegistro(); else renderPlano();
   }catch(e){ bd.innerHTML=`<div class="empty">Não foi possível carregar.</div>`; }
 }
+const _RGCAMPOS=[
+  ['pesou','O que mais pesou desde a última sessão','Situações, sentimentos, o que ficou na cabeça...'],
+  ['foco','Se desse pra falar de uma coisa só, qual seria','O que você mais quer cuidar agora...'],
+  ['tentei','O que eu já tentei ou o que me ajudou','O que funcionou, o que não funcionou...'],
+  ['afeta','Como isso tem afetado meu dia a dia','No sono, no trabalho, nas relações, no uso...'],
+  ['espero','O que eu espero dessa sessão','O que seria bom sair daqui tendo conversado...'],
+];
 function renderRegistro(){
   const bd=$('#bd-registro'); if(!bd)return; const d=FERR.registro.dados||{};
-  bd.innerHTML=`<p class="muted" style="font-size:13px;margin:0 0 12px">Anote como foi sua semana e o que você quer levar para a próxima sessão. Pode compartilhar com seu profissional para ele chegar junto.</p>
-    <label class="fld">Como foi minha semana</label>
-    <textarea id="rg-semana" placeholder="O que pesou, o que ajudou, situações importantes...">${esc(d.semana||'')}</textarea>
-    <label class="fld" style="margin-top:12px">O que quero levar pra sessão</label>
-    <textarea id="rg-levar" placeholder="Temas, dúvidas, o que não quer esquecer de falar...">${esc(d.levar||'')}</textarea>
-    <div class="row" style="justify-content:space-between;margin-top:12px">
+  bd.innerHTML=`<p class="muted" style="font-size:13px;margin:0 0 12px">Responda no seu tempo, do seu jeito. Ajuda a organizar e afinar o que você quer trazer. Se quiser, compartilhe com seu profissional para a sessão já começar focada.</p>`
+    + _RGCAMPOS.map(c=>`<label class="fld">${c[1]}</label><textarea id="rg-${c[0]}" placeholder="${c[2]}">${esc(d[c[0]]||'')}</textarea><div style="height:12px"></div>`).join('')
+    + `<div class="row" style="justify-content:space-between;margin-top:2px">
       <label class="toggle"><input type="checkbox" id="rg-share" ${FERR.registro.compartilhada?'checked':''}> Compartilhar com profissional</label>
       <button class="btn sm" id="rg-go" onclick="salvarRegistro()">Salvar</button>
-    </div>
-    ${d.atualizado_em?`<p class="muted" style="font-size:11px;margin:10px 2px 0">Atualizado em ${fmtData((FERR.registro.at||'').slice(0,10))}</p>`:''}`;
+    </div>`;
 }
 async function salvarRegistro(){
-  const dados={semana:$('#rg-semana').value.trim(), levar:$('#rg-levar').value.trim()};
+  const dados={}; _RGCAMPOS.forEach(c=>{ const e=$('#rg-'+c[0]); dados[c[0]]=e?e.value.trim():''; });
   const share=$('#rg-share').checked;
   const b=$('#rg-go'); b.disabled=true; b.innerHTML='<span class="spin"></span>';
   try{
     const{error}=await SB.rpc('portal_ferramenta_salvar',{p_codigo:S.codigo,p_email:S.email,p_chave:'registro',p_dados:dados,p_compartilhada:share});
     if(error) throw error;
-    FERR.registro.dados=dados; FERR.registro.compartilhada=share; toast('Registro salvo.');
+    FERR.registro.dados=dados; FERR.registro.compartilhada=share; toast('Salvo.');
   }catch(e){ toast('Não foi possível salvar.',1); }
   b.disabled=false; b.textContent='Salvar';
+}
+/* ===== Materiais ===== */
+function viewMateriais(){
+  let h=`<div class="sec-h">Materiais do seu profissional</div>`;
+  if(!MATERIAIS.length) return h+`<div class="card empty">Quando seu profissional compartilhar materiais (textos, exercícios, links), eles aparecem aqui.</div>`;
+  h+=`<div class="card">${MATERIAIS.map(m=>`<div class="item"><div class="grow">
+      <div style="font-weight:700">${esc(m.titulo)}</div>
+      ${m.descricao?`<div class="muted" style="font-size:12.5px">${esc(m.descricao)}</div>`:''}
+      <div class="muted" style="font-size:11.5px;margin-top:3px">${fmtData((m.criado_em||'').slice(0,10))}</div>
+    </div>${m.url?`<a class="btn sm ghost" style="text-decoration:none;flex:none" href="${esc(m.url)}" target="_blank" rel="noopener">Abrir</a>`:''}</div>`).join('')}</div>`;
+  return h;
+}
+/* ===== Configurações ===== */
+function viewConfig(){
+  const prefs=(CONTA&&CONTA.prefs)||{}; const lembretes=prefs.lembretes!==false;
+  return `<div class="sec-h">Configurações</div>
+  <div class="card">
+    <div style="font-size:12px;font-weight:800;color:var(--txm);letter-spacing:.4px">CONTA</div>
+    <div style="margin-top:8px"><div class="muted" style="font-size:12.5px">Nome</div><div style="font-weight:700">${esc((CONTA&&CONTA.nome)||S.nome||'—')}</div></div>
+    <div style="margin-top:10px"><div class="muted" style="font-size:12.5px">E-mail de acesso</div><div style="font-weight:700">${esc((CONTA&&CONTA.email)||S.email||'—')}</div></div>
+  </div>
+  <div class="card mt">
+    <label class="toggle" style="display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--ink)">
+      <span>Lembrete de sessão por e-mail<br><span class="muted" style="font-weight:500;font-size:12.5px">Avisamos no dia anterior à sua sessão.</span></span>
+      <input type="checkbox" id="cf-lemb" ${lembretes?'checked':''} onchange="salvarPref('lembretes', this.checked)" style="width:auto">
+    </label>
+  </div>
+  <div class="sec-h">Trocar senha</div>
+  <div class="card">
+    <label class="fld">Nova senha</label>
+    <div class="pwrap"><input id="cf-sen" type="password" placeholder="mínimo 4 caracteres" style="padding-right:44px"><button class="eye" type="button" onclick="togglePw('cf-sen',this)" aria-label="Mostrar senha">${eyeSvg()}</button></div>
+    <button class="btn sm" style="margin-top:12px" id="cf-go" onclick="trocarSenha()">Salvar nova senha</button>
+  </div>
+  <div class="sec-h">Portal</div>
+  <div class="card">
+    <div class="lhint" style="margin-bottom:11px">Deixe o portal na tela inicial do celular. ${homeHint()}</div>
+    <button class="btn ghost sm" onclick="tutStart()">Rever tutorial</button>
+  </div>
+  <button class="btn ghost block" style="margin-top:16px;color:var(--err);border-color:#E8CFCB" onclick="sair()">Sair da conta</button>
+  <div style="height:12px"></div>`;
+}
+async function salvarPref(k,v){
+  const o={}; o[k]=v;
+  try{ const{data,error}=await SB.rpc('portal_prefs_salvar',{p_codigo:S.codigo,p_email:S.email,p_prefs:o}); if(error)throw error; if(CONTA) CONTA.prefs=data||CONTA.prefs; toast('Preferência salva.'); }
+  catch(e){ toast('Não foi possível salvar.',1); }
+}
+async function trocarSenha(){
+  const nova=$('#cf-sen').value;
+  if(!nova||nova.length<4){ toast('Crie uma senha de pelo menos 4 caracteres.',1); return; }
+  const b=$('#cf-go'); b.disabled=true; b.innerHTML='<span class="spin"></span>';
+  try{ const{data,error}=await SB.rpc('portal_definir_senha',{p_codigo:S.codigo,p_email:S.email,p_senha:nova}); if(error)throw error;
+    if(!data||!data.ok){ toast('Não foi possível trocar a senha.',1); } else { $('#cf-sen').value=''; toast('Senha atualizada.'); }
+  }catch(e){ toast('Não foi possível salvar.',1); }
+  b.disabled=false; b.textContent='Salvar nova senha';
 }
 function renderPlano(){
   const bd=$('#bd-plano'); if(!bd)return; const d=FERR.plano.dados||{};
@@ -570,7 +660,7 @@ const TUT=[
    p:()=>'Precisa de um <b>relatório, atestado, declaração ou recibo</b>? Peça direto na aba <b>Documentos</b> e acompanhe ali quando ficar pronto.'},
   {ic:'<path d="M3 11.5a7 7 0 0 1 11.9-5"/><path d="M21 12.5a7 7 0 0 1-11.9 5"/><path d="M14.5 3.5l1 3-3 .5"/><path d="M9.5 20.5l-1-3 3-.5"/>',
    t:'Ferramentas do seu processo',
-   p:()=>'Na aba <b>Ferramentas</b> você tem o <b>Registro entre sessões</b> (como foi a semana e o que levar pra próxima sessão) e o <b>Plano de enfrentamento</b> (seus gatilhos, sinais de alerta e estratégias de cuidado). Você escolhe se compartilha com seu profissional.'},
+   p:()=>'Na aba <b>Ferramentas</b> você tem o <b>Preparar a próxima sessão</b> (organiza e afina o que você quer trazer) e o <b>Plano de enfrentamento</b> (seus gatilhos, sinais de alerta e estratégias de cuidado). Você escolhe se compartilha com seu profissional.'},
   {ic:'<path d="M5 3.5h14a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1Z"/><path d="M8 8h8M8 12h8M8 16h5"/>',
    t:'Suas anotações',
    p:()=>'Um espaço só seu. Cada anotação pode ficar <b>só pra você</b> ou ser <b>compartilhada</b> com o profissional, do jeito que fizer sentido.'},
