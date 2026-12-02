@@ -920,6 +920,7 @@ function save(){
     try{ localStorage.setItem('clinica_cache_'+CLINICA.id, JSON.stringify(DB)); }catch(e){}
     const dot=$('#save-dot'); if(dot) dot.textContent='salvando…';
     clearTimeout(_saveT); _saveT=setTimeout(salvarNuvem, 700);
+    portalSyncAgendar();
   } else {
     try{ localStorage.setItem(KEY, JSON.stringify(DB)); }catch(e){}
   }
@@ -3983,11 +3984,139 @@ function openPaciente(id){
         <button class="btn sm ghost" onclick="closeModal();prontSelPaciente='${id}';go('prontuarios')">Ver prontuário (${regs})</button>
         <button class="btn sm ghost" onclick="closeModal();formPaciente('${id}')">Editar dados</button>
       </div>
+      ${portalSecHTML(p)}
       <div class="sec-title" style="margin:0 0 10px">Histórico de consultas</div>
       ${ags.length?`<div class="tbl-wrap"><table><thead><tr><th>Data</th><th>Hora</th><th>Tipo</th><th>Status</th><th style="text-align:right">Valor</th></tr></thead>
         <tbody>${ags.map(x=>{const st=STATUS[x.status];return `<tr onclick="closeModal();openAgendamento('${x.id}')" style="cursor:pointer"><td>${fmtDate(x.data)}</td><td class="mono">${x.hora}</td><td>${esc(x.tipo)}</td><td><span class="chip ${st.c}">${st.l}</span></td><td class="mono" style="text-align:right">${brl(x.valor)}</td></tr>`}).join('')}</tbody></table></div>`
       :'<p style="color:var(--txs);font-size:13.5px">Nenhuma consulta ainda.</p>'}
     </div></div>`);
+  if(p.portal&&p.portal.ativo) portalCarregarPend(id);
+}
+
+/* ===================== PORTAL DO PACIENTE ===================== */
+const PORTAL_URL='https://dichava.app/portal/';
+// espelho só do paciente (sem prontuário): agenda, histórico, pagamentos
+function snapshotPaciente(id){
+  const p=pac(id); const t=todayISO();
+  const ags=DB.agendamentos.filter(a=>a.pacienteId===id);
+  const proximas=ags.filter(a=>a.data>=t&&(a.status==='agendado'||a.status==='confirmado'))
+    .sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora)).slice(0,20)
+    .map(a=>({data:a.data,hora:a.hora,tipo:a.tipo,duracao:a.duracao,status:a.status}));
+  const historico=ags.filter(a=>(a.status==='atendido'||a.status==='faltou'||a.status==='cancelado'))
+    .sort((a,b)=>(b.data+b.hora).localeCompare(a.data+a.hora)).slice(0,40)
+    .map(a=>({data:a.data,hora:a.hora,tipo:a.tipo,status:a.status}));
+  const cobr=ags.filter(a=>a.status==='atendido'&&(+a.valor>0)).sort((a,b)=>b.data.localeCompare(a.data));
+  let aberto=0,atrasado=0;
+  const itens=cobr.slice(0,40).map(a=>{ const pago=!!a.pago; const atr=(!pago&&a.data<t);
+    if(!pago){ aberto+=(+a.valor||0); if(atr) atrasado+=(+a.valor||0); }
+    return {data:a.data,descricao:a.tipo||'Sessão',valor:+a.valor||0,pago,atrasado:atr}; });
+  return {prof:{nome:(AUTH&&AUTH.nome)||DB.config.profissional||'',clinica:(CLINICA&&CLINICA.nome)||DB.config.clinica||''},
+    atualizado_em:new Date().toISOString(), proximas, historico, pagamentos:{itens,aberto,atrasado}};
+}
+let _portalT=null;
+function portalSyncAgendar(){ if(!CLINICA||!_SB||_DEMO)return; clearTimeout(_portalT); _portalT=setTimeout(portalSync,1600); }
+async function portalSync(){
+  if(!CLINICA||!_SB||_DEMO)return;
+  const ativos=DB.pacientes.filter(p=>p.portal&&p.portal.ativo);
+  if(!ativos.length)return;
+  const itens=ativos.map(p=>({pac_local_id:p.id,email:(p.email||''),nome:p.nome,dados:snapshotPaciente(p.id)}));
+  try{ await _SB.rpc('portal_sync',{p_clinica:CLINICA.id,p_itens:itens}); }catch(e){}
+}
+function portalSecHTML(p){
+  const ativo=!!(p.portal&&p.portal.ativo), cod=(p.portal&&p.portal.codigo)||'';
+  if(!ativo){
+    const semEmail=!(p.email&&p.email.trim());
+    return `<div class="sec-title" style="margin:0 0 10px">Portal do paciente</div>
+      <div style="background:var(--cin);border-radius:12px;padding:13px 15px;margin-bottom:18px">
+        <p style="font-size:13.5px;margin:0 0 10px;color:var(--txs)">Dê ao paciente um acesso para ver a agenda, as sessões, os pagamentos, pedir documentos e usar ferramentas do processo. Ele entra com um código e o e-mail cadastrado.</p>
+        ${semEmail
+          ? `<p style="font-size:13px;color:var(--er);margin:0 0 10px">Cadastre o e-mail do paciente para liberar o portal.</p><button class="btn sm ghost" onclick="closeModal();formPaciente('${p.id}')">Editar dados</button>`
+          : `<button class="btn sm" id="pt-ativar" onclick="portalAtivar('${p.id}')">Liberar acesso ao portal</button>`}
+      </div>`;
+  }
+  return `<div class="sec-title" style="margin:0 0 10px">Portal do paciente <span class="chip v" style="vertical-align:middle">● Ativo</span></div>
+    <div style="background:var(--cin);border-radius:12px;padding:13px 15px;margin-bottom:18px">
+      <div style="font-size:11.5px;color:var(--txs);font-weight:800;letter-spacing:.5px">CÓDIGO DE ACESSO</div>
+      <div style="font-size:24px;font-weight:800;letter-spacing:3px;font-family:ui-monospace,Menlo,Consolas,monospace;margin:1px 0 3px">${esc(cod)}</div>
+      <div style="font-size:12.5px;color:var(--txs);margin-bottom:11px">E-mail: ${esc(p.email||'—')}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn sm" onclick="portalWhats('${p.id}')">Enviar por WhatsApp</button>
+        <button class="btn sm ghost" onclick="portalCopiar('${p.id}')">Copiar acesso</button>
+        <button class="btn sm ghost" style="color:var(--er)" onclick="portalDesativar('${p.id}')">Desativar</button>
+      </div>
+      <div id="pt-pend-${p.id}" style="margin-top:4px"></div>
+    </div>`;
+}
+async function portalAtivar(id){
+  const p=pac(id);
+  if(!(p.email&&p.email.trim())){ toast('Cadastre o e-mail do paciente primeiro',1); return; }
+  const b=document.getElementById('pt-ativar'); if(b){ b.disabled=true; b.textContent='Liberando…'; }
+  try{
+    const{data,error}=await _SB.rpc('portal_ativar',{p_clinica:CLINICA.id,p_pac_local:id,p_email:p.email.trim(),p_nome:p.nome,p_dados:snapshotPaciente(id)});
+    if(error) throw error;
+    p.portal={ativo:true,codigo:data.codigo}; save();
+    toast('Portal liberado'); openPaciente(id);
+  }catch(e){ toast('Não foi possível liberar agora',1); if(b){ b.disabled=false; b.textContent='Liberar acesso ao portal'; } }
+}
+async function portalDesativar(id){
+  if(!confirm('Desativar o acesso do paciente ao portal? Ele não conseguirá mais entrar com o código atual.'))return;
+  try{
+    const{error}=await _SB.rpc('portal_desativar',{p_clinica:CLINICA.id,p_pac_local:id});
+    if(error) throw error;
+    const p=pac(id); if(p.portal) p.portal.ativo=false; save();
+    toast('Portal desativado'); openPaciente(id);
+  }catch(e){ toast('Não foi possível desativar',1); }
+}
+function portalTexto(p){
+  return 'Oi'+(p.nome?', '+p.nome.split(' ')[0]:'')+'! Esse é o seu acesso ao portal do nosso acompanhamento.'
+    +'\n\nEntre em '+PORTAL_URL+'\nCódigo: '+((p.portal&&p.portal.codigo)||'')+'\nE-mail: '+(p.email||'')
+    +'\n\nLá você acompanha suas sessões e pagamentos, pode pedir documentos e usar ferramentas do processo.';
+}
+function portalCopiar(id){ const p=pac(id); try{ navigator.clipboard.writeText(portalTexto(p)); toast('Acesso copiado'); }catch(e){ toast('Copie manualmente',1); } }
+function portalWhats(id){ const p=pac(id); const tel=(p.telefone||'').replace(/\D/g,''); const num=tel?(tel.length<=11?('55'+tel):tel):''; window.open('https://wa.me/'+num+'?text='+encodeURIComponent(portalTexto(p)),'_blank'); }
+const _PTIPOS={relatorio:'Relatório',atestado:'Atestado',declaracao:'Declaração de comparecimento',recibo:'Recibo',outro:'Outro'};
+async function portalCarregarPend(id){
+  const box=document.getElementById('pt-pend-'+id); if(!box||!_SB)return;
+  try{
+    const{data:acc}=await _SB.from('portal_acessos').select('id').eq('clinica_id',CLINICA.id).eq('pac_local_id',id).limit(1);
+    if(!acc||!acc.length)return; const aid=acc[0].id;
+    const [rp,rn,rf]=await Promise.all([
+      _SB.from('portal_pedidos').select('id,tipo,descricao,status,criado_em').eq('acesso_id',aid).neq('status','concluido').order('criado_em',{ascending:false}),
+      _SB.from('portal_notas').select('id,texto,atualizado_em').eq('acesso_id',aid).eq('compartilhada',true).order('atualizado_em',{ascending:false}),
+      _SB.from('portal_ferramentas').select('chave,dados,atualizado_em').eq('acesso_id',aid).eq('compartilhada',true)
+    ]);
+    const ped=rp.data||[], notas=rn.data||[], ferr=rf.data||[];
+    let h='';
+    if(ped.length){ h+=`<div style="font-size:12px;font-weight:800;color:var(--txs);letter-spacing:.4px;margin:12px 0 7px">PEDIDOS DE DOCUMENTO</div>`;
+      h+=ped.map(x=>`<div style="background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:7px">
+        <div style="font-weight:700;font-size:13.5px">${esc(_PTIPOS[x.tipo]||x.tipo)} <span class="chip ${x.status==='em_andamento'?'a':'g'}" style="vertical-align:middle">${x.status==='em_andamento'?'Em andamento':'Recebido'}</span></div>
+        ${x.descricao?`<div style="font-size:12.5px;color:var(--txs);margin:3px 0 0">${esc(x.descricao)}</div>`:''}
+        <div style="display:flex;gap:7px;margin-top:8px">
+          ${x.status!=='em_andamento'?`<button class="btn sm ghost" onclick="portalPed('${x.id}','${id}','em_andamento')">Em andamento</button>`:''}
+          <button class="btn sm" onclick="portalPed('${x.id}','${id}','concluido')">Marcar pronto</button>
+        </div></div>`).join('');
+    }
+    if(notas.length){ h+=`<div style="font-size:12px;font-weight:800;color:var(--txs);letter-spacing:.4px;margin:12px 0 7px">ANOTAÇÕES COMPARTILHADAS</div>`;
+      h+=notas.map(n=>`<div style="background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:7px;font-size:13px;white-space:pre-wrap">${esc(n.texto)}<div style="font-size:11px;color:var(--txs);margin-top:5px">${fmtDate((n.atualizado_em||'').slice(0,10))}</div></div>`).join('');
+    }
+    ferr.forEach(f=>{ const d=f.dados||{}; let corpo='';
+      if(f.chave==='registro'){ corpo=(d.semana?('<b>Semana:</b> '+esc(d.semana)):'')+(d.levar?('<br><b>Levar pra sessão:</b> '+esc(d.levar)):''); }
+      else if(f.chave==='plano'){ corpo=['gatilhos|Gatilhos','sinais|Sinais de alerta','estrategias|Estratégias','apoios|Rede de apoio'].map(kv=>{const[k,l]=kv.split('|');return d[k]?('<b>'+l+':</b> '+esc(d[k])):'';}).filter(Boolean).join('<br>'); }
+      if(corpo){ const titulo=f.chave==='registro'?'Registro entre sessões':'Plano de enfrentamento';
+        h+=`<div style="font-size:12px;font-weight:800;color:var(--txs);letter-spacing:.4px;margin:12px 0 7px">${titulo.toUpperCase()} (compartilhado)</div>
+        <div style="background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:7px;font-size:13px;line-height:1.55">${corpo}</div>`; }
+    });
+    box.innerHTML=h;
+  }catch(e){}
+}
+async function portalPed(pedId,id,status){
+  let resposta=null;
+  if(status==='concluido'){ resposta=prompt('Mensagem pro paciente (opcional):','Seu documento está pronto. Combinamos a entrega na sessão.'); if(resposta===null)return; }
+  try{
+    const upd={status,atualizado_em:new Date().toISOString()}; if(resposta!=null) upd.resposta=resposta;
+    const{error}=await _SB.from('portal_pedidos').update(upd).eq('id',pedId); if(error)throw error;
+    toast('Pedido atualizado'); portalCarregarPend(id);
+  }catch(e){ toast('Não foi possível atualizar',1); }
 }
 
 /* -- Agendamento -- */
@@ -5480,6 +5609,7 @@ function startApp(){
     try{contarMsgsPanel();}catch(e){}
     try{iniciarWatchMsgs();}catch(e){}
     try{backfillFotoMini();}catch(e){}
+    try{setTimeout(portalSync,2500);}catch(e){}
   }
   if(!localStorage.getItem('dichava_clinica_tut_'+(AUTH?AUTH.id:'local'))) setTimeout(tutStart,400);
   else if(!_DEMO) setTimeout(mostrarLGPDPro,300);

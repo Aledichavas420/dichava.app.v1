@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="theme-color" content="#1B2A1C">
+<meta name="robots" content="noindex, nofollow">
+<title>Portal do paciente — dichava.app</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EFF2EA; --card:#FFFFFF; --ink:#1A241B; --txm:#5F6E5C; --line:#E4E8DE;
+    --verde:#1F3D2B; --verde2:#2FA35F; --acc:#F0A742; --soft:#F4F7F0;
+    --ok:#2FA35F; --warn:#E6B84D; --err:#D9534F; --errbg:#FBECEA;
+    --r:16px; --sh:0 1px 3px rgba(20,40,20,.06),0 6px 20px rgba(20,40,20,.05);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+  a{color:inherit}
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:none;border-radius:999px;padding:12px 18px;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;background:var(--verde);color:#fff;transition:filter .15s,transform .05s}
+  .btn:active{transform:translateY(1px)}
+  .btn:hover{filter:brightness(1.07)}
+  .btn.sm{padding:8px 14px;font-size:13px}
+  .btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+  .btn.block{width:100%}
+  .btn[disabled]{opacity:.55;cursor:default}
+  .card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:18px}
+  .mt{margin-top:14px}
+  input,textarea,select{font:inherit;width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff;color:var(--ink);outline:none}
+  input:focus,textarea:focus,select:focus{border-color:var(--verde2)}
+  textarea{resize:vertical;min-height:84px}
+  label.fld{display:block;font-size:12.5px;font-weight:700;color:var(--txm);margin:0 0 6px}
+  .muted{color:var(--txm)}
+  .pill{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:3px 10px;letter-spacing:.2px}
+  .pill.ok{background:#E7F6EC;color:#1C7A43}
+  .pill.warn{background:#FBF2DA;color:#8A6B12}
+  .pill.err{background:var(--errbg);color:#A33}
+  .pill.mut{background:#EEF1EA;color:#5F6E5C}
+  .sec-h{font-size:13px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--txm);margin:22px 2px 10px}
+  .row{display:flex;align-items:center;gap:12px}
+  .grow{flex:1;min-width:0}
+  .toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:#1A241B;color:#fff;padding:11px 18px;border-radius:999px;font-size:13.5px;font-weight:600;z-index:90;box-shadow:0 8px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(-4px)}
+  .toast.err{background:#8f2d2a}
+  /* header */
+  header.top{background:var(--verde);color:#fff;padding:18px 0 16px;position:sticky;top:0;z-index:20}
+  header.top .logo{font-size:20px;font-weight:800}
+  header.top .logo span{color:var(--acc)}
+  header.top .sub{font-size:12px;color:#B7CDBE;letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+  header.top .who{font-size:13.5px;color:#D7E6DB;margin-top:9px}
+  /* tabs */
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+  nav.tabs button{flex:1;background:none;border:none;padding:9px 2px 10px;font:inherit;font-size:10.5px;font-weight:700;color:var(--txm);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+  nav.tabs button.on{color:var(--verde2)}
+  nav.tabs svg{width:23px;height:23px}
+  main{padding-bottom:92px;min-height:60vh}
+  .empty{text-align:center;color:var(--txm);padding:26px 12px;font-size:14px}
+  .item{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
+  .item:last-child{border-bottom:none}
+  .dateblk{flex:none;width:52px;text-align:center;background:var(--soft);border-radius:12px;padding:7px 4px}
+  .dateblk .d{font-size:19px;font-weight:800;line-height:1}
+  .dateblk .m{font-size:10.5px;font-weight:700;color:var(--txm);text-transform:uppercase;margin-top:2px}
+  .spin{width:20px;height:20px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;display:inline-block;animation:sp .7s linear infinite}
+  .spin.dark{border-color:rgba(31,61,43,.25);border-top-color:var(--verde)}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .center{min-height:70vh;display:flex;align-items:center;justify-content:center;flex-direction:column}
+  .hd{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+  .hd h2{margin:0;font-size:19px;font-weight:800}
+  .toggle{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--txm);cursor:pointer;user-select:none}
+  .toggle input{width:auto}
+  .kpi{display:flex;gap:10px;margin:2px 0 4px}
+  .kpi .b{flex:1;background:var(--soft);border-radius:12px;padding:12px 13px}
+  .kpi .b .n{font-size:20px;font-weight:800}
+  .kpi .b .l{font-size:11.5px;color:var(--txm);font-weight:600;margin-top:1px}
+  .note{background:var(--soft);border-radius:12px;padding:12px 13px;margin-bottom:9px}
+  .note .meta{font-size:11.5px;color:var(--txm);display:flex;align-items:center;gap:8px;margin-top:7px}
+  .linkbtn{background:none;border:none;color:var(--verde2);font:inherit;font-weight:700;font-size:12.5px;cursor:pointer;padding:0}
+  .divider{height:1px;background:var(--line);margin:14px 0}
+  details.fq{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin-bottom:8px;background:#fff}
+  details.fq summary{list-style:none;cursor:pointer;padding:12px 0;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:space-between}
+  details.fq summary::-webkit-details-marker{display:none}
+  details.fq[open] summary{border-bottom:1px solid var(--line)}
+  details.fq .bd{padding:11px 0 14px}
+</style>
+</head>
+<body>
+<div id="app"><div class="center"><span class="spin dark"></span></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+'use strict';
+const SB = supabase.createClient('https://gnpwaywyexcevtzbwiyq.supabase.co','sb_publishable_JBxiSIYDYRBxgBunmedHfA_BJDCffZ4');
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl = n=>'R$ '+(Math.abs(+n||0)).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+function fmtDia(iso){ if(!iso)return{d:'--',m:''}; const[y,m,d]=iso.split('-'); return{d:d,m:MES[(+m||1)-1]||''}; }
+function fmtData(iso){ if(!iso)return'—'; const[y,m,d]=iso.split('-'); return d+'/'+m+'/'+y; }
+let toastT;
+function toast(msg,err){ const t=$('#toast'); t.textContent=msg; t.className='toast on'+(err?' err':''); clearTimeout(toastT); toastT=setTimeout(()=>t.className='toast',2600); }
+
+/* ---------- sessão ---------- */
+let S=null; // {codigo,email,nome,dados}
+function saveSess(){ try{ sessionStorage.setItem('portal_sess', JSON.stringify({codigo:S.codigo,email:S.email})); }catch(e){} }
+function clearSess(){ try{ sessionStorage.removeItem('portal_sess'); }catch(e){} S=null; }
+
+async function boot(){
+  let saved=null; try{ saved=JSON.parse(sessionStorage.getItem('portal_sess')||'null'); }catch(e){}
+  // ?c=CODIGO&e=EMAIL pré-preenche
+  const q=new URLSearchParams(location.search);
+  if(saved && saved.codigo){
+    const r=await doLogin(saved.codigo, saved.email, true);
+    if(r){ return; }
+  }
+  renderLogin(q.get('c')||'', q.get('e')||'');
+}
+
+async function doLogin(codigo,email,silent){
+  try{
+    const{data,error}=await SB.rpc('portal_login',{p_codigo:(codigo||'').trim(),p_email:(email||'').trim()});
+    if(error) throw error;
+    if(!data || !data.ok){ if(!silent) toast('Código ou e-mail não conferem.',1); return false; }
+    S={codigo:(codigo||'').trim(), email:(email||'').trim(), nome:data.nome||'', dados:data.dados||{}};
+    saveSess(); tab='sessoes'; renderApp();
+    return true;
+  }catch(e){ if(!silent) toast('Não foi possível entrar agora.',1); return false; }
+}
+
+/* ---------- login ---------- */
+function renderLogin(c0,e0){
+  document.body.classList.remove('logged');
+  $('#app').innerHTML = `
+  <div class="wrap center" style="gap:0">
+    <div class="card" style="width:100%;max-width:420px;margin-top:0">
+      <div style="text-align:center;margin-bottom:6px">
+        <div style="font-size:24px;font-weight:800;color:var(--verde)">dichava<span style="color:var(--acc)">.app</span></div>
+        <div style="font-size:11.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--txm);margin-top:5px">Portal do paciente</div>
+      </div>
+      <p class="muted" style="font-size:13.5px;text-align:center;margin:12px 0 18px">Acompanhe suas sessões, pagamentos e combine o que precisar com seu profissional.</p>
+      <label class="fld">Código de acesso</label>
+      <input id="in-cod" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Ex: ABCD2345" value="${esc(c0)}" style="text-transform:uppercase;letter-spacing:2px;font-weight:700">
+      <label class="fld" style="margin-top:13px">E-mail cadastrado</label>
+      <input id="in-eml" type="email" autocomplete="email" inputmode="email" placeholder="seu@email.com" value="${esc(e0)}">
+      <button class="btn block mt" id="in-go" style="margin-top:18px" onclick="goLogin()">Entrar</button>
+      <p class="muted" style="font-size:12px;text-align:center;margin:16px 0 2px">O código é entregue pelo seu profissional. O e-mail precisa ser o mesmo do seu cadastro.</p>
+    </div>
+    <p class="muted" style="font-size:11.5px;text-align:center;margin-top:18px">Seus dados ficam protegidos. Ninguém além de você e do seu profissional tem acesso.</p>
+  </div>`;
+  const go=()=>goLogin();
+  $('#in-eml').addEventListener('keydown',e=>{ if(e.key==='Enter') go(); });
+}
+async function goLogin(){
+  const cod=$('#in-cod').value.trim(), eml=$('#in-eml').value.trim();
+  if(!cod||!eml){ toast('Preencha código e e-mail.',1); return; }
+  const b=$('#in-go'); b.disabled=true; b.innerHTML='<span class="spin"></span>';
+  const ok=await doLogin(cod,eml,false);
+  if(!ok){ b.disabled=false; b.textContent='Entrar'; }
+}
+function sair(){ clearSess(); renderLogin('',''); window.scrollTo(0,0); }
+
+/* ---------- app logado ---------- */
+let tab='sessoes';
+const TABS=[
+  {k:'sessoes',  l:'Sessões',    i:'<path d="M3.5 5h17a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/><path d="M2.5 9.3h19"/><path d="M8 3v3M16 3v3"/>'},
+  {k:'pagamentos',l:'Pagamentos',i:'<rect x="2.5" y="6" width="19" height="12.5" rx="2.2"/><path d="M2.5 10h19"/>'},
+  {k:'documentos',l:'Documentos',i:'<path d="M6 3h8l4 4v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v4h4"/>'},
+  {k:'ferramentas',l:'Ferramentas',i:'<path d="M3 11.5a7 7 0 0 1 11.9-5"/><path d="M21 12.5a7 7 0 0 1-11.9 5"/><path d="M14.5 3.5l1 3-3 .5"/><path d="M9.5 20.5l-1-3 3-.5"/>'},
+  {k:'anotacoes',l:'Anotações', i:'<path d="M5 3.5h14a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1Z"/><path d="M8 8h8M8 12h8M8 16h5"/>'},
+];
+function renderApp(){
+  document.body.classList.add('logged');
+  const d=S.dados||{};
+  const prof=(d.prof&&d.prof.nome)?d.prof.nome:'';
+  $('#app').innerHTML = `
+  <header class="top"><div class="wrap">
+    <div class="row">
+      <div class="grow">
+        <div class="logo">dichava<span>.app</span></div>
+        <div class="sub">Portal do paciente</div>
+      </div>
+      <button class="btn ghost sm" style="color:#fff;border-color:rgba(255,255,255,.4)" onclick="sair()">Sair</button>
+    </div>
+    <div class="who">${S.nome?('Olá, '+esc(S.nome.split(' ')[0])+'. '):''}${prof?('Acompanhamento com '+esc(prof)+'.'):'Seu espaço de acompanhamento.'}</div>
+  </div></header>
+  <main class="wrap" id="view"></main>
+  <nav class="tabs">${TABS.map(t=>`<button class="${t.k===tab?'on':''}" onclick="setTab('${t.k}')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${t.i}</svg>${t.l}</button>`).join('')}</nav>`;
+  renderView();
+}
+function setTab(k){ tab=k; document.querySelectorAll('nav.tabs button').forEach((b,i)=>b.classList.toggle('on',TABS[i].k===k)); renderView(); window.scrollTo(0,0); }
+function renderView(){
+  const v=$('#view'); if(!v)return;
+  if(tab==='sessoes') v.innerHTML=viewSessoes();
+  else if(tab==='pagamentos') v.innerHTML=viewPagamentos();
+  else if(tab==='documentos'){ v.innerHTML=viewDocumentosBase(); carregarPedidos(); }
+  else if(tab==='ferramentas') viewFerramentas(v);
+  else if(tab==='anotacoes'){ v.innerHTML=`<div class="sec-h">Minhas anotações</div><div id="notas-box"><div style="text-align:center;padding:20px"><span class="spin dark"></span></div></div>`; carregarNotas(); }
+}
+
+/* ===== Sessões ===== */
+const STL={agendado:['Agendada','mut'],confirmado:['Confirmada','ok'],atendido:['Realizada','ok'],faltou:['Falta','err'],cancelado:['Cancelada','mut']};
+function sessItem(s,showStatus){
+  const dd=fmtDia(s.data), st=STL[s.status]||['',''];
+  return `<div class="item">
+    <div class="dateblk"><div class="d">${dd.d}</div><div class="m">${dd.m}</div></div>
+    <div class="grow">
+      <div style="font-weight:700">${esc(s.tipo||'Sessão')}${s.hora?` <span class="muted" style="font-weight:600">· ${esc(s.hora)}</span>`:''}</div>
+      <div class="muted" style="font-size:12.5px">${fmtData(s.data)}${s.duracao?` · ${s.duracao} min`:''}</div>
+    </div>
+    ${showStatus?`<span class="pill ${st[1]}">${st[0]}</span>`:''}
+  </div>`;
+}
+function viewSessoes(){
+  const d=S.dados||{};
+  const prox=(d.proximas||[]), hist=(d.historico||[]);
+  const upd=d.atualizado_em?('Atualizado em '+fmtData((d.atualizado_em||'').slice(0,10))):'';
+  let h=`<div class="sec-h">Próximas sessões</div>`;
+  h+= prox.length? `<div class="card">${prox.map(s=>sessItem(s,true)).join('')}</div>` : `<div class="card empty">Nenhuma sessão agendada por enquanto.</div>`;
+  h+=`<div class="sec-h">Histórico</div>`;
+  h+= hist.length? `<div class="card">${hist.map(s=>sessItem(s,true)).join('')}</div>` : `<div class="card empty">Seu histórico de sessões aparece aqui.</div>`;
+  if(upd) h+=`<p class="muted" style="font-size:11.5px;text-align:center;margin-top:14px">${upd}</p>`;
+  return h;
+}
+
+/* ===== Pagamentos ===== */
+function viewPagamentos(){
+  const p=(S.dados&&S.dados.pagamentos)||{};
+  const itens=p.itens||[];
+  let h=`<div class="sec-h">Pagamentos</div>`;
+  h+=`<div class="kpi">
+    <div class="b"><div class="n" style="${(+p.atrasado>0)?'color:var(--err)':''}">${brl(p.atrasado||0)}</div><div class="l">Em atraso</div></div>
+    <div class="b"><div class="n">${brl(p.aberto||0)}</div><div class="l">Em aberto</div></div>
+  </div>`;
+  if(+p.atrasado>0) h+=`<div class="card" style="background:var(--errbg);box-shadow:none;border:1px solid #F0CFCB;margin-top:4px;font-size:13.5px;color:#9a3a37">Há valores em atraso. Se precisar, combine com seu profissional pela aba Documentos ou direto com ele.</div>`;
+  h+=`<div class="card mt">`;
+  h+= itens.length? itens.map(it=>{
+    const st = it.pago?['Pago','ok'] : (it.atrasado?['Em atraso','err']:['Em aberto','warn']);
+    return `<div class="item"><div class="grow">
+        <div style="font-weight:700">${esc(it.descricao||'Sessão')}</div>
+        <div class="muted" style="font-size:12.5px">${fmtData(it.data)}</div>
+      </div>
+      <div style="text-align:right;flex:none">
+        <div style="font-weight:800">${brl(it.valor)}</div>
+        <span class="pill ${st[1]}" style="margin-top:3px">${st[0]}</span>
+      </div></div>`;
+  }).join('') : `<div class="empty">Nada registrado por aqui ainda.</div>`;
+  h+=`</div>`;
+  h+=`<p class="muted" style="font-size:11.5px;text-align:center;margin-top:14px">Os valores são lançados pelo seu profissional.</p>`;
+  return h;
+}
+
+/* ===== Documentos ===== */
+const TIPOS_DOC=[['relatorio','Relatório'],['atestado','Atestado'],['declaracao','Declaração de comparecimento'],['recibo','Recibo'],['outro','Outro']];
+const STPED={aberto:['Recebido','warn'],em_andamento:['Em andamento','warn'],concluido:['Pronto','ok']};
+function viewDocumentosBase(){
+  return `<div class="sec-h">Pedir um documento</div>
+  <div class="card">
+    <label class="fld">Tipo</label>
+    <select id="ped-tipo">${TIPOS_DOC.map(t=>`<option value="${t[0]}">${t[1]}</option>`).join('')}</select>
+    <label class="fld" style="margin-top:12px">Detalhes (opcional)</label>
+    <textarea id="ped-desc" placeholder="Ex: período, finalidade, para quem é destinado..."></textarea>
+    <button class="btn block mt" id="ped-go" style="margin-top:14px" onclick="pedirDoc()">Enviar pedido</button>
+    <p class="muted" style="font-size:12px;margin:12px 2px 0">Seu profissional recebe o pedido e responde quando o documento estiver pronto.</p>
+  </div>
+  <div class="sec-h">Meus pedidos</div>
+  <div id="ped-box"><div style="text-align:center;padding:16px"><span class="spin dark"></span></div></div>`;
+}
+async function pedirDoc(){
+  const tipo=$('#ped-tipo').value, desc=$('#ped-desc').value.trim();
+  const b=$('#ped-go'); b.disabled=true; b.innerHTML='<span class="spin"></span>';
+  try{
+    const{error}=await SB.rpc('portal_pedido_criar',{p_codigo:S.codigo,p_email:S.email,p_tipo:tipo,p_descricao:desc});
+    if(error) throw error;
+    $('#ped-desc').value=''; toast('Pedido enviado.'); carregarPedidos();
+  }catch(e){ toast('Não foi possível enviar.',1); }
+  b.disabled=false; b.textContent='Enviar pedido';
+}
+async function carregarPedidos(){
+  const box=$('#ped-box'); if(!box)return;
+  try{
+    const{data,error}=await SB.rpc('portal_pedidos_listar',{p_codigo:S.codigo,p_email:S.email});
+    if(error) throw error;
+    const list=data||[];
+    if(!list.length){ box.innerHTML=`<div class="card empty">Você ainda não pediu nenhum documento.</div>`; return; }
+    box.innerHTML=`<div class="card">`+list.map(p=>{
+      const tl=(TIPOS_DOC.find(t=>t[0]===p.tipo)||[p.tipo,p.tipo])[1];
+      const st=STPED[p.status]||['',''];
+      return `<div class="item"><div class="grow">
+        <div style="font-weight:700">${esc(tl)}</div>
+        ${p.descricao?`<div class="muted" style="font-size:12.5px">${esc(p.descricao)}</div>`:''}
+        <div class="muted" style="font-size:11.5px;margin-top:3px">Pedido em ${fmtData((p.criado_em||'').slice(0,10))}</div>
+        ${p.resposta?`<div style="background:var(--soft);border-radius:10px;padding:9px 11px;margin-top:8px;font-size:13px">${esc(p.resposta)}</div>`:''}
+      </div><span class="pill ${st[1]}" style="flex:none">${st[0]}</span></div>`;
+    }).join('')+`</div>`;
+  }catch(e){ box.innerHTML=`<div class="card empty">Não foi possível carregar seus pedidos.</div>`; }
+}
+
+/* ===== Anotações ===== */
+let NOTAS=[];
+async function carregarNotas(){
+  const box=$('#notas-box'); if(!box)return;
+  try{
+    const{data,error}=await SB.rpc('portal_notas_listar',{p_codigo:S.codigo,p_email:S.email});
+    if(error) throw error;
+    NOTAS=data||[]; renderNotas();
+  }catch(e){ box.innerHTML=`<div class="card empty">Não foi possível carregar as anotações.</div>`; }
+}
+function renderNotas(){
+  const box=$('#notas-box'); if(!box)return;
+  box.innerHTML=`
+  <div class="card">
+    <textarea id="nt-new" placeholder="Escreva uma anotação para você. Se quiser, pode compartilhar com seu profissional."></textarea>
+    <div class="row" style="justify-content:space-between;margin-top:10px">
+      <label class="toggle"><input type="checkbox" id="nt-share"> Compartilhar com profissional</label>
+      <button class="btn sm" id="nt-go" onclick="salvarNota()">Salvar</button>
+    </div>
+  </div>
+  <div class="mt">${NOTAS.length? NOTAS.map(notaCard).join('') : '<div class="card empty">Nenhuma anotação ainda.</div>'}</div>`;
+}
+function notaCard(n){
+  return `<div class="note" id="nt-${n.id}">
+    <div style="white-space:pre-wrap;font-size:14px">${esc(n.texto)}</div>
+    <div class="meta">
+      <span>${fmtData((n.atualizado_em||n.criado_em||'').slice(0,10))}</span>
+      ${n.compartilhada?'<span class="pill ok">Compartilhada</span>':'<span class="pill mut">Só sua</span>'}
+      <span class="grow"></span>
+      <button class="linkbtn" onclick="editarNota('${n.id}')">Editar</button>
+      <button class="linkbtn" style="color:var(--err)" onclick="apagarNota('${n.id}')">Apagar</button>
+    </div>
+  </div>`;
+}
+async function salvarNota(){
+  const txt=$('#nt-new').value.trim(), share=$('#nt-share').checked;
+  if(!txt){ toast('Escreva algo primeiro.',1); return; }
+  const b=$('#nt-go'); b.disabled=true; b.innerHTML='<span class="spin"></span>';
+  try{
+    const{error}=await SB.rpc('portal_nota_salvar',{p_codigo:S.codigo,p_email:S.email,p_id:null,p_texto:txt,p_compartilhada:share});
+    if(error) throw error;
+    toast('Anotação salva.'); await carregarNotas();
+  }catch(e){ toast('Não foi possível salvar.',1); b.disabled=false; b.textContent='Salvar'; }
+}
+function editarNota(id){
+  const n=NOTAS.find(x=>x.id===id); if(!n)return;
+  const el=$('#nt-'+id); if(!el)return;
+  el.innerHTML=`<textarea id="ed-${id}">${esc(n.texto)}</textarea>
+    <div class="row" style="justify-content:space-between;margin-top:10px">
+      <label class="toggle"><input type="checkbox" id="eds-${id}" ${n.compartilhada?'checked':''}> Compartilhar com profissional</label>
+      <div style="display:flex;gap:8px">
+        <button class="btn ghost sm" onclick="renderNotas()">Cancelar</button>
+        <button class="btn sm" onclick="confirmarEdicao('${id}')">Salvar</button>
+      </div>
+    </div>`;
+}
+async function confirmarEdicao(id){
+  const txt=$('#ed-'+id).value.trim(), share=$('#eds-'+id).checked;
+  if(!txt){ toast('A anotação não pode ficar vazia.',1); return; }
+  try{
+    const{error}=await SB.rpc('portal_nota_salvar',{p_codigo:S.codigo,p_email:S.email,p_id:id,p_texto:txt,p_compartilhada:share});
+    if(error) throw error;
+    toast('Anotação atualizada.'); await carregarNotas();
+  }catch(e){ toast('Não foi possível salvar.',1); }
+}
+async function apagarNota(id){
+  if(!confirm('Apagar esta anotação?'))return;
+  try{
+    const{error}=await SB.rpc('portal_nota_apagar',{p_codigo:S.codigo,p_email:S.email,p_id:id});
+    if(error) throw error;
+    toast('Anotação apagada.'); await carregarNotas();
+  }catch(e){ toast('Não foi possível apagar.',1); }
+}
+
+/* ===== Ferramentas ===== */
+function viewFerramentas(v){
+  v.innerHTML=`<div class="sec-h">Ferramentas do seu processo</div>
+  <details class="fq" id="f-registro"><summary>Registro entre sessões <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="bd" id="bd-registro"><div style="text-align:center;padding:12px"><span class="spin dark"></span></div></div></details>
+  <details class="fq" id="f-plano"><summary>Plano de enfrentamento <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="bd" id="bd-plano"><div style="text-align:center;padding:12px"><span class="spin dark"></span></div></div></details>`;
+  $('#f-registro').addEventListener('toggle',function(){ if(this.open) carregarFerramenta('registro'); },{once:false});
+  $('#f-plano').addEventListener('toggle',function(){ if(this.open) carregarFerramenta('plano'); },{once:false});
+}
+const FERR={registro:{loaded:false},plano:{loaded:false}};
+async function carregarFerramenta(chave){
+  const bd=$('#bd-'+chave); if(!bd)return;
+  if(FERR[chave].loaded){ return; }
+  try{
+    const{data,error}=await SB.rpc('portal_ferramenta_ler',{p_codigo:S.codigo,p_email:S.email,p_chave:chave});
+    if(error) throw error;
+    FERR[chave]={loaded:true, dados:(data&&data.dados)||{}, compartilhada:!!(data&&data.compartilhada)};
+    if(chave==='registro') renderRegistro(); else renderPlano();
+  }catch(e){ bd.innerHTML=`<div class="empty">Não foi possível carregar.</div>`; }
+}
+function renderRegistro(){
+  const bd=$('#bd-registro'); if(!bd)return; const d=FERR.registro.dados||{};
+  bd.innerHTML=`<p class="muted" style="font-size:13px;margin:0 0 12px">Anote como foi sua semana e o que você quer levar para a próxima sessão. Pode compartilhar com seu profissional para ele chegar junto.</p>
+    <label class="fld">Como foi minha semana</label>
+    <textarea id="rg-semana" placeholder="O que pesou, o que ajudou, situações importantes...">${esc(d.semana||'')}</textarea>
+    <label class="fld" style="margin-top:12px">O que quero levar pra sessão</label>
+    <textarea id="rg-levar" placeholder="Temas, dúvidas, o que não quer esquecer de falar...">${esc(d.levar||'')}</textarea>
+    <div class="row" style="justify-content:space-between;margin-top:12px">
+      <label class="toggle"><input type="checkbox" id="rg-share" ${FERR.registro.compartilhada?'checked':''}> Compartilhar com profissional</label>
+      <button class="btn sm" id="rg-go" onclick="salvarRegistro()">Salvar</button>
+    </div>
+    ${d.atualizado_em?`<p class="muted" style="font-size:11px;margin:10px 2px 0">Atualizado em ${fmtData((FERR.registro.at||'').slice(0,10))}</p>`:''}`;
+}
+async function salvarRegistro(){
+  const dados={semana:$('#rg-semana').value.trim(), levar:$('#rg-levar').value.trim()};
+  const share=$('#rg-share').checked;
+  const b=$('#rg-go'); b.disabled=true; b.innerHTML='<span class="spin"></span>';
+  try{
+    const{error}=await SB.rpc('portal_ferramenta_salvar',{p_codigo:S.codigo,p_email:S.email,p_chave:'registro',p_dados:dados,p_compartilhada:share});
+    if(error) throw error;
+    FERR.registro.dados=dados; FERR.registro.compartilhada=share; toast('Registro salvo.');
+  }catch(e){ toast('Não foi possível salvar.',1); }
+  b.disabled=false; b.textContent='Salvar';
+}
+function renderPlano(){
+  const bd=$('#bd-plano'); if(!bd)return; const d=FERR.plano.dados||{};
+  bd.innerHTML=`<p class="muted" style="font-size:13px;margin:0 0 12px">Um mapa seu, para consultar nos momentos difíceis. Monte no seu tempo, com seu profissional se quiser.</p>
+    <label class="fld">Meus gatilhos</label>
+    <textarea id="pl-gat" placeholder="Situações, lugares, pessoas ou sentimentos que costumam disparar...">${esc(d.gatilhos||'')}</textarea>
+    <label class="fld" style="margin-top:12px">Sinais de alerta</label>
+    <textarea id="pl-sin" placeholder="Como meu corpo e minha cabeça avisam que algo está difícil...">${esc(d.sinais||'')}</textarea>
+    <label class="fld" style="margin-top:12px">O que me ajuda (estratégias)</label>
+    <textarea id="pl-est" placeholder="O que já funcionou, o que posso fazer para me cuidar e reduzir riscos...">${esc(d.estrategias||'')}</textarea>
+    <label class="fld" style="margin-top:12px">Minha rede de apoio</label>
+    <textarea id="pl-apo" placeholder="Quem posso chamar, contatos e serviços de apoio...">${esc(d.apoios||'')}</textarea>
+    <div class="row" style="justify-content:space-between;margin-top:12px">
+      <label class="toggle"><input type="checkbox" id="pl-share" ${FERR.plano.compartilhada?'checked':''}> Compartilhar com profissional</label>
+      <button class="btn sm" id="pl-go" onclick="salvarPlano()">Salvar</button>
+    </div>`;
+}
+async function salvarPlano(){
+  const dados={gatilhos:$('#pl-gat').value.trim(),sinais:$('#pl-sin').value.trim(),estrategias:$('#pl-est').value.trim(),apoios:$('#pl-apo').value.trim()};
+  const share=$('#pl-share').checked;
+  const b=$('#pl-go'); b.disabled=true; b.innerHTML='<span class="spin"></span>';
+  try{
+    const{error}=await SB.rpc('portal_ferramenta_salvar',{p_codigo:S.codigo,p_email:S.email,p_chave:'plano',p_dados:dados,p_compartilhada:share});
+    if(error) throw error;
+    FERR.plano.dados=dados; FERR.plano.compartilhada=share; toast('Plano salvo.');
+  }catch(e){ toast('Não foi possível salvar.',1); }
+  b.disabled=false; b.textContent='Salvar';
+}
+
+boot();
+</script>
+</body>
+</html>
