@@ -1275,6 +1275,7 @@ async function carregarCerts(){
     renderCerts();
   }catch(e){ c.innerHTML='<div style="padding:8px;color:#E7484D">Erro ao carregar. Você rodou o <b>certificados-setup.sql</b> no Supabase? ('+esc(e.message||e)+')</div>'; }
 }
+function fmtCPFadm(c){var d=(c||'').replace(/\D/g,'');return d.length===11?d.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4'):(c||'');}
 function renderCerts(){
   const c=document.getElementById('certs-lista');
   if(!_CERTS_EV.length){ c.innerHTML='<div style="padding:8px;color:var(--txm)">Nenhuma roda ainda. Crie a primeira acima.</div>'; return; }
@@ -1304,7 +1305,7 @@ function certPrRow(p){
     ? '<a class="btn ghost sm" href="'+location.origin+'/validar/?c='+encodeURIComponent(p.codigo)+'" target="_blank" rel="noopener">Ver</a><button class="btn ghost sm" onclick="emitirCert(\''+p.id+'\',true)">Reenviar</button>'
     : '<button class="btn sm" onclick="emitirCert(\''+p.id+'\')">Emitir e enviar</button>';
   return '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)">'
-    +'<div style="min-width:0;flex:1"><div style="font-weight:600;font-size:13.5px">'+esc(p.nome)+'</div>'
+    +'<div style="min-width:0;flex:1"><div style="font-weight:600;font-size:13.5px">'+esc(p.nome)+(p.cpf?' <span style="font-weight:500;color:var(--txm)">· CPF '+esc(fmtCPFadm(p.cpf))+'</span>':'')+'</div>'
     +'<div style="font-size:12px;color:var(--txm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(p.email)+(p.codigo?' · '+esc(p.codigo):'')+' · '+st+'</div></div>'
     +'<div style="display:flex;gap:6px;flex:none">'+acts+'</div></div>';
 }
