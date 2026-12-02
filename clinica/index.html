@@ -3856,16 +3856,19 @@ function formPaciente(id){
         <div class="field"><label>Frequência</label><select id="f-freq">
           ${[['','—'],['semanal','Semanal'],['quinzenal','Quinzenal'],['mensal','Mensal'],['avulsa','Avulsa / sob demanda']].map(([k,v])=>`<option value="${k}" ${k===(p.frequencia||'')?'selected':''}>${v}</option>`).join('')}
         </select></div>
-        <div class="field"><label>Cobrança</label><select id="f-cobranca">
-          <option value="avulso" ${p.cobranca!=='pacote'?'selected':''}>Avulsa (por sessão)</option>
-          <option value="pacote" ${p.cobranca==='pacote'?'selected':''}>Pacote (fechado/mensal)</option>
+        <div class="field"><label>Cobrança</label><select id="f-cobranca" onchange="_cobToggle()">
+          <option value="avulso" ${(p.cobranca!=='pacote'&&p.cobranca!=='mensalidade')?'selected':''}>Avulsa (por sessão)</option>
+          <option value="pacote" ${p.cobranca==='pacote'?'selected':''}>Pacote (fechado)</option>
+          <option value="mensalidade" ${p.cobranca==='mensalidade'?'selected':''}>Mensalidade (recorrente)</option>
         </select></div>
       </div>
       <div class="row2">
-        <div class="field"><label>Valor (R$)</label><input id="f-valorsess" type="number" step="0.01" min="0" value="${p.valorSessao!=null&&p.valorSessao!==''?esc(p.valorSessao):''}" placeholder="Ex.: 180"></div>
+        <div class="field"><label id="lbl-valorsess">Valor (R$)</label><input id="f-valorsess" type="number" step="0.01" min="0" value="${p.valorSessao!=null&&p.valorSessao!==''?esc(p.valorSessao):''}" placeholder="Ex.: 180"></div>
         <div class="field"><label>Meio de pagamento</label><select id="f-formapg">${Object.entries(PAG).map(([k,v])=>`<option value="${k}" ${k===(p.formaPagamento||'')?'selected':''}>${v}</option>`).join('')}</select></div>
       </div>
-      <div style="font-size:11.5px;color:var(--txs);margin:-4px 0 8px">Valor e forma já entram automático quando você agenda com este paciente. Se a frequência for <b>semanal</b> ou <b>quinzenal</b>, o agendamento já sugere a série recorrente.</div>
+      <div class="field" id="wrap-venc" style="display:none"><label>Dia de vencimento da mensalidade</label>
+        <select id="f-venc">${[5,10,20].map(d=>`<option value="${d}" ${(+p.vencimentoDia||5)===d?'selected':''}>Todo dia ${d}</option>`).join('')}</select></div>
+      <div style="font-size:11.5px;color:var(--txs);margin:-4px 0 8px">Valor e forma já entram automático quando você agenda com este paciente. Se a frequência for <b>semanal</b> ou <b>quinzenal</b>, o agendamento já sugere a série recorrente. Na <b>mensalidade</b>, o portal do paciente mostra o valor e a data de vencimento.</div>
       <div class="field"><label>Tags (separadas por vírgula)</label><input id="f-tags" value="${esc((p.tags||[]).join(', '))}" placeholder="ativo, retorno..."></div>
       <div class="field"><label>Observações</label><textarea id="f-obs" placeholder="Notas gerais (alergias, condições, etc.)">${esc(p.obs||'')}</textarea></div>
     </div>
@@ -3873,7 +3876,12 @@ function formPaciente(id){
       <button class="btn ghost" onclick="closeModal()">Cancelar</button>
       <button class="btn" onclick="savePaciente('${id||''}')">Salvar</button></div>
   </div>`);
-  setTimeout(()=>$('#f-nome')?.focus(),50);
+  setTimeout(()=>{ $('#f-nome')?.focus(); _cobToggle(); },50);
+}
+function _cobToggle(){
+  const c=$('#f-cobranca')?$('#f-cobranca').value:''; const w=$('#wrap-venc'); const lv=$('#lbl-valorsess');
+  if(w) w.style.display=(c==='mensalidade')?'':'none';
+  if(lv) lv.textContent=(c==='mensalidade')?'Valor da mensalidade (R$)':'Valor (R$)';
 }
 function savePaciente(id){
   const nome=$('#f-nome').value.trim();
@@ -3881,7 +3889,7 @@ function savePaciente(id){
   const data={nome,nascimento:$('#f-nasc').value,telefone:$('#f-tel').value.trim(),email:$('#f-email').value.trim(),
     cpf:$('#f-cpf').value.trim(),endereco:$('#f-end').value.trim(),obs:$('#f-obs').value.trim(),
     emergNome:$('#f-emnome').value.trim(),emergTel:$('#f-emtel').value.trim(),emergParen:$('#f-empar').value.trim(),
-    valorSessao:$('#f-valorsess').value!==''?(+$('#f-valorsess').value||0):'',cobranca:$('#f-cobranca').value,formaPagamento:$('#f-formapg').value,frequencia:$('#f-freq').value,
+    valorSessao:$('#f-valorsess').value!==''?(+$('#f-valorsess').value||0):'',cobranca:$('#f-cobranca').value,vencimentoDia:(+($('#f-venc')&&$('#f-venc').value)||5),formaPagamento:$('#f-formapg').value,frequencia:$('#f-freq').value,
     status:($('#f-status')&&$('#f-status').value)||'ativo',
     tags:$('#f-tags').value.split(',').map(s=>s.trim()).filter(Boolean)};
   if(id){ Object.assign(pac(id),data); logAudit('paciente_editado','Paciente: '+nome); } else { DB.pacientes.push({id:uid(),...data,criadoEm:now()}); logAudit('paciente_criado','Paciente: '+nome); }
@@ -3972,7 +3980,7 @@ function openPaciente(id){
         <div><div class="il">CPF</div><div class="iv">${esc(p.cpf||'—')}</div></div>
         <div><div class="il">Endereço</div><div class="iv">${esc(p.endereco||'—')}</div></div>
         <div><div class="il">Frequência</div><div class="iv">${p.frequencia?({semanal:'Semanal',quinzenal:'Quinzenal',mensal:'Mensal',avulsa:'Avulsa'}[p.frequencia]||esc(p.frequencia)):'—'}</div></div>
-        <div><div class="il">Valor</div><div class="iv">${(p.valorSessao!=null&&p.valorSessao!=='')?brl(+p.valorSessao)+(p.cobranca==='pacote'?' · pacote':' · avulsa'):'—'}</div></div>
+        <div><div class="il">Valor</div><div class="iv">${(p.valorSessao!=null&&p.valorSessao!=='')?brl(+p.valorSessao)+(p.cobranca==='mensalidade'?(' · mensalidade (vence dia '+(+p.vencimentoDia||5)+')'):p.cobranca==='pacote'?' · pacote':' · avulsa'):'—'}</div></div>
         <div><div class="il">Pagamento</div><div class="iv">${p.formaPagamento?esc(PAG[p.formaPagamento]||p.formaPagamento):'—'}</div></div>
       </div>
       ${p.emergNome||p.emergTel?`<div style="background:var(--erf);border-radius:11px;padding:11px 13px;margin-bottom:16px;font-size:13.5px"><b style="color:var(--er)">Emergência:</b> ${esc(p.emergNome||'—')}${p.emergParen?' ('+esc(p.emergParen)+')':''}${p.emergTel?' · <a href="tel:'+esc(p.emergTel.replace(/[^0-9+]/g,''))+'" style="color:var(--er);font-weight:700">'+esc(p.emergTel)+'</a>':''}</div>`:''}
@@ -4010,8 +4018,11 @@ function snapshotPaciente(id){
   const itens=cobr.slice(0,40).map(a=>{ const pago=!!a.pago; const atr=(!pago&&a.data<t);
     if(!pago){ aberto+=(+a.valor||0); if(atr) atrasado+=(+a.valor||0); }
     return {data:a.data,descricao:a.tipo||'Sessão',valor:+a.valor||0,pago,atrasado:atr}; });
+  const plano=(p.cobranca==='mensalidade')
+    ? {tipo:'mensalidade', valor:(+p.valorSessao||0), dia:(+p.vencimentoDia||5), freq:(p.frequencia||'')}
+    : {tipo:(p.cobranca||'avulso')};
   return {prof:{nome:(AUTH&&AUTH.nome)||DB.config.profissional||'',clinica:(CLINICA&&CLINICA.nome)||DB.config.clinica||''},
-    atualizado_em:new Date().toISOString(), proximas, historico, pagamentos:{itens,aberto,atrasado}};
+    atualizado_em:new Date().toISOString(), proximas, historico, pagamentos:{itens,aberto,atrasado,plano}};
 }
 let _portalT=null;
 function portalSyncAgendar(){ if(!CLINICA||!_SB||_DEMO)return; clearTimeout(_portalT); _portalT=setTimeout(portalSync,1600); }
