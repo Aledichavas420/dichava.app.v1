@@ -2329,33 +2329,30 @@ function viewDash(){
 
   // aniversariantes do mês
   const mm=t.slice(5,7);
+  const hojeDD=t.slice(8,10);
   const aniv=DB.pacientes.filter(p=>p.nascimento&&p.nascimento.slice(5,7)===mm)
     .sort((a,b)=>a.nascimento.slice(8,10).localeCompare(b.nascimento.slice(8,10)));
-  const hojeDD=t.slice(8,10);
-  const anivHoje=DB.pacientes.filter(p=>p.nascimento&&p.nascimento.slice(5,10)===t.slice(5,10));
-  let anivHojeHtml = anivHoje.length ? `<div class="card" style="padding:15px 16px;margin-bottom:6px;border:1.5px solid #E6B84D">
+  let anivHtml = aniv.length ? `<div class="card" style="padding:15px 16px;margin-bottom:6px;border:1.5px solid #E6B84D">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:11px">
       <svg viewBox="0 0 24 24" fill="none" stroke="#D79A1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px;flex:none"><path d="M4 20h16"/><path d="M5 20v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M4 15c1.4 1.3 3 1.3 4.5 0s3-1.3 4.5 0 3 1.3 4.5 0"/><path d="M12 8V6"/><circle cx="12" cy="4.4" r="1"/></svg>
-      <div><div style="font-weight:800;font-size:15.5px">Aniversário hoje</div><div style="font-size:12.5px;color:var(--txm)">Mande os parabéns pra quem você cuida.</div></div>
+      <div style="flex:1;min-width:0"><div style="font-weight:800;font-size:15.5px">Aniversariantes do mês</div><div style="font-size:12.5px;color:var(--txm)">Mande os parabéns pra quem você cuida.</div></div>
+      <span style="font-size:12px;color:var(--txm);font-weight:700;flex:none">${aniv.length}</span>
     </div>
-    <div style="display:flex;flex-direction:column;gap:8px">${anivHoje.map(p=>{
+    <div style="display:flex;flex-direction:column;gap:8px">${aniv.map(p=>{
+      const dd=p.nascimento.slice(8,10); const isHoje=dd===hojeDD;
       const tel=(p.telefone||'').replace(/\D/g,''); const num=tel?(tel.length<=11?('55'+tel):tel):'';
       const msg='Feliz aniversário, '+(p.nome||'').split(' ')[0]+'! Que seu dia seja leve e cheio de cuidado. Um abraço.';
       const wa=num?`<a class="btn sm" style="text-decoration:none" href="https://wa.me/${num}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Enviar parabéns</a>`:`<span style="font-size:11.5px;color:var(--txm);align-self:center">sem telefone</span>`;
       const id=idade(p.nascimento);
-      return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(230,184,77,.12);border-radius:12px;padding:9px 12px">
-        <div style="min-width:0"><b>${esc(p.nome)}</b>${id!=null?` <span style="color:var(--txm);font-size:12.5px">· ${id} anos</span>`:''}</div>
+      return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:${isHoje?'rgba(230,184,77,.24)':'rgba(230,184,77,.1)'};border-radius:12px;padding:9px 12px">
+        <div style="min-width:0"><b>${esc(p.nome)}</b> <span style="color:var(--txm);font-size:12.5px">· ${dd}/${mm}${id!=null?' · '+id+' anos':''}</span>${isHoje?' <span style="background:#E6B84D;color:#3a2c05;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;margin-left:4px">hoje</span>':''}</div>
         <div style="display:flex;gap:6px;flex:none;align-items:center">${wa}<button class="btn ghost sm" onclick="openPaciente('${p.id}')">Ver</button></div>
       </div>`;
     }).join('')}</div>
   </div>` : '';
-  let anivHtml = aniv.length ? `<div class="card" style="padding:14px 16px"><div style="display:flex;flex-wrap:wrap;gap:8px">
-    ${aniv.map(p=>{const dd=p.nascimento.slice(8,10);const isHoje=dd===hojeDD;return `<button class="chip ${isHoje?'a':'v'}" style="cursor:pointer;padding:6px 12px" onclick="openPaciente('${p.id}')">${isHoje?'':''}${esc(p.nome.split(' ')[0])} · ${dd}/${mm}</button>`}).join('')}
-  </div></div>` : '';
 
-  return `<div id="checklist-box"></div>` + kpis + anivHojeHtml
+  return `<div id="checklist-box"></div>` + kpis + anivHtml
     + `<div class="sec-title">Agenda de hoje <span class="grow"></span><button class="btn sm ghost" onclick="go('agenda')">Ver agenda →</button></div>`+ag
-    + (aniv.length?`<div class="sec-title">Aniversariantes do mês <span class="grow"></span><span style="font-size:12px;color:var(--txm);font-weight:600">${aniv.length}</span></div>`+anivHtml:'')
     + `<div class="sec-title">Próximas consultas</div>`+proxHtml;
 }
 /* ===== Checklist "Comece por aqui" (primeiros passos) ===== */
