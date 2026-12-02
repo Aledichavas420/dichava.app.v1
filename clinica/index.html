@@ -4043,6 +4043,7 @@ function portalSecHTML(p){
         <button class="btn sm" onclick="portalWhats('${p.id}')">Enviar por WhatsApp</button>
         <button class="btn sm ghost" onclick="portalCopiar('${p.id}')">Copiar acesso</button>
         <button class="btn sm ghost" onclick="portalContratos('${p.id}')">Contrato no portal</button>
+        <button class="btn sm ghost" onclick="portalMateriais('${p.id}')">Materiais</button>
         <button class="btn sm ghost" style="color:var(--er)" onclick="portalDesativar('${p.id}')">Desativar</button>
       </div>
       <div id="pt-pend-${p.id}" style="margin-top:4px"></div>
@@ -4101,9 +4102,9 @@ async function portalCarregarPend(id){
       h+=notas.map(n=>`<div style="background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:7px;font-size:13px;white-space:pre-wrap">${esc(n.texto)}<div style="font-size:11px;color:var(--txs);margin-top:5px">${fmtDate((n.atualizado_em||'').slice(0,10))}</div></div>`).join('');
     }
     ferr.forEach(f=>{ const d=f.dados||{}; let corpo='';
-      if(f.chave==='registro'){ corpo=(d.semana?('<b>Semana:</b> '+esc(d.semana)):'')+(d.levar?('<br><b>Levar pra sessão:</b> '+esc(d.levar)):''); }
+      if(f.chave==='registro'){ corpo=['pesou|O que pesou','foco|Foco','tentei|Já tentei','afeta|Afeta o dia a dia','espero|Espera da sessão'].map(kv=>{const[k,l]=kv.split('|');return d[k]?('<b>'+l+':</b> '+esc(d[k])):'';}).filter(Boolean).join('<br>'); }
       else if(f.chave==='plano'){ corpo=['gatilhos|Gatilhos','sinais|Sinais de alerta','estrategias|Estratégias','apoios|Rede de apoio'].map(kv=>{const[k,l]=kv.split('|');return d[k]?('<b>'+l+':</b> '+esc(d[k])):'';}).filter(Boolean).join('<br>'); }
-      if(corpo){ const titulo=f.chave==='registro'?'Registro entre sessões':'Plano de enfrentamento';
+      if(corpo){ const titulo=f.chave==='registro'?'Preparar a próxima sessão':'Plano de enfrentamento';
         h+=`<div style="font-size:12px;font-weight:800;color:var(--txs);letter-spacing:.4px;margin:12px 0 7px">${titulo.toUpperCase()} (compartilhado)</div>
         <div style="background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:7px;font-size:13px;line-height:1.55">${corpo}</div>`; }
     });
@@ -4158,25 +4159,85 @@ async function portalDesvincContrato(cid,pacId){
     toast('Retirado do portal'); portalContratos(pacId);
   }catch(e){ toast('Não foi possível',1); }
 }
-/* pedidos de documento em aberto (todos os pacientes) — aviso na Visão geral */
-let PORTAL_PEND=[];
-async function carregarPortalPend(){
-  if(!CLINICA||!_SB||_DEMO){ PORTAL_PEND=[]; return; }
+/* materiais compartilhados com o paciente no portal */
+async function portalMateriais(id){
+  const p=pac(id); if(!_SB){ toast('Sem conexão',1); return; }
+  openModal(`<div class="modal"><div class="modal-head"><h3>Materiais no portal</h3><button aria-label="Fechar" title="Fechar" class="icon-btn" onclick="closeModal()">✕</button></div>
+    <div class="modal-body">
+      <p style="font-size:13px;color:var(--txs);margin:0 0 10px">Compartilhe textos, exercícios ou links com <b>${esc(p.nome)}</b>. Aparecem na aba Materiais do portal.</p>
+      <div class="field"><label>Título</label><input id="mt-tit" placeholder="Ex: Exercício de respiração"></div>
+      <div class="field"><label>Link (opcional)</label><input id="mt-url" placeholder="https://..."></div>
+      <div class="field"><label>Descrição (opcional)</label><textarea id="mt-desc" placeholder="Uma orientação curta"></textarea></div>
+      <button class="btn sm" id="mt-go" onclick="portalMatAdd('${id}')">Adicionar</button>
+      <div id="mt-box" style="margin-top:14px"><div style="text-align:center;padding:12px"><span class="spin"></span></div></div>
+    </div></div>`);
+  portalMatLista(id);
+}
+async function portalMatLista(id){
+  const box=document.getElementById('mt-box'); if(!box)return;
   try{
-    const{data,error}=await _SB.from('portal_pedidos')
-      .select('id,tipo,descricao,criado_em,acesso:portal_acessos!inner(pac_local_id,nome,clinica_id)')
-      .neq('status','concluido').eq('acesso.clinica_id',CLINICA.id)
-      .order('criado_em',{ascending:false});
-    if(error) throw error;
-    PORTAL_PEND=(data||[]).map(x=>({id:x.id,tipo:x.tipo,descricao:x.descricao,
-      pac_local_id:x.acesso&&x.acesso.pac_local_id, nome:x.acesso&&x.acesso.nome}));
-  }catch(e){ PORTAL_PEND=[]; }
+    const{data,error}=await _SB.from('portal_materiais').select('id,titulo,url,descricao,criado_em').eq('clinica_id',CLINICA.id).eq('pac_local_id',id).order('criado_em',{ascending:false});
+    if(error)throw error; const list=data||[];
+    box.innerHTML = list.length? list.map(m=>`<div style="display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:7px">
+      <div style="flex:1;min-width:0"><b>${esc(m.titulo)}</b>${m.url?` · <a href="${esc(m.url)}" target="_blank" rel="noopener" style="color:var(--vg,#2E7D32)">link</a>`:''}${m.descricao?`<div style="font-size:12px;color:var(--txs)">${esc(m.descricao)}</div>`:''}</div>
+      <button class="btn sm ghost" style="flex:none;color:var(--er)" onclick="portalMatDel('${m.id}','${id}')">Remover</button></div>`).join('')
+      : '<p style="font-size:13px;color:var(--txs)">Nenhum material ainda.</p>';
+  }catch(e){ box.innerHTML='<p style="color:var(--er);font-size:13px">Não foi possível carregar.</p>'; }
+}
+async function portalMatAdd(id){
+  const tit=($('#mt-tit').value||'').trim(), url=($('#mt-url').value||'').trim(), desc=($('#mt-desc').value||'').trim();
+  if(!tit){ toast('Dê um título',1); return; }
+  const b=$('#mt-go'); b.disabled=true; b.innerHTML='<span class="spin"></span>';
+  try{ const{error}=await _SB.from('portal_materiais').insert({clinica_id:CLINICA.id,pac_local_id:id,titulo:tit,url:url||null,descricao:desc||null}); if(error)throw error;
+    $('#mt-tit').value='';$('#mt-url').value='';$('#mt-desc').value=''; toast('Material adicionado'); portalMatLista(id);
+  }catch(e){ toast('Não foi possível',1); }
+  b.disabled=false; b.textContent='Adicionar';
+}
+async function portalMatDel(mid,id){
+  if(!confirm('Remover este material do portal?'))return;
+  try{ const{error}=await _SB.from('portal_materiais').delete().eq('id',mid); if(error)throw error; toast('Removido'); portalMatLista(id); }
+  catch(e){ toast('Não foi possível',1); }
+}
+async function portalSRespVisto(rid,pacId){
+  try{ const{error}=await _SB.from('portal_sessao_respostas').update({visto:true}).eq('id',rid); if(error)throw error; carregarPortalPend(); }
+  catch(e){ toast('Não foi possível',1); }
+}
+/* pedidos de documento em aberto (todos os pacientes) — aviso na Visão geral */
+let PORTAL_PEND=[], PORTAL_SRESP=[];
+async function carregarPortalPend(){
+  if(!CLINICA||!_SB||_DEMO){ PORTAL_PEND=[]; PORTAL_SRESP=[]; return; }
+  try{
+    const [rp,rs]=await Promise.all([
+      _SB.from('portal_pedidos').select('id,tipo,descricao,criado_em,acesso:portal_acessos!inner(pac_local_id,nome,clinica_id)')
+        .neq('status','concluido').eq('acesso.clinica_id',CLINICA.id).order('criado_em',{ascending:false}),
+      _SB.from('portal_sessao_respostas').select('id,data,hora,tipo,mensagem,acesso:portal_acessos!inner(pac_local_id,nome,clinica_id)')
+        .in('tipo',['remarcar','falta']).eq('visto',false).eq('acesso.clinica_id',CLINICA.id).order('criado_em',{ascending:false})
+    ]);
+    PORTAL_PEND=(rp.data||[]).map(x=>({id:x.id,tipo:x.tipo,descricao:x.descricao,pac_local_id:x.acesso&&x.acesso.pac_local_id,nome:x.acesso&&x.acesso.nome}));
+    PORTAL_SRESP=(rs.data||[]).map(x=>({id:x.id,data:x.data,hora:x.hora,tipo:x.tipo,mensagem:x.mensagem,pac_local_id:x.acesso&&x.acesso.pac_local_id,nome:x.acesso&&x.acesso.nome}));
+  }catch(e){ PORTAL_PEND=[]; PORTAL_SRESP=[]; }
   if(route==='dash'){ try{ render(); }catch(e){} }
 }
 function portalAlertHTML(){
-  if(!PORTAL_PEND||!PORTAL_PEND.length) return '';
+  let out='';
+  if(PORTAL_SRESP&&PORTAL_SRESP.length){
+    const n=PORTAL_SRESP.length;
+    out+=`<div class="card" style="padding:14px 16px;margin-bottom:12px;border:1.5px solid #E6A23C">
+      <div style="display:flex;align-items:center;gap:11px;margin-bottom:11px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#D98324" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="width:26px;height:26px;flex:none"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.3h17"/><path d="M8 3v3M16 3v3"/><path d="M15 15l-3 3-1.6-1.6"/></svg>
+        <div style="flex:1;min-width:0"><div style="font-weight:800;font-size:15px">Atenção: ${n} aviso${n>1?'s':''} de sessão</div>
+        <div style="font-size:12.5px;color:var(--txs)">Pacientes pediram remarcação ou avisaram falta pelo portal.</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:7px">${PORTAL_SRESP.map(x=>`
+        <div style="display:flex;align-items:flex-start;gap:8px;background:rgba(230,162,60,.13);border-radius:11px;padding:9px 12px">
+          <div style="min-width:0;flex:1"><b>${esc(x.nome||'Paciente')}</b> <span style="color:var(--txs);font-size:12.5px">· ${x.tipo==='remarcar'?'quer remarcar':'avisou falta'} · ${fmtDate(x.data)}${x.hora?(' '+esc(x.hora)):''}</span>${x.mensagem?`<div style="font-size:12.5px;color:var(--txs);margin-top:2px">"${esc(x.mensagem)}"</div>`:''}</div>
+          <div style="display:flex;gap:6px;flex:none">${x.pac_local_id?`<button class="btn sm ghost" onclick="openPaciente('${x.pac_local_id}')">Abrir</button>`:''}<button class="btn sm" onclick="portalSRespVisto('${x.id}','${x.pac_local_id||''}')">OK, vi</button></div>
+        </div>`).join('')}</div>
+    </div>`;
+  }
+  if(!PORTAL_PEND||!PORTAL_PEND.length) return out;
   const n=PORTAL_PEND.length;
-  return `<div class="card" style="padding:14px 16px;margin-bottom:12px;border:1.5px solid #E6A23C">
+  return out+`<div class="card" style="padding:14px 16px;margin-bottom:12px;border:1.5px solid #E6A23C">
     <div style="display:flex;align-items:center;gap:11px;margin-bottom:11px">
       <svg viewBox="0 0 24 24" fill="none" stroke="#D98324" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="width:26px;height:26px;flex:none"><path d="M10.3 3.6 2.4 17a1.9 1.9 0 0 0 1.6 2.9h16a1.9 1.9 0 0 0 1.6-2.9L13.7 3.6a1.9 1.9 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
       <div style="flex:1;min-width:0">
