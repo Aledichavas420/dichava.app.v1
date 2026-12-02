@@ -101,6 +101,19 @@
   .tut .nav{display:flex;align-items:center;gap:10px;margin-top:16px}
   .tut .skip{background:none;border:none;color:var(--txm);font:inherit;font-weight:600;font-size:13px;cursor:pointer;padding:6px 2px}
   @media(min-width:560px){.tut-bk{align-items:center}}
+  /* login */
+  .lcard{width:100%;max-width:420px;background:var(--card);border-radius:24px;box-shadow:var(--sh);overflow:hidden}
+  .lhero{background:linear-gradient(140deg,#2A6B43,#19331F);padding:30px 24px 26px;text-align:center;color:#fff;position:relative}
+  .lhero .leaf{width:46px;height:46px;margin:0 auto 12px;display:block;color:#CFE8D4}
+  .lhero .ttl{font-size:23px;font-weight:800}
+  .lhero .ttl span{color:var(--acc)}
+  .lhero .tag{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#9FC3AC;margin-top:6px}
+  .lbody{padding:22px}
+  .pwrap{position:relative}
+  .pwrap .eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--txm);cursor:pointer;padding:8px;display:flex}
+  .pwrap .eye svg{width:20px;height:20px}
+  .llink{background:none;border:none;color:var(--verde2);font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;padding:4px}
+  .lhint{background:var(--soft);border-radius:12px;padding:11px 13px;font-size:12.5px;color:var(--txm);line-height:1.5}
 </style>
 </head>
 <body>
@@ -127,57 +140,92 @@ function clearSess(){ try{ sessionStorage.removeItem('portal_sess'); }catch(e){}
 
 async function boot(){
   let saved=null; try{ saved=JSON.parse(sessionStorage.getItem('portal_sess')||'null'); }catch(e){}
-  // ?c=CODIGO&e=EMAIL pré-preenche
-  const q=new URLSearchParams(location.search);
   if(saved && saved.codigo){
-    const r=await doLogin(saved.codigo, saved.email, true);
-    if(r){ return; }
+    try{
+      const{data}=await SB.rpc('portal_login',{p_codigo:saved.codigo,p_email:saved.email});
+      if(data && data.ok){ finishLogin(data, saved.codigo, saved.email); return; }
+    }catch(e){}
   }
-  renderLogin(q.get('c')||'', q.get('e')||'');
+  const q=new URLSearchParams(location.search);
+  // link do profissional (?c=CODIGO) abre direto no modo código pra criar senha
+  renderLogin(q.get('c') ? 'codigo' : 'senha', {cod:q.get('c')||'', eml:q.get('e')||''});
 }
 
-async function doLogin(codigo,email,silent){
-  try{
-    const{data,error}=await SB.rpc('portal_login',{p_codigo:(codigo||'').trim(),p_email:(email||'').trim()});
-    if(error) throw error;
-    if(!data || !data.ok){ if(!silent) toast('Código ou e-mail não conferem.',1); return false; }
-    S={codigo:(codigo||'').trim(), email:(email||'').trim(), nome:data.nome||'', dados:data.dados||{}};
-    saveSess(); tab='sessoes'; renderApp();
-    return true;
-  }catch(e){ if(!silent) toast('Não foi possível entrar agora.',1); return false; }
+function finishLogin(data, codigo, email){
+  S={codigo:(data.codigo||codigo||'').trim(), email:(email||'').trim(), nome:data.nome||'', dados:data.dados||{}};
+  saveSess(); tab='sessoes'; carregarContratosPortal(); renderApp();
 }
 
 /* ---------- login ---------- */
-function renderLogin(c0,e0){
+let _lmode='senha';
+function renderLogin(mode,pre){
+  _lmode=mode||'senha'; pre=pre||{};
   document.body.classList.remove('logged');
-  $('#app').innerHTML = `
-  <div class="wrap center" style="gap:0">
-    <div class="card" style="width:100%;max-width:420px;margin-top:0">
-      <div style="text-align:center;margin-bottom:6px">
-        <div style="font-size:24px;font-weight:800;color:var(--verde)">dichava<span style="color:var(--acc)">.app</span></div>
-        <div style="font-size:11.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--txm);margin-top:5px">Portal do paciente</div>
+  const leaf=`<svg class="leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c0-7 4.5-12 10-13-1 7-5.5 12-10 13Z"/><path d="M12 21C12 14 7.5 9 2 8c1 7 5.5 12 10 13Z"/><path d="M12 21v-10"/></svg>`;
+  const hero=`<div class="lhero">${leaf}<div class="ttl">dichava<span>.app</span></div><div class="tag">Portal do paciente</div></div>`;
+  let body;
+  if(_lmode==='senha'){
+    body=`<div class="lbody">
+      <p style="font-size:14px;color:var(--txm);margin:0 0 16px;text-align:center">Que bom te ver. Entre para acompanhar seu processo.</p>
+      <label class="fld">E-mail</label>
+      <input id="in-eml" type="email" autocomplete="email" inputmode="email" placeholder="seu@email.com" value="${esc(pre.eml||'')}">
+      <label class="fld" style="margin-top:13px">Senha</label>
+      <div class="pwrap">
+        <input id="in-sen" type="password" autocomplete="current-password" placeholder="sua senha" style="padding-right:44px">
+        <button class="eye" type="button" onclick="togglePw('in-sen',this)" aria-label="Mostrar senha">${eyeSvg()}</button>
       </div>
-      <p class="muted" style="font-size:13.5px;text-align:center;margin:12px 0 18px">Acompanhe suas sessões, pagamentos e combine o que precisar com seu profissional.</p>
-      <label class="fld">Código de acesso</label>
-      <input id="in-cod" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Ex: ABCD2345" value="${esc(c0)}" style="text-transform:uppercase;letter-spacing:2px;font-weight:700">
-      <label class="fld" style="margin-top:13px">E-mail cadastrado</label>
-      <input id="in-eml" type="email" autocomplete="email" inputmode="email" placeholder="seu@email.com" value="${esc(e0)}">
-      <button class="btn block mt" id="in-go" style="margin-top:18px" onclick="goLogin()">Entrar</button>
-      <p class="muted" style="font-size:12px;text-align:center;margin:16px 0 2px">O código é entregue pelo seu profissional. O e-mail precisa ser o mesmo do seu cadastro.</p>
-    </div>
-    <p class="muted" style="font-size:11.5px;text-align:center;margin-top:18px">Seus dados ficam protegidos. Ninguém além de você e do seu profissional tem acesso.</p>
+      <button class="btn block" id="in-go" style="margin-top:18px" onclick="goSenha()">Entrar</button>
+      <div style="text-align:center;margin-top:14px"><button class="llink" onclick="renderLogin('codigo',{})">Primeiro acesso ou esqueci a senha</button></div>
+    </div>`;
+  } else {
+    body=`<div class="lbody">
+      <p style="font-size:14px;color:var(--txm);margin:0 0 16px;text-align:center">Use o <b>código</b> que seu profissional te passou e crie uma senha para os próximos acessos.</p>
+      <label class="fld">E-mail cadastrado</label>
+      <input id="in-eml" type="email" autocomplete="email" inputmode="email" placeholder="seu@email.com" value="${esc(pre.eml||'')}">
+      <label class="fld" style="margin-top:13px">Código de acesso</label>
+      <input id="in-cod" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Ex: ABCD2345" value="${esc(pre.cod||'')}" style="text-transform:uppercase;letter-spacing:2px;font-weight:700">
+      <label class="fld" style="margin-top:13px">Crie uma senha</label>
+      <div class="pwrap">
+        <input id="in-nova" type="password" autocomplete="new-password" placeholder="mínimo 4 caracteres" style="padding-right:44px">
+        <button class="eye" type="button" onclick="togglePw('in-nova',this)" aria-label="Mostrar senha">${eyeSvg()}</button>
+      </div>
+      <button class="btn block" id="in-go" style="margin-top:18px" onclick="goCodigo()">Entrar e salvar senha</button>
+      <div style="text-align:center;margin-top:14px"><button class="llink" onclick="renderLogin('senha',{})">Já tenho senha</button></div>
+    </div>`;
+  }
+  $('#app').innerHTML=`<div class="wrap center" style="gap:0">
+    <div class="lcard">${hero}${body}</div>
+    <p style="font-size:11.5px;text-align:center;margin-top:18px;color:var(--txm);max-width:380px">Seus dados ficam protegidos. Ninguém além de você e do seu profissional tem acesso.</p>
   </div>`;
-  const go=()=>goLogin();
-  $('#in-eml').addEventListener('keydown',e=>{ if(e.key==='Enter') go(); });
+  const last=$('#'+(_lmode==='senha'?'in-sen':'in-nova'));
+  if(last) last.addEventListener('keydown',e=>{ if(e.key==='Enter'){ _lmode==='senha'?goSenha():goCodigo(); } });
 }
-async function goLogin(){
-  const cod=$('#in-cod').value.trim(), eml=$('#in-eml').value.trim();
-  if(!cod||!eml){ toast('Preencha código e e-mail.',1); return; }
+function eyeSvg(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>'; }
+function togglePw(id,btn){ const i=$('#'+id); if(!i)return; i.type=i.type==='password'?'text':'password'; btn.style.opacity=i.type==='text'?'1':'.6'; }
+async function goSenha(){
+  const eml=$('#in-eml').value.trim(), sen=$('#in-sen').value;
+  if(!eml||!sen){ toast('Preencha e-mail e senha.',1); return; }
   const b=$('#in-go'); b.disabled=true; b.innerHTML='<span class="spin"></span>';
-  const ok=await doLogin(cod,eml,false);
-  if(!ok){ b.disabled=false; b.textContent='Entrar'; }
+  try{
+    const{data,error}=await SB.rpc('portal_login_senha',{p_email:eml,p_senha:sen});
+    if(error) throw error;
+    if(!data||!data.ok){ toast('E-mail ou senha não conferem.',1); b.disabled=false; b.textContent='Entrar'; return; }
+    finishLogin(data, data.codigo, eml);
+  }catch(e){ toast('Não foi possível entrar agora.',1); b.disabled=false; b.textContent='Entrar'; }
 }
-function sair(){ clearSess(); renderLogin('',''); window.scrollTo(0,0); }
+async function goCodigo(){
+  const eml=$('#in-eml').value.trim(), cod=$('#in-cod').value.trim(), nova=$('#in-nova').value;
+  if(!eml||!cod){ toast('Preencha e-mail e código.',1); return; }
+  if(!nova||nova.length<4){ toast('Crie uma senha de pelo menos 4 caracteres.',1); return; }
+  const b=$('#in-go'); b.disabled=true; b.innerHTML='<span class="spin"></span>';
+  try{
+    const{data,error}=await SB.rpc('portal_definir_senha',{p_codigo:cod,p_email:eml,p_senha:nova});
+    if(error) throw error;
+    if(!data||!data.ok){ toast(data&&data.erro==='curta'?'Senha muito curta.':'Código ou e-mail não conferem.',1); b.disabled=false; b.textContent='Entrar e salvar senha'; return; }
+    toast('Senha criada. Bem-vindo(a)!'); finishLogin(data, data.codigo||cod, eml);
+  }catch(e){ toast('Não foi possível entrar agora.',1); b.disabled=false; b.textContent='Entrar e salvar senha'; }
+}
+function sair(){ clearSess(); renderLogin('senha',{}); window.scrollTo(0,0); }
 
 /* ---------- app logado ---------- */
 let tab='sessoes';
@@ -236,7 +284,8 @@ function viewSessoes(){
   const d=S.dados||{};
   const prox=(d.proximas||[]), hist=(d.historico||[]);
   const upd=d.atualizado_em?('Atualizado em '+fmtData((d.atualizado_em||'').slice(0,10))):'';
-  let h=`<div class="sec-h">Próximas sessões</div>`;
+  let h=contratoBannerHTML();
+  h+=`<div class="sec-h">Próximas sessões</div>`;
   h+= prox.length? `<div class="card">${prox.map(s=>sessItem(s,true)).join('')}</div>` : `<div class="card empty">Nenhuma sessão agendada por enquanto.</div>`;
   h+=`<div class="sec-h">Histórico</div>`;
   h+= hist.length? `<div class="card">${hist.map(s=>sessItem(s,true)).join('')}</div>` : `<div class="card empty">Seu histórico de sessões aparece aqui.</div>`;
@@ -271,11 +320,48 @@ function viewPagamentos(){
   return h;
 }
 
+/* ===== Contrato ===== */
+let PCONTRATOS=[];
+async function carregarContratosPortal(){
+  try{
+    const{data,error}=await SB.rpc('portal_contratos',{p_codigo:S.codigo,p_email:S.email});
+    if(error) throw error;
+    PCONTRATOS=data||[];
+  }catch(e){ PCONTRATOS=[]; }
+  if(tab==='sessoes'||tab==='documentos'){ try{ renderView(); }catch(e){} }
+}
+function abrirContrato(id){ window.open('/contrato/?id='+encodeURIComponent(id),'_blank','noopener'); }
+function contratoBannerHTML(){
+  const pend=PCONTRATOS.filter(c=>c.status!=='aceito');
+  if(!pend.length) return '';
+  const c=pend[0];
+  return `<div class="card" style="border:1.5px solid var(--acc);margin-bottom:4px">
+    <div style="display:flex;align-items:center;gap:11px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#C9871E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:26px;height:26px;flex:none"><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 16h4"/></svg>
+      <div style="flex:1;min-width:0"><div style="font-weight:800;font-size:15px">Contrato para assinar</div><div style="font-size:12.5px;color:var(--txm)">${esc(c.titulo||'Contrato terapêutico')}</div></div>
+    </div>
+    <button class="btn block" style="margin-top:12px" onclick="abrirContrato('${c.id}')">Ler e assinar</button>
+  </div>`;
+}
+function contratosSecHTML(){
+  if(!PCONTRATOS.length) return '';
+  return `<div class="sec-h">Seu contrato terapêutico</div><div class="card">${PCONTRATOS.map(c=>{
+    const ok=c.status==='aceito';
+    return `<div class="item"><div class="grow">
+        <div style="font-weight:700">${esc(c.titulo||'Contrato terapêutico')}</div>
+        <div class="muted" style="font-size:12.5px">${ok?('Assinado em '+fmtData((c.aceite_em||'').slice(0,10))):'Aguardando sua assinatura'}</div>
+      </div>
+      <button class="btn sm ${ok?'ghost':''}" style="flex:none" onclick="abrirContrato('${c.id}')">${ok?'Ver':'Assinar'}</button>
+    </div>`;
+  }).join('')}</div>`;
+}
+
 /* ===== Documentos ===== */
 const TIPOS_DOC=[['relatorio','Relatório'],['atestado','Atestado'],['declaracao','Declaração de comparecimento'],['recibo','Recibo'],['outro','Outro']];
 const STPED={aberto:['Recebido','warn'],em_andamento:['Em andamento','warn'],concluido:['Pronto','ok']};
 function viewDocumentosBase(){
-  return `<div class="sec-h">Pedir um documento</div>
+  return contratosSecHTML()
+  + `<div class="sec-h">Pedir um documento</div>
   <div class="card">
     <label class="fld">Tipo</label>
     <select id="ped-tipo">${TIPOS_DOC.map(t=>`<option value="${t[0]}">${t[1]}</option>`).join('')}</select>
