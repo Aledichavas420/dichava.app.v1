@@ -6,6 +6,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="theme-color" content="#1B2A1C">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="192x192" href="/clinica/icon-pro-192.png">
+<link rel="apple-touch-icon" href="/clinica/icon-pro-180.png">
 <title>Portal do paciente — dichava.app</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -104,7 +106,10 @@
   /* login */
   .lcard{width:100%;max-width:420px;background:var(--card);border-radius:24px;box-shadow:var(--sh);overflow:hidden}
   .lhero{background:linear-gradient(140deg,#2A6B43,#19331F);padding:30px 24px 26px;text-align:center;color:#fff;position:relative}
-  .lhero .leaf{width:46px;height:46px;margin:0 auto 12px;display:block;color:#CFE8D4}
+  .lhero .lmark{width:58px;height:58px;border-radius:18px;background:radial-gradient(circle at 32% 28%,#4a7856,#2f5740 78%);display:grid;place-items:center;margin:0 auto 14px;box-shadow:0 10px 22px -8px rgba(0,0,0,.5),0 0 0 5px rgba(139,191,159,.16)}
+  .lhero .lmark svg{width:30px;height:30px}
+  .hmark{width:32px;height:32px;border-radius:10px;background:radial-gradient(circle at 32% 28%,#4a7856,#2f5740 78%);display:grid;place-items:center;flex:none}
+  .hmark svg{width:19px;height:19px}
   .lhero .ttl{font-size:23px;font-weight:800}
   .lhero .ttl span{color:var(--acc)}
   .lhero .tag{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#9FC3AC;margin-top:6px}
@@ -168,8 +173,8 @@ let _lmode='senha';
 function renderLogin(mode,pre){
   _lmode=mode||'senha'; pre=pre||{};
   document.body.classList.remove('logged');
-  const leaf=`<svg class="leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c0-7 4.5-12 10-13-1 7-5.5 12-10 13Z"/><path d="M12 21C12 14 7.5 9 2 8c1 7 5.5 12 10 13Z"/><path d="M12 21v-10"/></svg>`;
-  const hero=`<div class="lhero">${leaf}<div class="ttl">dichava<span>.app</span></div><div class="tag">Portal do paciente</div></div>`;
+  const mark=`<div class="lmark"><svg viewBox="0 0 24 24" fill="none" stroke="#f6f3ea" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c0-8 6-14 16-15C19 13 13 20 5 20"/><path d="M4 20c3-4 6-6 10-8"/></svg></div>`;
+  const hero=`<div class="lhero">${mark}<div class="ttl">dichava<span>.app</span></div><div class="tag">Portal do paciente</div></div>`;
   let body;
   if(_lmode==='senha'){
     body=`<div class="lbody">
@@ -251,9 +256,9 @@ function renderApp(){
   $('#app').innerHTML = `
   <header class="top"><div class="wrap">
     <div class="row">
-      <div class="grow">
-        <div class="logo">dichava<span>.app</span></div>
-        <div class="sub">Portal do paciente</div>
+      <div class="grow" style="display:flex;align-items:center;gap:10px">
+        <span class="hmark"><svg viewBox="0 0 24 24" fill="none" stroke="#f6f3ea" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c0-8 6-14 16-15C19 13 13 20 5 20"/><path d="M4 20c3-4 6-6 10-8"/></svg></span>
+        <div><div class="logo">dichava<span>.app</span></div><div class="sub">Portal do paciente</div></div>
       </div>
       <button class="btn ghost sm" style="color:#fff;border-color:rgba(255,255,255,.4)" onclick="setTab('config')" aria-label="Configurações"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin-right:2px"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1Z"/></svg>Config</button>
     </div>
