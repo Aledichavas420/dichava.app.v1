@@ -86,6 +86,21 @@
   details.fq summary::-webkit-details-marker{display:none}
   details.fq[open] summary{border-bottom:1px solid var(--line)}
   details.fq .bd{padding:11px 0 14px}
+  /* tutorial */
+  .tut-bk{position:fixed;inset:0;background:rgba(16,28,18,.55);z-index:100;display:flex;align-items:flex-end;justify-content:center;padding:14px;animation:fade .2s}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .tut{background:#fff;border-radius:22px;max-width:440px;width:100%;padding:22px 22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+  .tut .ic{width:50px;height:50px;border-radius:15px;background:var(--soft);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .tut .ic svg{width:27px;height:27px;color:var(--verde2)}
+  .tut h3{margin:0 0 8px;font-size:19px;font-weight:800}
+  .tut p{margin:0;color:var(--txm);font-size:14.5px;line-height:1.55}
+  .tut p b{color:var(--ink)}
+  .tut .dots{display:flex;gap:6px;justify-content:center;margin:18px 0 2px}
+  .tut .dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:.2s}
+  .tut .dots i.on{background:var(--verde2);width:20px;border-radius:4px}
+  .tut .nav{display:flex;align-items:center;gap:10px;margin-top:16px}
+  .tut .skip{background:none;border:none;color:var(--txm);font:inherit;font-weight:600;font-size:13px;cursor:pointer;padding:6px 2px}
+  @media(min-width:560px){.tut-bk{align-items:center}}
 </style>
 </head>
 <body>
@@ -192,6 +207,7 @@ function renderApp(){
   <nav class="tabs">${TABS.map(t=>`<button class="${t.k===tab?'on':''}" onclick="setTab('${t.k}')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${t.i}</svg>${t.l}</button>`).join('')}</nav>`;
   renderView();
+  if(!tutSeen()) setTimeout(tutStart,450);
 }
 function setTab(k){ tab=k; document.querySelectorAll('nav.tabs button').forEach((b,i)=>b.classList.toggle('on',TABS[i].k===k)); renderView(); window.scrollTo(0,0); }
 function renderView(){
@@ -447,6 +463,56 @@ async function salvarPlano(){
   }catch(e){ toast('Não foi possível salvar.',1); }
   b.disabled=false; b.textContent='Salvar';
 }
+
+/* ---------- tutorial de primeiro acesso ---------- */
+function tutSeen(){ try{ return localStorage.getItem('portal_tut_'+(S&&S.codigo))==='1'; }catch(e){ return false; } }
+function tutMark(){ try{ localStorage.setItem('portal_tut_'+(S&&S.codigo),'1'); }catch(e){} }
+const _iOS=/iPad|iPhone|iPod/.test(navigator.userAgent||'');
+function homeHint(){
+  if(_iOS) return 'No <b>Safari</b>, toque no botão <b>Compartilhar</b> (o quadrado com a seta pra cima) e depois em <b>Adicionar à Tela de Início</b>.';
+  return 'No <b>Chrome</b>, toque no <b>menu</b> (os três pontinhos no canto) e depois em <b>Adicionar à tela inicial</b> (ou <b>Instalar app</b>).';
+}
+const TUT=[
+  {ic:'<path d="M12 21s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.7-7 10-7 10Z"/>',
+   t:'Bem-vindo(a) ao seu portal',
+   p:()=>`Esse é o seu espaço de acompanhamento${(S.dados&&S.dados.prof&&S.dados.prof.nome)?(' com <b>'+esc(S.dados.prof.nome)+'</b>'):''}. Em menos de um minuto eu te mostro o que tem por aqui.`},
+  {ic:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.3h17"/><path d="M8 3v3M16 3v3"/>',
+   t:'Suas sessões e pagamentos',
+   p:()=>'Em <b>Sessões</b> você vê as próximas e o histórico (realizadas e faltas). Em <b>Pagamentos</b>, o que está em aberto ou em atraso. Tudo é lançado pelo seu profissional.'},
+  {ic:'<path d="M6 3h8l4 4v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v4h4"/>',
+   t:'Peça documentos',
+   p:()=>'Precisa de um <b>relatório, atestado, declaração ou recibo</b>? Peça direto na aba <b>Documentos</b> e acompanhe ali quando ficar pronto.'},
+  {ic:'<path d="M3 11.5a7 7 0 0 1 11.9-5"/><path d="M21 12.5a7 7 0 0 1-11.9 5"/><path d="M14.5 3.5l1 3-3 .5"/><path d="M9.5 20.5l-1-3 3-.5"/>',
+   t:'Ferramentas do seu processo',
+   p:()=>'Na aba <b>Ferramentas</b> você tem o <b>Registro entre sessões</b> (como foi a semana e o que levar pra próxima sessão) e o <b>Plano de enfrentamento</b> (seus gatilhos, sinais de alerta e estratégias de cuidado). Você escolhe se compartilha com seu profissional.'},
+  {ic:'<path d="M5 3.5h14a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1Z"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+   t:'Suas anotações',
+   p:()=>'Um espaço só seu. Cada anotação pode ficar <b>só pra você</b> ou ser <b>compartilhada</b> com o profissional, do jeito que fizer sentido.'},
+  {ic:'<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+   t:'Deixe na tela inicial do celular',
+   p:()=>'Pra abrir rápido, como um aplicativo: '+homeHint()+' Pronto, o atalho fica na sua tela inicial.'},
+];
+let _ti=0;
+function tutStart(){ if(document.getElementById('tut-bk'))return; _ti=0; tutRender(); }
+function tutRender(){
+  const s=TUT[_ti]; const last=_ti===TUT.length-1;
+  let bk=document.getElementById('tut-bk');
+  if(!bk){ bk=document.createElement('div'); bk.className='tut-bk'; bk.id='tut-bk'; document.body.appendChild(bk); }
+  bk.innerHTML=`<div class="tut">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${s.ic}</svg></div>
+    <h3>${s.t}</h3>
+    <p>${typeof s.p==='function'?s.p():s.p}</p>
+    <div class="dots">${TUT.map((_,i)=>`<i class="${i===_ti?'on':''}"></i>`).join('')}</div>
+    <div class="nav">
+      ${last?'<span style="flex:1"></span>':'<button class="skip" onclick="tutClose()">Pular</button><span style="flex:1"></span>'}
+      ${_ti>0?'<button class="btn ghost sm" onclick="tutPrev()">Voltar</button>':''}
+      <button class="btn sm" onclick="tutNext()">${last?'Começar':'Próximo'}</button>
+    </div>
+  </div>`;
+}
+function tutNext(){ if(_ti>=TUT.length-1){ tutClose(); return; } _ti++; tutRender(); }
+function tutPrev(){ if(_ti>0){ _ti--; tutRender(); } }
+function tutClose(){ tutMark(); const o=document.getElementById('tut-bk'); if(o)o.remove(); }
 
 boot();
 </script>
