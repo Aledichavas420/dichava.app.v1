@@ -2352,7 +2352,7 @@ function viewDash(){
     }).join('')}</div>
   </div>` : '';
 
-  return `<div id="checklist-box"></div>` + kpis + anivHtml
+  return `<div id="checklist-box"></div>` + portalAlertHTML() + kpis + anivHtml
     + `<div class="sec-title">Agenda de hoje <span class="grow"></span><button class="btn sm ghost" onclick="go('agenda')">Ver agenda →</button></div>`+ag
     + `<div class="sec-title">Próximas consultas</div>`+proxHtml;
 }
@@ -4115,8 +4115,41 @@ async function portalPed(pedId,id,status){
   try{
     const upd={status,atualizado_em:new Date().toISOString()}; if(resposta!=null) upd.resposta=resposta;
     const{error}=await _SB.from('portal_pedidos').update(upd).eq('id',pedId); if(error)throw error;
-    toast('Pedido atualizado'); portalCarregarPend(id);
+    toast('Pedido atualizado'); portalCarregarPend(id); carregarPortalPend();
   }catch(e){ toast('Não foi possível atualizar',1); }
+}
+/* pedidos de documento em aberto (todos os pacientes) — aviso na Visão geral */
+let PORTAL_PEND=[];
+async function carregarPortalPend(){
+  if(!CLINICA||!_SB||_DEMO){ PORTAL_PEND=[]; return; }
+  try{
+    const{data,error}=await _SB.from('portal_pedidos')
+      .select('id,tipo,descricao,criado_em,acesso:portal_acessos!inner(pac_local_id,nome,clinica_id)')
+      .neq('status','concluido').eq('acesso.clinica_id',CLINICA.id)
+      .order('criado_em',{ascending:false});
+    if(error) throw error;
+    PORTAL_PEND=(data||[]).map(x=>({id:x.id,tipo:x.tipo,descricao:x.descricao,
+      pac_local_id:x.acesso&&x.acesso.pac_local_id, nome:x.acesso&&x.acesso.nome}));
+  }catch(e){ PORTAL_PEND=[]; }
+  if(route==='dash'){ try{ render(); }catch(e){} }
+}
+function portalAlertHTML(){
+  if(!PORTAL_PEND||!PORTAL_PEND.length) return '';
+  const n=PORTAL_PEND.length;
+  return `<div class="card" style="padding:14px 16px;margin-bottom:12px;border:1.5px solid #E6A23C">
+    <div style="display:flex;align-items:center;gap:11px;margin-bottom:11px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#D98324" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="width:26px;height:26px;flex:none"><path d="M10.3 3.6 2.4 17a1.9 1.9 0 0 0 1.6 2.9h16a1.9 1.9 0 0 0 1.6-2.9L13.7 3.6a1.9 1.9 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+      <div style="flex:1;min-width:0">
+        <div style="font-weight:800;font-size:15px">Atenção: ${n} pedido${n>1?'s':''} de documento</div>
+        <div style="font-size:12.5px;color:var(--txs)">Pacientes pediram documentos pelo portal. Abra para responder e marcar como pronto.</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:7px">${PORTAL_PEND.map(x=>`
+      <div style="display:flex;align-items:center;gap:8px;background:rgba(230,162,60,.13);border-radius:11px;padding:9px 12px">
+        <div style="min-width:0;flex:1"><b>${esc(x.nome||'Paciente')}</b> <span style="color:var(--txs);font-size:12.5px">· ${esc(_PTIPOS[x.tipo]||x.tipo||'Documento')}</span>${x.descricao?`<div style="font-size:12px;color:var(--txs);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.descricao)}</div>`:''}</div>
+        ${x.pac_local_id?`<button class="btn sm" style="flex:none" onclick="openPaciente('${x.pac_local_id}')">Abrir</button>`:''}
+      </div>`).join('')}</div>
+  </div>`;
 }
 
 /* -- Agendamento -- */
@@ -5610,6 +5643,7 @@ function startApp(){
     try{iniciarWatchMsgs();}catch(e){}
     try{backfillFotoMini();}catch(e){}
     try{setTimeout(portalSync,2500);}catch(e){}
+    try{carregarPortalPend();}catch(e){}
   }
   if(!localStorage.getItem('dichava_clinica_tut_'+(AUTH?AUTH.id:'local'))) setTimeout(tutStart,400);
   else if(!_DEMO) setTimeout(mostrarLGPDPro,300);
