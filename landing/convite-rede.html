@@ -66,43 +66,23 @@ em{font-style:italic;color:var(--green)}
 .dp-head{background:#194d2e;color:#fff;padding:17px 17px 14px;flex:none}
 .dp-head .lg{font-weight:700;font-size:16px}.dp-head .lg span{color:#e6b45a}
 .dp-head .sb{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#9cc0a8;margin-top:3px}
-.dp-body{flex:1;overflow:hidden;padding:15px 14px}
-.dp-nav{flex:none;display:flex;background:#fff;border-top:1px solid #e7ece2}
-.dp-nav button{flex:1;background:none;border:none;font:inherit;font-family:var(--sans);font-weight:600;font-size:11px;color:#88978a;padding:10px 2px 11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
-.dp-nav button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.dp-nav button.on{color:var(--green)}
-.dp-sec{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#88978a;margin:2px 2px 10px}
-.dp-card{background:#fff;border:1px solid #e9eee4;border-radius:13px;padding:12px 13px;margin-bottom:9px}
-.dp-row{display:flex;align-items:center;gap:10px}
-.dp-date{width:46px;text-align:center;background:#eef3e9;border-radius:10px;padding:7px 3px;flex:none}
-.dp-date b{font-size:17px;display:block;line-height:1}.dp-date span{font-size:9.5px;color:#88978a;text-transform:uppercase;font-weight:700}
-.dp-gr{flex:1;min-width:0}.dp-gr b{font-size:13.5px}.dp-gr small{display:block;color:#88978a;font-size:11.5px}
-.pill{font-size:10px;font-weight:700;border-radius:6px;padding:3px 8px}
-.pill.ok{background:#e6f4ea;color:#1c6a3c}.pill.warn{background:#faf1d8;color:#8a6a12}.pill.mut{background:#eef0ea;color:#66736a}
-.dp-acts{display:flex;gap:6px;margin-top:10px}
-.dp-b{flex:1;border:1px solid transparent;border-radius:8px;padding:9px;font:inherit;font-family:var(--sans);font-weight:600;font-size:12px;cursor:pointer;transition:background .12s,transform .1s}
-.dp-b:active{transform:scale(.97)}
-.dp-b.pri{background:#194d2e;color:#fff}.dp-b.gh{background:#fff;border-color:#e2e9df;color:#2b3b2d}
-.dp-done{margin-top:10px;background:#e8f4ec;color:#1c6a3c;border-radius:9px;padding:9px 11px;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:8px;animation:pin .35s ease}
+.dp-body{flex:1;overflow-y:auto;padding:15px 14px}
+/* diretório no celular */
+.dp-filters{flex:none;display:flex;gap:6px;padding:10px 12px 11px;background:#fff;border-bottom:1px solid #eef0ea}
+.dp-filters button{flex:1;font:inherit;font-family:var(--sans);font-weight:600;font-size:11px;color:#6d7b70;background:#f1f4ec;border:1px solid transparent;border-radius:7px;padding:7px 4px;cursor:pointer;transition:background .15s,color .15s}
+.dp-filters button.on{background:#194d2e;color:#fff}
+.dp-body.dir{padding:11px 11px 4px}
+.dp-pro{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e9eee4;border-radius:12px;padding:8px 10px;margin-bottom:8px;animation:pin .3s ease both}
+.dp-pro .av{position:relative;width:40px;height:40px;border-radius:50%;flex:none;background:#dfeae1;color:#2b6a42;display:grid;place-items:center;font-size:12.5px;font-weight:700;overflow:hidden}
+.dp-pro .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dp-pro .g{min-width:0;flex:1}
+.dp-pro .g b{font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dp-pro .g small{display:block;color:#88978a;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dp-pro .mpill{font-size:9px;font-weight:700;border-radius:5px;padding:3px 6px;flex:none;background:#e6f4ea;color:#1c6a3c;text-transform:capitalize}
+.dp-pro .mpill.pres{background:#eef0ea;color:#66736a}
+.dp-load,.dp-empty{color:#9aa89c;font-size:12px;text-align:center;padding:30px 12px}
+.dp-count{flex:none;text-align:center;font-size:10.5px;font-weight:700;color:#7d8b80;padding:9px;border-top:1px solid #eef0ea;background:#fff;letter-spacing:.02em}
 @keyframes pin{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-.moods{display:flex;gap:7px;justify-content:space-between}
-.mood{width:50px;height:50px;border-radius:13px;border:1px solid #e6ece2;background:#fff;font-size:24px;cursor:pointer;display:grid;place-items:center;transition:transform .12s,border-color .14s,background .14s}
-.mood:hover{transform:translateY(-2px)}
-.mood.sel{border-color:var(--green-t);background:#eef7f0;transform:translateY(-2px)}
-.termo{margin-top:14px;background:#fff;border:1px solid #e9eee4;border-radius:12px;padding:12px}
-.termo .tt{font-size:12px;font-weight:700;color:#2b3b2d;margin-bottom:9px;display:flex;align-items:center;gap:7px}
-.bar{height:8px;border-radius:999px;background:#ecefe8;overflow:hidden}
-.bar i{display:block;height:100%;border-radius:999px;background:var(--green-t);width:0;transition:width .7s cubic-bezier(.2,.8,.2,1)}
-.trilha{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #e9eee4;border-radius:12px;padding:12px;margin-bottom:9px;cursor:pointer;transition:border-color .14s,transform .1s}
-.trilha:hover{transform:translateY(-1px)}
-.trilha.sel{border-color:var(--green-t);background:#f3faf5}
-.trilha .d{width:42px;height:42px;border-radius:11px;background:#eef3e9;display:grid;place-items:center;flex:none;text-align:center}
-.trilha .d b{font-size:15px;line-height:1}.trilha .d span{font-size:9px;color:#88978a}
-.trilha .g b{font-size:13.5px}.trilha .g small{display:block;color:#88978a;font-size:11.5px}
-.trilha .chk{margin-left:auto;width:21px;height:21px;border-radius:50%;border:1.5px solid #d6e2d8;flex:none;display:grid;place-items:center}
-.trilha.sel .chk{background:var(--green-t);border-color:var(--green-t)}
-.trilha.sel .chk svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.dp-note{text-align:center;font-size:11px;color:#9aa89c;margin-top:7px}
 /* section scaffolding */
 section{padding:88px 0;position:relative}
 .rule{height:1px;background:var(--line2)}
@@ -110,9 +90,58 @@ section{padding:88px 0;position:relative}
 .shead{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
 h2{font-size:clamp(28px,4vw,42px);line-height:1.08}
 .sdesc{color:var(--ink2);font-size:18px;max-width:640px;margin-top:14px}
-/* manifesto pull quote */
-.pull{font-family:var(--serif);font-weight:400;font-size:clamp(24px,3.6vw,38px);line-height:1.32;letter-spacing:-.01em;color:var(--ink);max-width:900px}
-.pull b{color:var(--green);font-weight:500}
+/* 01 o que tem na rede */
+.netx{margin-top:36px}
+.netx-tabs{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:22px}
+.netx-tabs button{font:inherit;font-family:var(--sans);font-weight:600;font-size:14.5px;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:11px 20px;cursor:pointer;transition:background .18s,color .18s,border-color .18s,transform .15s}
+.netx-tabs button:hover{transform:translateY(-1px)}
+.netx-tabs button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.netx-panel{display:grid;grid-template-columns:72px 1fr;gap:24px;align-items:start;padding:32px;border:1px solid var(--line);border-radius:16px;background:var(--paper);min-height:160px}
+.netx-panel .nx-ico{width:64px;height:64px;border-radius:16px;background:#eaf3ec;display:grid;place-items:center}
+.netx-panel .nx-ico svg{width:30px;height:30px;stroke:var(--green);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.netx-panel h3{font-family:var(--serif);font-size:25px;font-weight:500;margin-bottom:9px}
+.netx-panel p{color:var(--ink2);font-size:16.5px;max-width:580px;line-height:1.62}
+.netx-panel .nx-stat{margin-top:16px;display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:var(--green)}
+.netx-panel .nx-stat .d{width:7px;height:7px;border-radius:50%;background:var(--green-t);animation:blink 2.2s ease-in-out infinite}
+.nx-fade{animation:nxf .42s ease}
+@keyframes nxf{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* 03 showcase do painel */
+.showcase{margin-top:36px}
+.sc-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.sc-tabs button{font:inherit;font-family:var(--sans);font-weight:600;font-size:14px;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px;transition:background .18s,color .18s,border-color .18s,transform .15s}
+.sc-tabs button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sc-tabs button:hover{transform:translateY(-1px)}
+.sc-tabs button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.sc-stage{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center;padding:38px;border:1px solid var(--line);border-radius:18px;background:var(--paper);min-height:288px}
+.sc-cap h3{font-family:var(--serif);font-size:26px;font-weight:500;margin-bottom:11px}
+.sc-cap p{color:var(--ink2);font-size:16.5px;line-height:1.62;max-width:420px}
+.sc-view{display:flex;justify-content:center}
+.sc-card{width:100%;max-width:340px;background:#fff;border:1px solid #e9eee4;border-radius:16px;padding:16px;box-shadow:0 2px 2px rgba(16,30,20,.03),0 22px 44px -30px rgba(16,30,20,.4);animation:nxf .42s ease}
+.fx-h{font-size:13px;font-weight:700;color:#2b3b2d;margin-bottom:13px}
+.fx-slot{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.fx-slot .t{font-size:11px;color:#9aa89c;width:38px;flex:none;font-weight:600}
+.fx-slot .ev{flex:1;font-size:12px;font-weight:600;border-radius:8px;padding:9px 11px;color:#2b3b2d;background:#f1f4ec}
+.fx-slot .ev.a{background:#e6f4ea;color:#1c6a3c}.fx-slot .ev.b{background:#eef3fb;color:#2d5a86}.fx-slot .ev.c{background:#faf1d8;color:#8a6a12}
+.fx-slot .ev.free{background:transparent;border:1px dashed #dce3d6;color:#b4bfb6;font-weight:500}
+.fx-drow{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.fx-drow b{font-size:13.5px}
+.fx-ln{height:9px;border-radius:5px;background:#eef0ea;margin-bottom:10px}
+.fx-ln.sh{width:62%}
+.fx-chips{display:flex;gap:7px;margin-top:15px}
+.fx-chips span{font-size:10px;font-weight:700;border-radius:6px;padding:4px 9px;background:#eef3e9;color:#4b6b52}
+.fx-ok{font-size:10px;font-weight:700;border-radius:6px;padding:4px 9px;background:#e6f4ea;color:#1c6a3c}
+.fx-kpi{display:flex;gap:12px;margin-bottom:16px}
+.fx-kpi>div{flex:1;background:#f6faf4;border-radius:12px;padding:11px 12px}
+.fx-kpi small{color:#88978a;font-size:10.5px;font-weight:600;display:block;margin-bottom:2px}
+.fx-kpi b{font-size:17px;color:#1c6a3c}
+.fx-bars{display:flex;align-items:flex-end;gap:8px;height:78px;padding-top:6px}
+.fx-bars i{flex:1;border-radius:6px 6px 0 0;background:#bfe0c9}
+.fx-bars i.hi{background:#2e7d4a}
+.fx-prow{display:flex;align-items:center;gap:10px;background:#f6faf4;border-radius:12px;padding:10px;margin-bottom:11px}
+.fx-prow .d{width:40px;text-align:center;background:#fff;border-radius:9px;padding:6px 2px;flex:none}
+.fx-prow .d b{font-size:15px;display:block;line-height:1}.fx-prow .d span{font-size:9px;color:#88978a;text-transform:uppercase;font-weight:700}
+.fx-prow .g b{font-size:12.5px}.fx-prow .g small{display:block;color:#88978a;font-size:11px}
+.fx-quote{font-size:12.5px;color:#4b6b52;font-style:italic;background:#eef3e9;border-radius:10px;padding:10px 12px;line-height:1.5}
 /* painel band (flat browser) */
 .browser{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 2px rgba(16,30,20,.03),0 30px 60px -36px rgba(16,30,20,.3);margin-top:40px}
 .bbar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#f1f2ec;border-bottom:1px solid var(--line2)}
@@ -124,14 +153,25 @@ h2{font-size:clamp(28px,4vw,42px);line-height:1.08}
 .browser .shot .veil .box{text-align:center}
 .browser .shot .veil h3{font-size:clamp(20px,2.6vw,26px);margin-bottom:8px}
 .browser .shot .veil p{color:var(--ink2);font-size:15.5px;margin-bottom:18px;max-width:440px}
-/* lista editorial (o que encontra) */
-.elist{margin-top:36px;border-top:1px solid var(--line)}
-.erow{display:grid;grid-template-columns:48px 1fr auto;gap:20px;align-items:start;padding:26px 4px;border-bottom:1px solid var(--line)}
-.erow .ei{width:44px;height:44px;border-radius:11px;border:1px solid var(--line);display:grid;place-items:center}
-.erow .ei svg{width:22px;height:22px;stroke:var(--green);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.erow .et h3{font-family:var(--serif);font-size:22px;font-weight:500;margin-bottom:4px}
-.erow .et p{color:var(--ink2);font-size:15.5px;max-width:560px}
-.erow .etag{font-size:12px;font-weight:600;color:var(--green);white-space:nowrap;align-self:center;background:#eaf3ec;padding:5px 11px;border-radius:6px}
+/* 02 composicao visual */
+.compo{margin-top:40px}
+.compo-stage{position:relative;background:#eaf1e8;border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,46px)}
+.compo-stage .browser{margin-top:0;max-width:720px}
+.compo-phone{position:absolute;right:34px;bottom:-26px;width:206px;border-radius:30px;background:#10180f;padding:7px;box-shadow:0 30px 52px -24px rgba(16,30,20,.55)}
+.compo-phone .dp-screen{height:auto;border-radius:24px}
+.compo-phone .dp-head{padding:13px 13px 11px}
+.compo-phone .dp-head .lg{font-size:13px}
+.compo-phone .dp-head .sb{font-size:8px;margin-top:2px}
+.compo-phone .dp-body{padding:11px;overflow:visible}
+.ppmini-sec{font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#88978a;margin:2px 2px 9px}
+.compo-phone .fx-prow{padding:8px;margin-bottom:8px}
+.compo-phone .fx-prow .d{width:34px}
+.compo-phone .fx-prow .d b{font-size:13px}
+.compo-phone .fx-prow .g b{font-size:11.5px}
+.compo-phone .fx-prow .g small{font-size:10px}
+.compo-phone .fx-quote{font-size:11px;padding:9px 10px}
+.compo-cta{text-align:center;margin-top:56px}
+.compo-note{display:block;color:var(--mut);font-size:13.5px;margin-top:12px}
 /* passos */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:36px;border-top:1px solid var(--line)}
 .step{padding:28px 22px 26px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
@@ -185,12 +225,19 @@ footer .sep{margin:0 8px;color:var(--line)}
 @media(max-width:900px){
   .hero-grid{grid-template-columns:1fr;gap:44px}
   .demo-col{order:-1}
+  .netx-panel{grid-template-columns:1fr;gap:16px;padding:24px}
+  .netx-panel .nx-ico{width:54px;height:54px}
+  .sc-stage{grid-template-columns:1fr;gap:24px;padding:24px}
+  .sc-view{order:-1}
+  .compo-stage{padding:16px}
+  .compo-stage .browser{max-width:100%}
+  .compo-phone{position:static;width:196px;margin:16px auto 0;right:auto;bottom:auto}
+  .compo-cta{margin-top:30px}
   .steps{grid-template-columns:1fr 1fr}.step:nth-child(4n){border-right:1px solid var(--line)}.step:nth-child(2n){border-right:none}
   .plans{grid-template-columns:1fr}.plan{border-right:none;border-bottom:1px solid var(--line)}.plan:last-child{border-bottom:none}
-  .erow{grid-template-columns:40px 1fr;gap:16px}.erow .etag{grid-column:2;justify-self:start;margin-top:8px}
   section{padding:64px 0}
 }
-@media(prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}.demo-tag .lv{animation:none}}
+@media(prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}.demo-tag .lv,.netx-panel .nx-stat .d{animation:none}}
 </style>
 </head>
 <body>
@@ -212,7 +259,7 @@ footer .sep{margin:0 8px;color:var(--line)}
       <div class="ctas">
         <a class="btn btn-pri" href="/clinica/?criar">Quero fazer parte
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></a>
-        <a class="btn-link" href="https://wa.me/5527998715972?text=Ol%C3%A1!%20Estive%20na%20roda%20de%20conversa%20e%20quero%20saber%20mais%20sobre%20a%20rede%20dichava." target="_blank" rel="noopener">Conversar no WhatsApp
+        <a class="btn-link" href="https://wa.me/5527998715972?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20rede%20dichava." target="_blank" rel="noopener">Conversar no WhatsApp
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></a>
       </div>
       <div class="micro">
@@ -224,27 +271,38 @@ footer .sep{margin:0 8px;color:var(--line)}
     <div class="demo-col">
       <div class="demo-phone">
         <div class="dp-screen">
-          <div class="dp-head"><div class="lg">dichava<span>.app</span></div><div class="sb">portal do paciente · demonstração</div></div>
-          <div class="dp-body" id="dpBody"></div>
-          <div class="dp-nav" id="dpNav">
-            <button data-t="sessoes" class="on"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.3h17M8 3v3M16 3v3"/></svg>Sessões</button>
-            <button data-t="humor"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/><path d="M9 9.5h.01M15 9.5h.01"/></svg>Check-in</button>
-            <button data-t="pausa"><svg viewBox="0 0 24 24"><path d="M3 11.5a7 7 0 0 1 11.9-5"/><path d="M21 12.5a7 7 0 0 1-11.9 5"/><path d="M14.5 3.5l1 3-3 .5"/><path d="M9.5 20.5l-1-3 3-.5"/></svg>Pausa</button>
+          <div class="dp-head"><div class="lg">dichava<span>.app</span></div><div class="sb">diretório da rede</div></div>
+          <div class="dp-filters" id="dpFilters">
+            <button class="on" data-m="todos">Todos</button>
+            <button data-m="online">Online</button>
+            <button data-m="presencial">Presencial</button>
           </div>
+          <div class="dp-body dir" id="dpBody"><div class="dp-load">carregando a rede…</div></div>
+          <div class="dp-count" id="dpCount"></div>
         </div>
       </div>
-      <div class="demo-tag"><span class="lv"></span> experimente, é de verdade</div>
+      <div class="demo-tag"><span class="lv"></span> a rede de verdade, agora</div>
     </div>
   </div>
 </div></header>
 
 <div class="wrap"><div class="rule"></div></div>
 
-<!-- 01 MANIFESTO -->
+<!-- 01 O QUE É A REDE -->
 <section>
   <div class="wrap rv">
     <div class="shead"><span class="snum">01</span><span class="eyebrow">o que é a rede</span></div>
-    <p class="pull">A rede dichava reúne profissionais que acreditam na <b>redução de danos</b>: cuidar sem julgamento, respeitar o tempo de cada pessoa, reduzir riscos de verdade. Aqui você tem ferramentas pra trabalhar melhor <b>e uma comunidade pra não caminhar sozinho(a)</b>.</p>
+    <h2>Mais que uma plataforma,<br>uma rede que te sustenta</h2>
+    <p class="sdesc">Profissionais que acreditam na redução de danos: cuidar sem julgamento, respeitar o tempo de cada pessoa, reduzir riscos de verdade. Veja o que você encontra aqui.</p>
+    <div class="netx">
+      <div class="netx-tabs" id="nxTabs">
+        <button class="on" data-k="dir">Diretório aberto</button>
+        <button data-k="enc">Encontros</button>
+        <button data-k="fer">Ferramentas</button>
+        <button data-k="apo">Apoio e alcance</button>
+      </div>
+      <div class="netx-panel nx-fade" id="nxPanel"></div>
+    </div>
   </div>
 </section>
 
@@ -255,17 +313,29 @@ footer .sep{margin:0 8px;color:var(--line)}
   <div class="wrap rv">
     <div class="shead"><span class="snum">02</span><span class="eyebrow">o painel por dentro</span></div>
     <h2>A sua clínica inteira,<br>organizada num só lugar</h2>
-    <p class="sdesc">Agenda, prontuário, caixa, contratos e a área do paciente conversando entre si. Entre na demonstração, sem cadastro, e explore à vontade.</p>
-    <div class="browser">
-      <div class="bbar"><i></i><i></i><i></i><span class="url">dichava.app/clinica</span></div>
-      <div class="shot">
-        <img src="convite/painel-desk.jpg" alt="Painel profissional da dichava" loading="lazy">
-        <div class="veil"><div class="box">
-          <h3>Mexa no painel por conta própria</h3>
-          <p>Uma demonstração completa, com dados fictícios. Sem compromisso.</p>
-          <a class="btn btn-pri" href="/clinica/?demo=1" target="_blank" rel="noopener">Abrir a demonstração
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></a>
-        </div></div>
+    <p class="sdesc">Agenda, prontuário, caixa, contratos e a área do paciente conversando entre si. Painel no computador, app na mão do paciente.</p>
+    <div class="compo">
+      <div class="compo-stage">
+        <div class="browser">
+          <div class="bbar"><i></i><i></i><i></i><span class="url">dichava.app/clinica</span></div>
+          <div class="shot"><img src="convite/painel-desk.jpg" alt="Painel profissional da dichava" loading="lazy"></div>
+        </div>
+        <div class="compo-phone">
+          <div class="dp-screen">
+            <div class="dp-head"><div class="lg">dichava<span>.app</span></div><div class="sb">área do paciente</div></div>
+            <div class="dp-body ppmini">
+              <div class="ppmini-sec">Próximas sessões</div>
+              <div class="fx-prow"><div class="d"><b>04</b><span>dez</span></div><div class="g"><b>Consulta · 09:00</b><small>confirmada</small></div><span class="fx-ok">ok</span></div>
+              <div class="fx-prow"><div class="d"><b>11</b><span>dez</span></div><div class="g"><b>Consulta · 09:00</b><small>no seu portal</small></div></div>
+              <div class="fx-quote">"Essa semana consegui reduzir, anotei pra te contar."</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="compo-cta">
+        <a class="btn btn-pri" href="/clinica/?demo=1" target="_blank" rel="noopener">Abrir a demonstração completa
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></a>
+        <span class="compo-note">Demonstração com dados fictícios. Sem cadastro.</span>
       </div>
     </div>
   </div>
@@ -273,32 +343,20 @@ footer .sep{margin:0 8px;color:var(--line)}
 
 <div class="wrap"><div class="rule"></div></div>
 
-<!-- 03 O QUE ENCONTRA -->
+<!-- 03 O PAINEL NA PRÁTICA -->
 <section>
   <div class="wrap rv">
-    <div class="shead"><span class="snum">03</span><span class="eyebrow">o que você encontra</span></div>
-    <h2>Pra trabalhar melhor, e junto</h2>
-    <div class="elist">
-      <div class="erow">
-        <div class="ei"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M8 13h4"/></svg></div>
-        <div class="et"><h3>Painel completo</h3><p>Agenda, prontuário, caixa, contratos e a área do paciente. Tudo integrado, do seu jeito.</p></div>
-        <div></div>
+    <div class="shead"><span class="snum">03</span><span class="eyebrow">o painel na prática</span></div>
+    <h2>Feito pra facilitar o seu dia</h2>
+    <p class="sdesc">Toque em cada parte e veja como funciona. Tudo conversa entre si, do agendamento ao cuidado contínuo.</p>
+    <div class="showcase">
+      <div class="sc-tabs" id="scTabs">
+        <button class="on" data-k="agenda"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.3h17M8 3v3M16 3v3"/></svg>Agenda</button>
+        <button data-k="pront"><svg viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>Prontuário</button>
+        <button data-k="caixa"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3z"/><path d="M3 7l2-3h14l2 3M16 13h2"/></svg>Caixa</button>
+        <button data-k="portal"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg>Área do paciente</button>
       </div>
-      <div class="erow">
-        <div class="ei"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></div>
-        <div class="et"><h3>Seu perfil na rede</h3><p>Apareça no diretório do app, onde as pessoas buscam cuidado em redução de danos.</p></div>
-        <div class="etag">plano Profissional</div>
-      </div>
-      <div class="erow">
-        <div class="ei"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M15 11a3 3 0 1 0-2-5.3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M15.5 20a5.5 5.5 0 0 1 5-5.4"/></svg></div>
-        <div class="et"><h3>Encontros da rede</h3><p>Intervisão e rodas de conversa pra aprender e trocar com quem te entende.</p></div>
-        <div class="etag">plano Profissional</div>
-      </div>
-      <div class="erow">
-        <div class="ei"><svg viewBox="0 0 24 24"><path d="M3 11v3a1 1 0 0 0 1 1h2l8 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M18 8.5a5 5 0 0 1 0 8"/></svg></div>
-        <div class="et"><h3>A gente te divulga</h3><p>Presença nos nossos canais e materiais prontos pra você indicar o app.</p></div>
-        <div></div>
-      </div>
+      <div class="sc-stage" id="scStage"></div>
     </div>
   </div>
 </section>
@@ -335,7 +393,7 @@ footer .sep{margin:0 8px;color:var(--line)}
         <div class="plan-p">R$ 79,90<small> /mês</small></div>
         <ul>
           <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="#1f6a3a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 6.5"/></svg>Painel completo + área do paciente</li>
-          <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="#1f6a3a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 6.5"/></svg>Agenda, prontuário e pacientes ilimitados</li>
+          <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="#1f6a3a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 6.5"/></svg>Agenda, prontuário e cadastro de até 100 pacientes</li>
           <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="#1f6a3a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 6.5"/></svg>Caixa, recibos e contrato</li>
           <li class="offc"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="#c4cdc6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Rede: diretório e encontros</li>
         </ul>
@@ -347,8 +405,9 @@ footer .sep{margin:0 8px;color:var(--line)}
         <div class="plan-p">R$ 179,90<small> /mês</small></div>
         <ul>
           <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="#1f6a3a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 6.5"/></svg>Tudo do Essencial</li>
+          <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="#1f6a3a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 6.5"/></svg>Cadastro de pacientes ilimitado</li>
           <li class="star"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="#1f6a3a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 6.5"/></svg>Seu perfil na rede, com destaque</li>
-          <li class="star"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="#1f6a3a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 6.5"/></svg>Encontros internos: intervisão e rodas</li>
+          <li class="star"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="#1f6a3a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 6.5"/></svg>Encontros internos e intervisão</li>
           <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="#1f6a3a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 6.5"/></svg>Agendamento online e lembretes</li>
           <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="#1f6a3a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 6.5"/></svg>Divulgação nos nossos canais</li>
         </ul>
@@ -359,13 +418,14 @@ footer .sep{margin:0 8px;color:var(--line)}
         <div class="plan-p">R$ 299,90<small> /mês</small></div>
         <ul>
           <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="#1f6a3a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 6.5"/></svg>Tudo do Profissional</li>
+          <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="#1f6a3a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 6.5"/></svg>Cadastro de pacientes ilimitado</li>
           <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="#1f6a3a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 6.5"/></svg>Até 5 profissionais na mesma conta</li>
           <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="#1f6a3a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 6.5"/></svg>Painel compartilhado da equipe</li>
           <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="#1f6a3a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 6.5"/></svg>Suporte prioritário dedicado</li>
         </ul>
       </div>
     </div>
-    <p class="plan-note">Valores de lançamento. Antes de decidir, a gente adora conversar. <b>Chama no WhatsApp, sem compromisso.</b></p>
+    <p class="plan-note">Antes de decidir, a gente adora conversar. <b>Chama no WhatsApp, sem compromisso.</b></p>
   </div>
 </section>
 
@@ -376,7 +436,7 @@ footer .sep{margin:0 8px;color:var(--line)}
   <div class="wrap rv">
     <div class="shead"><span class="snum">06</span><span class="eyebrow">um recado pra você</span></div>
     <div class="letter">
-      <p class="first">Se você chegou até aqui, é porque a gente já se encontrou numa roda. E eu queria que esse convite fosse pessoal mesmo.</p>
+      <p class="first">Se você chegou até aqui, é porque esse jeito mais humano de cuidar também faz sentido pra você. E eu queria que esse convite fosse pessoal mesmo.</p>
       <p>A dichava não é uma empresa de tecnologia tentando vender um app. É um projeto de redução de danos que virou rede, feito por quem está na clínica, na rua, no CAPS, na escuta. A gente quer você junto não por causa de um plano, mas porque acredita que cuidar sem julgamento fica melhor quando é coletivo.</p>
       <p>Vem com a gente. E se ainda tiver dúvida, me chama no WhatsApp que a gente conversa.</p>
       <div class="sign">
@@ -393,11 +453,11 @@ footer .sep{margin:0 8px;color:var(--line)}
     <div class="final">
       <svg class="ornament" viewBox="0 0 24 24"><path d="M4 20c0-8 6-14 16-15C19 13 13 20 5 20"/><path d="M4 20c3-4 6-6 10-8"/></svg>
       <h2>Vem fazer parte da <em>rede dichava</em></h2>
-      <p>Você já deu o primeiro passo na roda. O resto a gente faz junto, no seu tempo.</p>
+      <p>Você já deu o primeiro passo. O resto a gente faz junto, no seu tempo.</p>
       <div class="ctas">
         <a class="btn btn-pri" href="/clinica/?criar">Quero fazer parte
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-line" href="https://wa.me/5527998715972?text=Ol%C3%A1!%20Estive%20na%20roda%20de%20conversa%20e%20quero%20saber%20mais%20sobre%20a%20rede%20dichava." target="_blank" rel="noopener">Conversar no WhatsApp</a>
+        <a class="btn btn-line" href="https://wa.me/5527998715972?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20rede%20dichava." target="_blank" rel="noopener">Conversar no WhatsApp</a>
       </div>
       <div class="mini">Sem compromisso. A gente responde pessoalmente.</div>
     </div>
@@ -412,42 +472,105 @@ footer .sep{margin:0 8px;color:var(--line)}
 
 <script>
 (function(){
+  /* reveal discreto */
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1,rootMargin:'0px 0px -60px 0px'});
   document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
 
-  /* ===== mini demo interativo ===== */
-  var body=document.getElementById('dpBody'), nav=document.getElementById('dpNav');
-  var st={tab:'sessoes', s0:null, s1:null, humor:null, pausa:null};
-  var MOOD=[['😌','tranquilo(a)'],['😊','bem'],['😔','pra baixo'],['😫','sobrecarregado(a)'],['😵','difícil']];
-  function lbl(t){return t==='confirmado'?['Confirmada','ok']:t==='remarcar'?['Remarcação pedida','warn']:['Não vou poder','mut'];}
-  function sess(id,dia,mes,tipo,hora){
-    var r=st[id];
-    if(r){var l=lbl(r);return '<div class="dp-card"><div class="dp-row"><div class="dp-date"><b>'+dia+'</b><span>'+mes+'</span></div><div class="dp-gr"><b>'+tipo+' · '+hora+'</b><small>no seu portal</small></div><span class="pill '+l[1]+'">'+l[0]+'</span></div><div class="dp-done"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1c6a3c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 6.5"/></svg> Avisamos seu profissional.</div></div>';}
-    return '<div class="dp-card"><div class="dp-row"><div class="dp-date"><b>'+dia+'</b><span>'+mes+'</span></div><div class="dp-gr"><b>'+tipo+' · '+hora+'</b><small>toque pra responder</small></div></div><div class="dp-acts"><button class="dp-b pri" data-a="s" data-id="'+id+'" data-v="confirmado">Confirmar</button><button class="dp-b gh" data-a="s" data-id="'+id+'" data-v="remarcar">Remarcar</button><button class="dp-b gh" data-a="s" data-id="'+id+'" data-v="falta">Não vou</button></div></div>';
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  function ini(n){n=(n||'').trim();if(!n)return'?';var p=n.split(/\s+/);return((p[0][0]||'')+(p.length>1?p[p.length-1][0]:'')).toUpperCase();}
+  function tcNome(s){ if(!s) return s; var str=String(s).trim(); if(!str||str!==str.toUpperCase()) return s;
+    var min={de:1,da:1,do:1,das:1,dos:1,e:1,di:1,du:1};
+    return str.toLowerCase().split(/\s+/).map(function(w,i){return (i>0&&min[w])?w:(w.charAt(0).toUpperCase()+w.slice(1));}).join(' '); }
+  function modtag(m){m=(m||'').toLowerCase();if(m.indexOf('online')>=0)return'online';if(m.indexOf('presencial')>=0)return'presencial';return'';}
+
+  /* ===== diretorio ao vivo no celular ===== */
+  var SUP='https://gnpwaywyexcevtzbwiyq.supabase.co', KEY='sb_publishable_JBxiSIYDYRBxgBunmedHfA_BJDCffZ4';
+  var PROS=[], FM='todos';
+  var body=document.getElementById('dpBody'), filt=document.getElementById('dpFilters'), cnt=document.getElementById('dpCount');
+  function cardPro(p){
+    var sub=[p.tipo_prof?esc(p.tipo_prof):'',p.cidade?esc(p.cidade):''].filter(Boolean).join(' · ');
+    var m=modtag(p.modalidade);
+    var av='<div class="av">'+ini(p.nome)+(p.foto?'<img src="'+esc(p.foto)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div>';
+    return '<div class="dp-pro">'+av+'<div class="g"><b>'+esc(p.nome)+'</b><small>'+(sub||'&nbsp;')+'</small></div>'+(m?'<span class="mpill'+(m==='presencial'?' pres':'')+'">'+m+'</span>':'')+'</div>';
   }
-  function render(){
-    var h='';
-    if(st.tab==='sessoes'){ h='<div class="dp-sec">Próximas sessões</div>'+sess('s0','04','dez','Consulta','09:00')+sess('s1','11','dez','Consulta','09:00'); }
-    else if(st.tab==='humor'){
-      h='<div class="dp-sec">Como você chega hoje?</div><div class="dp-card"><div class="moods">'+MOOD.map(function(m,i){return '<button class="mood'+(st.humor===i?' sel':'')+'" data-a="m" data-i="'+i+'">'+m[0]+'</button>';}).join('')+'</div>'+(st.humor!=null?'<div class="dp-done" style="margin-top:13px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1c6a3c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 6.5"/></svg> Você chegou hoje: '+MOOD[st.humor][1]+'</div>':'')+'</div>'
-        +'<div class="termo"><div class="tt"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2e7d4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v7.5a4 4 0 1 0 6 0V6a3 3 0 0 0-3-3Z"/></svg> Termômetro da rede</div><div class="bar"><i id="tbar"></i></div><div class="dp-note">como a rede está chegando hoje</div></div>';
-    } else {
-      var T=[['7','dias','Reset rápido','uma semana já faz diferença'],['14','dias','Pausa firme','duas semanas pra um reajuste'],['31','dias','Reinício','um mês pra reencontrar o ritmo']];
-      h='<div class="dp-sec">Escolha sua trilha de pausa</div>'+T.map(function(t,i){return '<div class="trilha'+(st.pausa===i?' sel':'')+'" data-a="p" data-i="'+i+'"><div class="d"><b>'+t[0]+'</b><span>'+t[1]+'</span></div><div class="g"><b>'+t[2]+'</b><small>'+t[3]+'</small></div><div class="chk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 6.5"/></svg></div></div>';}).join('')+(st.pausa!=null?'<div class="dp-done"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1c6a3c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 6.5"/></svg> Trilha escolhida. Um dia de cada vez.</div>':'');
-    }
-    body.innerHTML=h;
-    if(st.tab==='humor' && st.humor!=null){ var b=document.getElementById('tbar'); if(b) setTimeout(function(){b.style.width=(42+st.humor*11)+'%';},60); }
+  function renderDir(){
+    if(!body)return;
+    if(!PROS.length){ body.innerHTML='<div class="dp-empty">Em breve os primeiros perfis aparecem aqui.</div>'; if(cnt)cnt.textContent=''; return; }
+    var vis=PROS.filter(function(p){ if(FM==='todos')return true; return (p.modalidade||'').toLowerCase().indexOf(FM)>=0; });
+    body.innerHTML = vis.length? vis.map(cardPro).join('') : '<div class="dp-empty">Nenhum profissional nesse filtro.</div>';
+    if(cnt)cnt.textContent = PROS.length+' profissionais na rede';
+    body.scrollTop=0;
   }
-  body.addEventListener('click',function(e){
-    var t=e.target.closest('[data-a]'); if(!t)return;
-    var a=t.getAttribute('data-a');
-    if(a==='s'){ st[t.getAttribute('data-id')]=t.getAttribute('data-v'); }
-    else if(a==='m'){ st.humor=+t.getAttribute('data-i'); }
-    else if(a==='p'){ st.pausa=+t.getAttribute('data-i'); }
-    render();
-  });
-  nav.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b)return; st.tab=b.getAttribute('data-t'); [].forEach.call(nav.children,function(x){x.classList.toggle('on',x===b);}); render(); });
-  render();
+  if(filt) filt.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;FM=b.getAttribute('data-m');[].forEach.call(filt.children,function(x){x.classList.toggle('on',x===b);});renderDir();});
+  function injectCount(){
+    var n=PROS.length; if(!n)return;
+    var cities={}; PROS.forEach(function(p){var c=(p.cidade||'').split(/[\/,]/)[0].trim().toLowerCase(); if(c)cities[c]=1;});
+    var nc=Object.keys(cities).length;
+    var el=document.getElementById('nxCount'); if(el){ el.innerHTML='<span class="d"></span>Hoje já são '+n+' profissionais'+(nc>1?(' em '+nc+' cidades do Brasil'):' pelo Brasil')+'.'; el.style.display=''; }
+  }
+  (async function(){
+    try{
+      var cols='id,nome,tipo_prof,especialidades,modalidade,cidade,foto,destaque,ativo,em_teste,oculto_diretorio';
+      var r=await fetch(SUP+'/rest/v1/profissionais_pub?select='+cols+'&status=eq.aprovado',{headers:{apikey:KEY,Authorization:'Bearer '+KEY}});
+      var d=await r.json();
+      PROS=(d||[]).filter(function(p){return p.ativo!==false&&p.em_teste!==true&&p.oculto_diretorio!==true;});
+      PROS.forEach(function(p){p.nome=tcNome(p.nome);p._r=Math.random();});
+      PROS.sort(function(a,b){return (b.destaque?1:0)-(a.destaque?1:0)||a._r-b._r;});
+      renderDir(); injectCount();
+    }catch(e){ if(body) body.innerHTML='<div class="dp-empty">Veja a rede completa no app.</div>'; }
+  })();
+
+  /* ===== 01 o que tem na rede ===== */
+  var NX={
+    dir:['M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z|M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z','Diretório aberto','Seu perfil num diretório que pessoas de todo o Brasil usam pra encontrar cuidado em redução de danos. Com foto, especialidades, agenda e WhatsApp.',true],
+    enc:['M9 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z|M15.5 8a3 3 0 1 0-1.8-5.4|M2.5 20a5 5 0 0 1 10 0|M14 20a5 5 0 0 1 8-4','Encontros e intervisão','Momentos vivos da rede todo mês: intervisão de casos, trocas honestas e formação com gente que entende o que você faz.',false],
+    fer:['M14.7 6.3a4 4 0 0 1-5 5L4 17v3h3l5.7-5.7a4 4 0 0 1 5-5Z','Ferramentas de cuidado','Termômetro coletivo, trilhas de pausa, materiais e protocolos de redução de danos pra usar no dia a dia com quem você atende.',false],
+    apo:['M3 11v3a1 1 0 0 0 1 1h2l8 4V6L6 10H4a1 1 0 0 0-1 1Z|M18 8.5a5 5 0 0 1 0 8','Apoio e alcance','A gente te divulga nos nossos canais, com materiais prontos, e caminha junto. Você não precisa dar conta de tudo sozinho(a).',false]
+  };
+  var nxTabs=document.getElementById('nxTabs'), nxPanel=document.getElementById('nxPanel');
+  function paths(s){return s.split('|').map(function(d){return '<path d="'+d+'"/>';}).join('');}
+  function nxShow(k){
+    var it=NX[k]; if(!it||!nxPanel)return;
+    nxPanel.innerHTML='<div class="nx-ico"><svg viewBox="0 0 24 24">'+paths(it[0])+'</svg></div>'+
+      '<div class="nx-tx"><h3>'+it[1]+'</h3><p>'+it[2]+'</p>'+(it[3]?'<span class="nx-stat" id="nxCount" style="display:none"></span>':'')+'</div>';
+    nxPanel.classList.remove('nx-fade');void nxPanel.offsetWidth;nxPanel.classList.add('nx-fade');
+    if(it[3]) injectCount();
+  }
+  if(nxTabs){ nxTabs.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(nxTabs.children,function(x){x.classList.toggle('on',x===b);});nxShow(b.getAttribute('data-k'));}); nxShow('dir'); }
+
+  /* ===== 03 showcase do painel ===== */
+  var SC={
+    agenda:['Agenda que se organiza sozinha','Sua semana num lugar só, com confirmação e remarcação feitas pelo próprio paciente. Menos falta, menos WhatsApp solto.',
+      '<div class="fx-h">Terça, 9 de dezembro</div>'+
+      '<div class="fx-slot"><span class="t">08:00</span><div class="ev a">Ana · Consulta</div></div>'+
+      '<div class="fx-slot"><span class="t">09:00</span><div class="ev free">livre</div></div>'+
+      '<div class="fx-slot"><span class="t">10:00</span><div class="ev b">João · Retorno</div></div>'+
+      '<div class="fx-slot"><span class="t">14:00</span><div class="ev c">Grupo · Redução de danos</div></div>'],
+    pront:['Prontuário seguro e sigiloso','Registre a evolução de cada pessoa com calma. Tudo criptografado e só seu, do jeito que a ética pede.',
+      '<div class="fx-drow"><b>Sessão · 02 dez</b><span class="fx-ok">salvo</span></div>'+
+      '<div class="fx-ln"></div><div class="fx-ln"></div><div class="fx-ln sh"></div>'+
+      '<div class="fx-chips"><span>evolução</span><span>plano terapêutico</span></div>'],
+    caixa:['Caixa sem planilha','Recebimentos, pendências, recibos e mensalidades no controle, sem precisar de outro aplicativo.',
+      '<div class="fx-kpi"><div><small>Recebido no mês</small><b>R$ 4.200</b></div><div><small>A receber</small><b>R$ 900</b></div></div>'+
+      '<div class="fx-bars"><i style="height:55%"></i><i style="height:40%"></i><i style="height:78%"></i><i style="height:62%"></i><i class="hi" style="height:95%"></i></div>'],
+    portal:['Área do paciente','Quem você cuida acompanha sessões, pagamentos e ferramentas pelo celular. Cuidado que continua entre uma sessão e outra.',
+      '<div class="fx-prow"><div class="d"><b>11</b><span>dez</span></div><div class="g"><b>Consulta · 09:00</b><small>confirmada pelo paciente</small></div><span class="fx-ok">ok</span></div>'+
+      '<div class="fx-quote">"Essa semana consegui reduzir, anotei aqui pra te contar."</div>']
+  };
+  var scTabs=document.getElementById('scTabs'), scStage=document.getElementById('scStage'), scTimer=null, scUser=false;
+  var scKeys=['agenda','pront','caixa','portal'];
+  function scShow(k){
+    var it=SC[k]; if(!it||!scStage)return;
+    scStage.innerHTML='<div class="sc-cap"><h3>'+it[0]+'</h3><p>'+it[1]+'</p></div><div class="sc-view"><div class="sc-card">'+it[2]+'</div></div>';
+    [].forEach.call(scTabs.children,function(x){x.classList.toggle('on',x.getAttribute('data-k')===k);});
+  }
+  function scAuto(){ if(scTimer)return; scTimer=setInterval(function(){ if(scUser)return; var cur=0; for(var i=0;i<scTabs.children.length;i++){if(scTabs.children[i].classList.contains('on'))cur=i;} scShow(scKeys[(cur+1)%scKeys.length]); },3800); }
+  if(scTabs){
+    scTabs.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;scUser=true;scShow(b.getAttribute('data-k'));});
+    scShow('agenda');
+    var sio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)scAuto();});},{threshold:.3});
+    sio.observe(scStage);
+  }
 })();
 </script>
 </body>
