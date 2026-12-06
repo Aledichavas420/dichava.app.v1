@@ -153,6 +153,25 @@ h2{font-size:clamp(28px,4vw,42px);line-height:1.08}
 .browser .shot .veil .box{text-align:center}
 .browser .shot .veil h3{font-size:clamp(20px,2.6vw,26px);margin-bottom:8px}
 .browser .shot .veil p{color:var(--ink2);font-size:15.5px;margin-bottom:18px;max-width:440px}
+/* 02 composicao visual */
+.compo{margin-top:40px}
+.compo-stage{position:relative;background:#eaf1e8;border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,46px)}
+.compo-stage .browser{margin-top:0;max-width:720px}
+.compo-phone{position:absolute;right:34px;bottom:-26px;width:206px;border-radius:30px;background:#10180f;padding:7px;box-shadow:0 30px 52px -24px rgba(16,30,20,.55)}
+.compo-phone .dp-screen{height:auto;border-radius:24px}
+.compo-phone .dp-head{padding:13px 13px 11px}
+.compo-phone .dp-head .lg{font-size:13px}
+.compo-phone .dp-head .sb{font-size:8px;margin-top:2px}
+.compo-phone .dp-body{padding:11px;overflow:visible}
+.ppmini-sec{font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#88978a;margin:2px 2px 9px}
+.compo-phone .fx-prow{padding:8px;margin-bottom:8px}
+.compo-phone .fx-prow .d{width:34px}
+.compo-phone .fx-prow .d b{font-size:13px}
+.compo-phone .fx-prow .g b{font-size:11.5px}
+.compo-phone .fx-prow .g small{font-size:10px}
+.compo-phone .fx-quote{font-size:11px;padding:9px 10px}
+.compo-cta{text-align:center;margin-top:56px}
+.compo-note{display:block;color:var(--mut);font-size:13.5px;margin-top:12px}
 /* passos */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:36px;border-top:1px solid var(--line)}
 .step{padding:28px 22px 26px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
@@ -210,6 +229,10 @@ footer .sep{margin:0 8px;color:var(--line)}
   .netx-panel .nx-ico{width:54px;height:54px}
   .sc-stage{grid-template-columns:1fr;gap:24px;padding:24px}
   .sc-view{order:-1}
+  .compo-stage{padding:16px}
+  .compo-stage .browser{max-width:100%}
+  .compo-phone{position:static;width:196px;margin:16px auto 0;right:auto;bottom:auto}
+  .compo-cta{margin-top:30px}
   .steps{grid-template-columns:1fr 1fr}.step:nth-child(4n){border-right:1px solid var(--line)}.step:nth-child(2n){border-right:none}
   .plans{grid-template-columns:1fr}.plan{border-right:none;border-bottom:1px solid var(--line)}.plan:last-child{border-bottom:none}
   section{padding:64px 0}
@@ -290,17 +313,29 @@ footer .sep{margin:0 8px;color:var(--line)}
   <div class="wrap rv">
     <div class="shead"><span class="snum">02</span><span class="eyebrow">o painel por dentro</span></div>
     <h2>A sua clínica inteira,<br>organizada num só lugar</h2>
-    <p class="sdesc">Agenda, prontuário, caixa, contratos e a área do paciente conversando entre si. Entre na demonstração, sem cadastro, e explore à vontade.</p>
-    <div class="browser">
-      <div class="bbar"><i></i><i></i><i></i><span class="url">dichava.app/clinica</span></div>
-      <div class="shot">
-        <img src="convite/painel-desk.jpg" alt="Painel profissional da dichava" loading="lazy">
-        <div class="veil"><div class="box">
-          <h3>Mexa no painel por conta própria</h3>
-          <p>Uma demonstração completa, com dados fictícios. Sem compromisso.</p>
-          <a class="btn btn-pri" href="/clinica/?demo=1" target="_blank" rel="noopener">Abrir a demonstração
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></a>
-        </div></div>
+    <p class="sdesc">Agenda, prontuário, caixa, contratos e a área do paciente conversando entre si. Painel no computador, app na mão do paciente.</p>
+    <div class="compo">
+      <div class="compo-stage">
+        <div class="browser">
+          <div class="bbar"><i></i><i></i><i></i><span class="url">dichava.app/clinica</span></div>
+          <div class="shot"><img src="convite/painel-desk.jpg" alt="Painel profissional da dichava" loading="lazy"></div>
+        </div>
+        <div class="compo-phone">
+          <div class="dp-screen">
+            <div class="dp-head"><div class="lg">dichava<span>.app</span></div><div class="sb">área do paciente</div></div>
+            <div class="dp-body ppmini">
+              <div class="ppmini-sec">Próximas sessões</div>
+              <div class="fx-prow"><div class="d"><b>04</b><span>dez</span></div><div class="g"><b>Consulta · 09:00</b><small>confirmada</small></div><span class="fx-ok">ok</span></div>
+              <div class="fx-prow"><div class="d"><b>11</b><span>dez</span></div><div class="g"><b>Consulta · 09:00</b><small>no seu portal</small></div></div>
+              <div class="fx-quote">"Essa semana consegui reduzir, anotei pra te contar."</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="compo-cta">
+        <a class="btn btn-pri" href="/clinica/?demo=1" target="_blank" rel="noopener">Abrir a demonstração completa
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></a>
+        <span class="compo-note">Demonstração com dados fictícios. Sem cadastro.</span>
       </div>
     </div>
   </div>
