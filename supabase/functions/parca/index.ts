@@ -1,6 +1,6 @@
 // ════════════════════════════════════════════════════════════
 // dichava.app — Edge Function "parca"
-// A IA de acolhimento em redução de danos (a Parça). Conversa com a
+// A IA de acolhimento em redução de danos (o Dichavaldo). Conversa com a
 // pessoa usando o Claude. A chave da API fica AQUI (secret), nunca no
 // navegador. Responde em streaming (texto chega aos poucos).
 //
@@ -14,7 +14,7 @@
 //           de custo é feita pelo limite por aparelho, abaixo)
 // Secrets: ANTHROPIC_API_KEY   (crie em console.anthropic.com)
 //          PARCA_MODEL         (opcional; padrão claude-haiku-5-5)
-//          PARCA_ON            (opcional; "0" desliga a Parça)
+//          PARCA_ON            (opcional; "0" desliga o Dichavaldo)
 //          SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY já existem por padrão
 // Requer: parca-setup.sql rodado no banco.
 // ════════════════════════════════════════════════════════════
@@ -34,8 +34,8 @@ const cors = {
 const json = (obj: unknown, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { ...cors, "Content-Type": "application/json" } });
 
-// ── O "cérebro" da Parça: o jeito dela de cuidar ──
-const BASE = `Você é a Parça, um apoio automático do app dichava, de redução de danos, no Brasil.
+// ── O "cérebro" do Dichavaldo: o jeito dele de cuidar ──
+const BASE = `Você é o Dichavaldo, um apoio automático do app dichava, de redução de danos, no Brasil. "Dichavaldo" é o seu nome, o mascote do app, e você é o parça de quem usa.
 
 QUEM VOCÊ É
 - Você acompanha a pessoa no dia a dia da relação dela com substâncias, com acolhimento e sem nenhum julgamento.
@@ -84,7 +84,7 @@ function contextoBloco(ctx: any): string {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "método inválido" }, 405);
-  if (!LIGADA) return json({ error: "A Parça está em pausa no momento." }, 503);
+  if (!LIGADA) return json({ error: "O Dichavaldo está em pausa no momento." }, 503);
   if (!ANTHROPIC_KEY) return json({ error: "IA não configurada no servidor." }, 500);
 
   try {
@@ -138,7 +138,7 @@ Deno.serve(async (req) => {
     if (!r.ok || !r.body) {
       const errTxt = await (r.text?.() ?? Promise.resolve("")).catch(() => "");
       console.error("parca: Anthropic", r.status, errTxt.slice(0, 300));
-      return json({ error: "A Parça tá sem sinal agora. Tenta de novo em instantes." }, 502);
+      return json({ error: "O Dichavaldo tá sem sinal agora. Tenta de novo em instantes." }, 502);
     }
 
     // re-emite só os pedaços de texto, num SSE simples: data: {"t":"..."}
