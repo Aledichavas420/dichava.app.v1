@@ -201,6 +201,7 @@ tbody tr:hover{background:var(--card2)}
       <button class="atab" data-t="blog" onclick="adminTab('blog');carregarBlog();carregarBanners()">✍️ Blog</button>
       <button class="atab" data-t="certs" onclick="adminTab('certs');carregarCerts()">🎓 Certificados</button>
       <button class="atab" data-t="inscr" onclick="adminTab('inscr');carregarInscricoes()">📝 Inscrições</button>
+      <button class="atab" data-t="roda" onclick="adminTab('roda');carregarRoda()">📨 Convites <span class="b" id="tb-roda" style="display:none">0</span></button>
     </div>
 
     <!-- ══ VISÃO GERAL ══ -->
@@ -509,6 +510,26 @@ tbody tr:hover{background:var(--card2)}
     <div class="sec">Inscritos</div>
     <div id="insc-lista" class="card" style="padding:12px"><div style="color:var(--txm);font-size:13px;padding:8px">Carregando…</div></div>
     </div><!-- /ap-inscr -->
+
+    <!-- ══ CONVITES DA RODA ══ -->
+    <div class="apane" id="ap-roda">
+    <div class="sec">📨 Convites da roda</div>
+    <div class="card" style="padding:16px">
+      <div style="font-size:13px;color:var(--txs);margin-bottom:12px">Profissionais que participaram da roda e marcaram interesse (<b>Talvez</b> ou <b>Sim, quero saber mais</b>). Clique em <b>Enviar WhatsApp</b> pra abrir a conversa com a mensagem e o link já prontos, e o contato é marcado como enviado. Importe os contatos uma vez (roda-leads-setup.sql + o arquivo de contatos no SQL Editor).</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <div id="roda-resp" style="display:flex;gap:6px">
+          <button class="ft on" data-v="todas" onclick="rodaSetResp('todas')">Todas</button>
+          <button class="ft" data-v="sim" onclick="rodaSetResp('sim')">Sim, quero saber mais</button>
+          <button class="ft" data-v="talvez" onclick="rodaSetResp('talvez')">Talvez</button>
+        </div>
+        <label style="font-size:12.5px;color:var(--txm);display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="roda-np" onchange="rodaF.incluirNaoProf=this.checked;renderRoda()"> incluir estudantes/interessados</label>
+        <label style="font-size:12.5px;color:var(--txm);display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="roda-pend" onchange="rodaF.soPend=this.checked;renderRoda()"> só não enviados</label>
+        <input id="roda-q" oninput="rodaF.q=this.value;renderRoda()" placeholder="Buscar nome/cidade" style="padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font-size:13.5px;flex:1;min-width:140px">
+      </div>
+      <div id="roda-prog" style="font-size:12px;color:var(--txs);margin-top:10px"></div>
+    </div>
+    <div id="roda-lista"><div style="color:var(--txm);font-size:13px;padding:8px">Abra a aba pra carregar.</div></div>
+    </div><!-- /ap-roda -->
   </div>
 </div>
 
@@ -2268,6 +2289,85 @@ async function acao(id,tipo,meses,obs){
 $('#g-pw').addEventListener('keydown',e=>{ if(e.key==='Enter') entrar(); });
 $('#mfa-code').addEventListener('keydown',e=>{ if(e.key==='Enter') verificarMfa(); });
 boot();
+</script>
+<script>
+/* ===== Convites da roda (roda_leads) ===== */
+let RODA=[];
+let rodaF={resp:'todas', incluirNaoProf:false, soPend:false, q:''};
+const RODA_NP=['Estudante','Pessoa interessada no tema'];
+function rodaMsg(nome){
+  nome=(nome||'').trim()||'tudo bem';
+  return 'Oi, '+nome+'! Aqui é o Alexandre, da Rede Dichava. Foi muito bom ter você na nossa roda de conversa da semana passada, e fiquei feliz com o seu interesse em fazer parte da rede. Montei uma página explicando como funciona e como entrar, com uma demonstração que você pode mexer: https://dichava.app/landing/convite-rede.html . Qualquer dúvida, me responde por aqui. Um abraço!';
+}
+async function carregarRoda(){
+  const box=document.getElementById('roda-lista'); if(!box) return;
+  box.innerHTML='<div class="spin"></div>';
+  try{
+    const {data,error}=await SB.from('roda_leads').select('*');
+    if(error) throw error;
+    RODA=(data||[]).sort((a,b)=> (b.interesse||'').localeCompare(a.interesse||'') || (a.nome||'').localeCompare(b.nome||''));
+  }catch(e){
+    box.innerHTML='<div class="empty">Não consegui carregar. Rodou o <b>roda-leads-setup.sql</b> e o arquivo de importação no Supabase?</div>';
+    return;
+  }
+  renderRoda();
+}
+function rodaVis(){
+  return RODA.filter(r=>{
+    if(!rodaF.incluirNaoProf && RODA_NP.includes((r.categoria||'').trim())) return false;
+    if(rodaF.resp==='sim' && r.interesse!=='Sim, quero saber mais') return false;
+    if(rodaF.resp==='talvez' && r.interesse!=='Talvez') return false;
+    if(rodaF.soPend && r.enviado_em) return false;
+    if(rodaF.q){ const q=rodaF.q.toLowerCase(); const alvo=((r.nome||'')+' '+(r.cidade||'')+' '+(r.categoria||'')).toLowerCase(); if(alvo.indexOf(q)<0) return false; }
+    return true;
+  });
+}
+function renderRoda(){
+  const box=document.getElementById('roda-lista'); if(!box) return;
+  const vis=rodaVis();
+  const enviados=vis.filter(r=>r.enviado_em).length;
+  const prog=document.getElementById('roda-prog'); if(prog) prog.textContent=vis.length? (enviados+' enviados de '+vis.length) : '';
+  const pend=RODA.filter(r=>!r.enviado_em && !RODA_NP.includes((r.categoria||'').trim())).length;
+  if(typeof setTb==='function') setTb('tb-roda',pend);
+  if(!vis.length){ box.innerHTML='<div class="empty">Nenhum contato com esse filtro.</div>'; return; }
+  box.innerHTML=vis.map(r=>{
+    const ph=(r.whatsapp||'').replace(/\D/g,'');
+    const okph=ph.length>=12;
+    const env=!!r.enviado_em;
+    const ic=r.interesse==='Sim, quero saber mais'?'chip b':'chip';
+    const envChip=env?'<span class="chip" style="background:#143a24;color:#7fe0a0">enviado</span>':'';
+    const btn=okph
+      ? '<button class="btn sm" onclick="rodaEnviar(\''+r.id+'\')">'+(env?'Enviar de novo':'Enviar WhatsApp')+'</button>'
+      : '<span class="chip" style="background:#3a2320;color:#eaa">número incompleto</span>';
+    const mark=env
+      ? '<button class="ft" onclick="rodaMarcar(\''+r.id+'\',false)">desfazer</button>'
+      : '<button class="ft" onclick="rodaMarcar(\''+r.id+'\',true)">marcar</button>';
+    return '<div class="pcard" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">'
+      +'<div style="min-width:0"><div style="font-weight:800">'+esc(r.nome||r.primeiro_nome||'')+' '+envChip+'</div>'
+      +'<div class="pmeta">'+esc(r.cidade||'')+(r.categoria?(' · '+esc(r.categoria)):'')+'</div>'
+      +'<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><span class="'+ic+'">'+esc(r.interesse||'')+'</span><span class="chip">'+esc(r.whatsapp||'sem número')+'</span></div></div>'
+      +'<div class="pacts" style="display:flex;gap:6px;align-items:center">'+btn+mark+'</div>'
+      +'</div></div>';
+  }).join('');
+}
+function rodaSetResp(v){ rodaF.resp=v; document.querySelectorAll('#roda-resp .ft').forEach(b=>b.classList.toggle('on',b.dataset.v===v)); renderRoda(); }
+async function rodaEnviar(id){
+  const r=RODA.find(x=>x.id===id); if(!r) return;
+  const ph=(r.whatsapp||'').replace(/\D/g,'');
+  if(ph.length<12){ toast('Número incompleto, ajuste antes',true); return; }
+  const nome=r.primeiro_nome||((r.nome||'').trim().split(/\s+/)[0]||'');
+  window.open('https://wa.me/'+ph+'?text='+encodeURIComponent(rodaMsg(nome)),'_blank');
+  rodaMarcar(id,true,true);
+}
+async function rodaMarcar(id,val,silent){
+  try{
+    const {error}=await SB.from('roda_leads').update({enviado_em: val?new Date().toISOString():null}).eq('id',id);
+    if(error) throw error;
+    const r=RODA.find(x=>x.id===id); if(r) r.enviado_em = val?new Date().toISOString():null;
+    renderRoda();
+    if(!silent && typeof toast==='function') toast(val?'Marcado como enviado':'Desmarcado');
+  }catch(e){ if(typeof toast==='function') toast('Não consegui atualizar',true); }
+}
 </script>
 </body>
 </html>
