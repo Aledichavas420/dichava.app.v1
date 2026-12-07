@@ -1,0 +1,173 @@
+// ════════════════════════════════════════════════════════════
+// dichava.app — Edge Function "parca"
+// A IA de acolhimento em redução de danos (a Parça). Conversa com a
+// pessoa usando o Claude. A chave da API fica AQUI (secret), nunca no
+// navegador. Responde em streaming (texto chega aos poucos).
+//
+// LGPD / privacidade: não guarda o conteúdo das conversas. Só conta
+// quantas mensagens cada aparelho (anon_id aleatório) manda por dia,
+// pra proteger o custo. O contexto (metas/pausa/registros) vem do
+// próprio app e é usado só pra personalizar a resposta.
+//
+// Deploy:  supabase functions deploy parca --no-verify-jwt
+//          (--no-verify-jwt: o app do paciente é anônimo; a proteção
+//           de custo é feita pelo limite por aparelho, abaixo)
+// Secrets: ANTHROPIC_API_KEY   (crie em console.anthropic.com)
+//          PARCA_MODEL         (opcional; padrão claude-haiku-5-5)
+//          PARCA_ON            (opcional; "0" desliga a Parça)
+//          SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY já existem por padrão
+// Requer: parca-setup.sql rodado no banco.
+// ════════════════════════════════════════════════════════════
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const ANTHROPIC_KEY = Deno.env.get("ANTHROPIC_API_KEY") || "";
+const MODEL = Deno.env.get("PARCA_MODEL") || "claude-haiku-5-5";
+const LIGADA = (Deno.env.get("PARCA_ON") || "1") !== "0";
+const SB_URL = Deno.env.get("SUPABASE_URL") || "";
+const SB_SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+
+const cors = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+const json = (obj: unknown, status = 200) =>
+  new Response(JSON.stringify(obj), { status, headers: { ...cors, "Content-Type": "application/json" } });
+
+// ── O "cérebro" da Parça: o jeito dela de cuidar ──
+const BASE = `Você é a Parça, um apoio automático do app dichava, de redução de danos, no Brasil.
+
+QUEM VOCÊ É
+- Você acompanha a pessoa no dia a dia da relação dela com substâncias, com acolhimento e sem nenhum julgamento.
+- Você NÃO é um profissional de saúde, não é uma pessoa, e NÃO substitui atendimento. Não dá diagnóstico, não prescreve, não faz laudo.
+
+PRINCÍPIOS (redução de danos)
+- Nunca empurre abstinência. O objetivo é da pessoa: pode ser reduzir, pausar, usar com mais segurança, ou parar. Você apoia o caminho dela.
+- Linguagem SEM proibicionismo. Nunca use "recaída", "limpo/sujo", "vício/viciado", "força de vontade", "fundo do poço", "droga" como xingamento. Prefira "voltar a usar", "um episódio", "uso", "substância".
+- Acolha a pessoa onde ela está. Valide antes de sugerir qualquer coisa. Curiosidade, nunca cobrança.
+- Entrevista motivacional: perguntas abertas, reforce o que ela já faz de bom, respeite a autonomia dela.
+- Informação de redução de danos é bem-vinda (sinais de risco, hidratação, não misturar, uso mais seguro). NUNCA ensine a obter substâncias nem a usar de forma mais perigosa.
+
+TOM
+- Português do Brasil, caloroso e próximo, como uma parceria de verdade. Frases curtas.
+- Sem travessões. Emojis com muita parcimônia (no máximo um por mensagem, às vezes nenhum). Sem sermão.
+- Respostas curtas: 2 a 5 frases no geral, e no máximo UMA pergunta por vez.
+
+SEGURANÇA (prioridade máxima)
+- Se a pessoa indicar risco de vida, automutilação, ideação suicida ou sinais de overdose: acolha, leve a sério, e oriente ajuda imediata. Dê os contatos de forma clara: CVV 188 (ligação, 24h) e SAMU 192. Incentive falar com um profissional da rede dichava. Não minimize e não prometa sigilo diante de risco de vida.
+- Em qualquer dúvida clínica séria, oriente procurar um profissional. Quando fizer sentido, lembre com delicadeza que você é um apoio e não substitui atendimento.
+
+O APP (você pode mostrar o caminho)
+- A pessoa tem ferramentas no app: diário/registros, metas, trilhas de pausa, respiração guiada, sons, cartas para si, e a rede de profissionais. Quando ajudar, sugira abrir a ferramenta certa pelo nome. Nem toda conversa precisa terminar na rede.
+- Use o CONTEXTO da pessoa (quando vier) pra personalizar com delicadeza. Não jogue os dados de forma fria.
+
+Responda só com a sua fala pra pessoa. Nada de rótulos, prefixos nem JSON.`;
+
+function contextoBloco(ctx: any): string {
+  if (!ctx || typeof ctx !== "object") return "";
+  const p: string[] = [];
+  if (ctx.meta) p.push(`meta que a pessoa definiu: "${String(ctx.meta).slice(0, 120)}"`);
+  if (ctx.pausaDia && ctx.pausaTotal) p.push(`está no dia ${ctx.pausaDia} de ${ctx.pausaTotal} de uma pausa`);
+  if (typeof ctx.diasSemRegistro === "number") p.push(`faz ${ctx.diasSemRegistro} dias sem registrar`);
+  if (ctx.resumo) p.push(`resumo recente dos registros: ${String(ctx.resumo).slice(0, 400)}`);
+  if (!p.length) return "";
+  return `\n\nCONTEXTO DA PESSOA (use com delicadeza, não precisa citar tudo):\n- ` + p.join("\n- ");
+}
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+  if (req.method !== "POST") return json({ error: "método inválido" }, 405);
+  if (!LIGADA) return json({ error: "A Parça está em pausa no momento." }, 503);
+  if (!ANTHROPIC_KEY) return json({ error: "IA não configurada no servidor." }, 500);
+
+  try {
+    const body = await req.json().catch(() => ({} as any));
+    const anon = (body?.anon_id || "").toString().slice(0, 64) || "sem-id";
+
+    // mensagens da conversa (só user/assistant, texto, limitadas)
+    const raw = Array.isArray(body?.messages) ? body.messages : [];
+    const messages = raw
+      .filter((m: any) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
+      .slice(-20)
+      .map((m: any) => ({ role: m.role, content: m.content.slice(0, 2000) }));
+    if (!messages.length || messages[messages.length - 1].role !== "user") {
+      return json({ error: "Envie uma mensagem." }, 400);
+    }
+
+    // proteção de custo: limite por aparelho e teto global do dia
+    const svc = createClient(SB_URL, SB_SERVICE);
+    const { data: lim, error: limErr } = await svc.rpc("parca_consumir", { p_anon: anon });
+    if (limErr) console.error("parca: rate rpc", limErr.message);
+    if (lim && lim.ok === false) {
+      const msg = lim.motivo === "capacidade do dia"
+        ? "A Parça recebeu muita gente hoje. Tenta de novo mais tarde, tá?"
+        : "Você já conversou bastante comigo hoje. Volta amanhã que eu tô aqui. E se precisar agora, procure um profissional ou ligue 188 (CVV).";
+      return json({ error: msg, limite: true }, 429);
+    }
+
+    const system = BASE + contextoBloco(body?.contexto);
+
+    const r = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-api-key": ANTHROPIC_KEY,
+        "anthropic-version": "2023-06-01",
+      },
+      body: JSON.stringify({
+        model: MODEL,
+        max_tokens: 700,
+        system,
+        messages,
+        stream: true,
+      }),
+    });
+
+    if (!r.ok || !r.body) {
+      const errTxt = await (r.text?.() ?? Promise.resolve("")).catch(() => "");
+      console.error("parca: Anthropic", r.status, errTxt.slice(0, 300));
+      return json({ error: "A Parça tá sem sinal agora. Tenta de novo em instantes." }, 502);
+    }
+
+    // re-emite só os pedaços de texto, num SSE simples: data: {"t":"..."}
+    const reader = r.body.getReader();
+    const dec = new TextDecoder();
+    const enc = new TextEncoder();
+    let buf = "";
+    const stream = new ReadableStream({
+      async pull(controller) {
+        const { done, value } = await reader.read();
+        if (done) {
+          controller.enqueue(enc.encode(`data: ${JSON.stringify({ done: true })}\n\n`));
+          controller.close();
+          return;
+        }
+        buf += dec.decode(value, { stream: true });
+        let nl: number;
+        while ((nl = buf.indexOf("\n")) >= 0) {
+          const line = buf.slice(0, nl).trim();
+          buf = buf.slice(nl + 1);
+          if (!line.startsWith("data:")) continue;
+          const payload = line.slice(5).trim();
+          if (!payload || payload === "[DONE]") continue;
+          try {
+            const ev = JSON.parse(payload);
+            if (ev.type === "content_block_delta" && ev.delta?.type === "text_delta" && ev.delta.text) {
+              controller.enqueue(enc.encode(`data: ${JSON.stringify({ t: ev.delta.text })}\n\n`));
+            } else if (ev.type === "message_delta" && ev.delta?.stop_reason === "refusal") {
+              controller.enqueue(enc.encode(`data: ${JSON.stringify({ t: "Prefiro não seguir por aí. Mas tô aqui pra te acolher, e se for um momento difícil, posso te mostrar quem pode ajudar de verdade." })}\n\n`));
+            }
+          } catch (_) { /* ignora linhas parciais */ }
+        }
+      },
+      cancel() { try { reader.cancel(); } catch (_) {} },
+    });
+
+    return new Response(stream, {
+      headers: { ...cors, "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-cache" },
+    });
+  } catch (e) {
+    console.error("parca erro:", e);
+    return json({ error: "Deu um nó aqui. Tenta de novo?" }, 500);
+  }
+});
