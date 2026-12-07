@@ -135,40 +135,47 @@ Deno.serve(async (req) => {
     }
 
     // re-emite só os pedaços de texto, num SSE simples: data: {"t":"..."}
-    const reader = r.body.getReader();
-    const dec = new TextDecoder();
-    const enc = new TextEncoder();
-    let buf = "";
-    const stream = new ReadableStream({
-      async pull(controller) {
-        const { done, value } = await reader.read();
-        if (done) {
-          controller.enqueue(enc.encode(`data: ${JSON.stringify({ done: true })}\n\n`));
-          controller.close();
-          return;
+    // Padrão TransformStream: um laço lê o Anthropic e escreve no writable,
+    // enquanto o readable é consumido pela resposta. Evita o travamento por
+    // backpressure que o ReadableStream com pull dava em respostas longas.
+    const { readable, writable } = new TransformStream();
+    (async () => {
+      const writer = writable.getWriter();
+      const reader = r.body!.getReader();
+      const dec = new TextDecoder();
+      const enc = new TextEncoder();
+      let buf = "";
+      try {
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buf += dec.decode(value, { stream: true });
+          let nl: number;
+          while ((nl = buf.indexOf("\n")) >= 0) {
+            const line = buf.slice(0, nl).trim();
+            buf = buf.slice(nl + 1);
+            if (!line.startsWith("data:")) continue;
+            const payload = line.slice(5).trim();
+            if (!payload || payload === "[DONE]") continue;
+            try {
+              const ev = JSON.parse(payload);
+              if (ev.type === "content_block_delta" && ev.delta?.type === "text_delta" && ev.delta.text) {
+                await writer.write(enc.encode(`data: ${JSON.stringify({ t: ev.delta.text })}\n\n`));
+              } else if (ev.type === "message_delta" && ev.delta?.stop_reason === "refusal") {
+                await writer.write(enc.encode(`data: ${JSON.stringify({ t: "Prefiro não seguir por aí. Mas tô aqui pra te acolher, e se for um momento difícil, posso te mostrar quem pode ajudar de verdade." })}\n\n`));
+              }
+            } catch (_) { /* linha parcial, segue acumulando */ }
+          }
         }
-        buf += dec.decode(value, { stream: true });
-        let nl: number;
-        while ((nl = buf.indexOf("\n")) >= 0) {
-          const line = buf.slice(0, nl).trim();
-          buf = buf.slice(nl + 1);
-          if (!line.startsWith("data:")) continue;
-          const payload = line.slice(5).trim();
-          if (!payload || payload === "[DONE]") continue;
-          try {
-            const ev = JSON.parse(payload);
-            if (ev.type === "content_block_delta" && ev.delta?.type === "text_delta" && ev.delta.text) {
-              controller.enqueue(enc.encode(`data: ${JSON.stringify({ t: ev.delta.text })}\n\n`));
-            } else if (ev.type === "message_delta" && ev.delta?.stop_reason === "refusal") {
-              controller.enqueue(enc.encode(`data: ${JSON.stringify({ t: "Prefiro não seguir por aí. Mas tô aqui pra te acolher, e se for um momento difícil, posso te mostrar quem pode ajudar de verdade." })}\n\n`));
-            }
-          } catch (_) { /* ignora linhas parciais */ }
-        }
-      },
-      cancel() { try { reader.cancel(); } catch (_) {} },
-    });
+        await writer.write(enc.encode(`data: ${JSON.stringify({ done: true })}\n\n`));
+      } catch (e) {
+        console.error("parca stream:", e);
+      } finally {
+        try { await writer.close(); } catch (_) { /* ok */ }
+      }
+    })();
 
-    return new Response(stream, {
+    return new Response(readable, {
       headers: { ...cors, "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-cache" },
     });
   } catch (e) {
