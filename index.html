@@ -10428,7 +10428,9 @@ setInterval(function(){tick(false);},15000);
       var tb=(typeof getTb==='function')?getTb():((typeof ls==='function'&&typeof uid==='function')?ls('dr_tb_'+uid()):null);
       if(tb&&tb.inicio){ var ini=new Date(tb.inicio+'T12:00:00').getTime(); var dia=Math.round((Date.now()-ini)/864e5)+1; var tot=tb.trilha||tb.dias;
         if(dia>=1&&dia<=400){ c.pausaDia=dia; if(tot) c.pausaTotal=tot; } }
-    }catch(e){} return c; }
+    }catch(e){}
+    try{ var un=(typeof _unlocked==='function')?_unlocked():null; if(un&&un.has){ var gm={metas:'prog',cartas:'ref',respiracao:'jogos',sons:'jogos'}; var bl=[]; for(var gk in gm){ if(!un.has(gm[gk])) bl.push(gk); } if(bl.length) c.bloqueadas=bl; } }catch(e){}
+    return c; }
 
   function autoGrow(){ box.style.height='auto'; box.style.height=Math.min(120,box.scrollHeight)+'px'; }
   function limpo(s){ return s.replace(MARK,'').replace(/\[abrir:[a-z]*$/,'').replace(/\s+$/,''); }
@@ -10436,10 +10438,13 @@ setInterval(function(){tick(false);},15000);
   function addRow(cls,txt){ var r=D.createElement('div'); r.className='pz-row '+cls; var b=D.createElement('div'); b.className='pz-bub'; b.textContent=txt; r.appendChild(b); chat.appendChild(r); chat.scrollTop=chat.scrollHeight; return r; }
   function addErr(t){ var d=D.createElement('div'); d.className='pz-err'; d.textContent=t; chat.appendChild(d); chat.scrollTop=chat.scrollHeight; }
   function addDisc(){ var d=D.createElement('div'); d.className='pz-disc'; d.innerHTML='<b>🌿 Como funciona a Parça</b><p>Sou um apoio automático da dichava, pra te acompanhar no dia a dia. Não sou uma pessoa nem um profissional de saúde, e <span class="pz-em">não substituo atendimento</span>. Se precisar de ajuda, procure um profissional. Em emergência: 188 (CVV) ou 192 (SAMU).</p>'; chat.appendChild(d); }
+  var PZGMAP={metas:'prog',cartas:'ref',respiracao:'jogos',sons:'jogos'};
+  function pzIsLocked(k){ try{ var fid=PZGMAP[k]; if(!fid)return false; if(typeof _unlocked!=='function')return false; return !_unlocked().has(fid); }catch(e){ return false; } }
+  function pzComoLibera(k,label){ var g=null; try{ var fid=PZGMAP[k]; if(fid&&typeof FEATURES!=='undefined'){ var f=FEATURES.find(function(x){return x.id===fid;}); if(f&&f.gate)g=f.gate; } }catch(e){} var msg=(g&&(g.reg||g.dias))?('A "'+label+'" ainda nao ta liberada. Ela abre depois de uns '+(g.reg||0)+' registros e '+(g.dias||0)+' dias de uso. Continua registrando por aqui que logo ela aparece. 🌿'):('Essa ainda vai liberar conforme voce for usando o app uns dias. To aqui enquanto isso. 🌿'); addRow('pz-p',msg); }
   function addAcoes(row,keys){ if(!keys.length)return; var w=D.createElement('div'); w.className='pz-acts';
     keys.forEach(function(k){ var n=NAV[k]; if(!n)return; var b=D.createElement('button'); b.className='pz-actb';
-      b.innerHTML='<span class="pz-ic">'+n[0]+'</span><b>'+esc(n[1])+'</b><span class="pz-ar">›</span>';
-      b.onclick=function(){ pzGo(k,n[1]); }; w.appendChild(b); });
+      var lk=pzIsLocked(k); b.innerHTML='<span class="pz-ic">'+(lk?'🔒':n[0])+'</span><b>'+esc(lk?('Como liberar: '+n[1]):n[1])+'</b><span class="pz-ar">›</span>';
+      b.onclick=lk?function(){ pzComoLibera(k,n[1]); }:function(){ pzGo(k,n[1]); }; w.appendChild(b); });
     row.appendChild(w); chat.scrollTop=chat.scrollHeight; }
   function pzGo(key,label){
     // v1: volta a pessoa pro app (o deep-link direto pra cada ferramenta entra na proxima iteracao)
