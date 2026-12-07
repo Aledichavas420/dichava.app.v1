@@ -10337,4 +10337,18 @@ setTimeout(function(){
 </script>
 </div><!-- /shell -->
 <script>try{(function(){if(!(window.supabase&&window.supabase.createClient))return;var k='dv_'+location.pathname;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(_){}window.supabase.createClient('https://gnpwaywyexcevtzbwiyq.supabase.co','sb_publishable_JBxiSIYDYRBxgBunmedHfA_BJDCffZ4',{auth:{persistSession:false}}).rpc('registrar_visita',{p_path:location.pathname}).then(function(){},function(){});})();}catch(e){}</script>
+<script>
+(function(){try{
+var SUP='https://gnpwaywyexcevtzbwiyq.supabase.co',KEY='sb_publishable_JBxiSIYDYRBxgBunmedHfA_BJDCffZ4';
+function uuid(){try{return crypto.randomUUID();}catch(e){return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0,v=c==='x'?r:(r&3|8);return v.toString(16);});}}
+var anon;try{anon=localStorage.getItem('dichava_anon');if(!anon){anon=uuid();localStorage.setItem('dichava_anon',anon);}}catch(e){anon=uuid();}
+var sid=uuid(),seg=0,last=Date.now(),sent=-1;
+function send(){sent=seg;try{fetch(SUP+'/rest/v1/rpc/uso_ping',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+KEY},body:JSON.stringify({p_session:sid,p_anon:anon,p_path:(location.pathname||'/').slice(0,80),p_seg:Math.min(seg,21600)})}).catch(function(){});}catch(e){}}
+function tick(flush){var now=Date.now();if(!document.hidden){seg+=Math.max(0,Math.round((now-last)/1000));}last=now;if(flush||seg!==sent)send();}
+document.addEventListener('visibilitychange',function(){last=Date.now();if(document.hidden)tick(true);});
+window.addEventListener('pagehide',function(){tick(true);});
+send();
+setInterval(function(){tick(false);},15000);
+}catch(e){}})();
+</script>
 </body></html>
