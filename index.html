@@ -10351,4 +10351,141 @@ send();
 setInterval(function(){tick(false);},15000);
 }catch(e){}})();
 </script>
+
+<!-- ===== Parça (widget autocontido) ===== -->
+<style>
+#pz-fab{position:fixed;right:16px;bottom:88px;width:56px;height:56px;border-radius:18px;background:linear-gradient(160deg,#2e7d32,#15492a);display:grid;place-items:center;cursor:pointer;z-index:99998;box-shadow:0 10px 24px -8px rgba(0,0,0,.5)}
+#pz-fab svg{width:27px;height:27px;stroke:#eafff0;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+#pz-fab .pz-ring{position:absolute;inset:-4px;border-radius:22px;border:2px solid #4CAF5A;opacity:0;animation:pz-ring 2.6s ease-out infinite;pointer-events:none}
+@keyframes pz-ring{0%{opacity:.55;transform:scale(1)}100%{opacity:0;transform:scale(1.32)}}
+#pz-sheet{position:fixed;inset:0;z-index:99999;background:radial-gradient(120% 50% at 50% -10%,#15271a,#0e1411 60%);display:flex;flex-direction:column;transform:translateY(100%);transition:transform .34s cubic-bezier(.3,.9,.3,1);visibility:hidden;font-family:'DM Sans',system-ui,-apple-system,sans-serif;color:#e9f2ec}
+#pz-sheet.pz-on{transform:none;visibility:visible}
+#pz-sheet *{box-sizing:border-box}
+.pz-top{flex:none;display:flex;align-items:center;gap:11px;padding:calc(13px + env(safe-area-inset-top)) 14px 13px;border-bottom:1px solid #243029}
+.pz-min{width:34px;height:34px;border-radius:11px;border:1px solid #243029;background:#18231c;color:#9bb0a3;display:grid;place-items:center;cursor:pointer;flex:none}
+.pz-min svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pz-av{width:38px;height:38px;border-radius:12px;background:linear-gradient(160deg,#2e7d32,#15492a);display:grid;place-items:center;flex:none}
+.pz-av svg{width:20px;height:20px;stroke:#eafff0;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pz-who{flex:1;min-width:0}.pz-who b{font-size:16px}.pz-who small{display:block;color:#4CAF5A;font-size:11.5px;font-weight:600}
+.pz-chat{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:9px;scrollbar-width:thin;scrollbar-color:#2a3a30 transparent}
+.pz-chat::-webkit-scrollbar{width:6px}.pz-chat::-webkit-scrollbar-thumb{background:#2a3a30;border-radius:3px}.pz-chat::-webkit-scrollbar-button{display:none;width:0;height:0}
+.pz-row{display:flex;flex-direction:column;max-width:88%}.pz-row.pz-u{align-self:flex-end}.pz-row.pz-p{align-self:flex-start}
+.pz-bub{padding:10px 14px;border-radius:17px;font-size:14.5px;line-height:1.45;white-space:pre-wrap}
+.pz-row.pz-p .pz-bub{background:#18231c;border:1px solid #243029;border-bottom-left-radius:6px}
+.pz-row.pz-u .pz-bub{background:#2e7d4a;color:#fff;border-bottom-right-radius:6px}
+.pz-disc{align-self:stretch;background:#141c17;border:1px solid #243029;border-radius:14px;padding:12px}
+.pz-disc b{font-size:12.5px;display:flex;align-items:center;gap:6px}.pz-disc p{font-size:12px;color:#9bb0a3;line-height:1.5;margin-top:5px}.pz-disc .pz-em{color:#F2B705}
+.pz-acts{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.pz-actb{display:flex;align-items:center;gap:10px;background:linear-gradient(160deg,#17271c,#121a15);border:1px solid #2a4433;border-radius:13px;padding:10px 12px;cursor:pointer;color:#e9f2ec;font:inherit;text-align:left}
+.pz-actb .pz-ic{width:34px;height:34px;border-radius:10px;background:#1d3324;display:grid;place-items:center;font-size:17px;flex:none}
+.pz-actb b{font-size:14px}.pz-actb .pz-ar{margin-left:auto;color:#73897c}
+.pz-cursor::after{content:'▋';color:#4CAF5A;animation:pz-bl 1s steps(2) infinite}
+@keyframes pz-bl{50%{opacity:0}}
+.pz-inp{flex:none;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #243029;background:rgba(10,16,12,.95);align-items:flex-end}
+.pz-inp textarea{flex:1;resize:none;background:#18231c;border:1px solid #243029;border-radius:20px;color:#e9f2ec;font:inherit;font-size:14.5px;padding:11px 15px;max-height:120px;overflow-y:auto;scrollbar-width:none;line-height:1.4}
+.pz-inp textarea::-webkit-scrollbar{display:none}
+.pz-inp textarea:focus{outline:none;border-color:#35503f}
+.pz-inp button{flex:none;width:44px;height:44px;border:none;border-radius:50%;background:#4CAF5A;display:grid;place-items:center;cursor:pointer}
+.pz-inp button svg{width:20px;height:20px;stroke:#06210f;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pz-err{align-self:center;background:#2a1414;border:1px solid #5a2a2a;color:#e9b7b7;font-size:12.5px;padding:8px 12px;border-radius:12px;text-align:center}
+.pz-foot{flex:none;font-size:10px;color:#73897c;text-align:center;padding:0 12px 6px;line-height:1.4}
+.pz-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(8px);background:#0b140e;border:1px solid #243029;color:#e9f2ec;font-size:13px;font-weight:600;padding:9px 15px;border-radius:12px;opacity:0;transition:.25s;z-index:100000;pointer-events:none;max-width:88%;text-align:center}
+.pz-toast.pz-on{opacity:1;transform:translateX(-50%)}
+</style>
+
+<div id="pz-fab" role="button" aria-label="Falar com a Parça"><span class="pz-ring"></span>
+  <svg viewBox="0 0 24 24"><path d="M4 20c0-8 6-14 16-15C19 13 13 20 5 20"/><path d="M4 20c3-4 6-6 10-8"/></svg>
+</div>
+<div id="pz-sheet" aria-hidden="true">
+  <div class="pz-top">
+    <div class="pz-min" id="pz-min" aria-label="minimizar"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+    <div class="pz-av"><svg viewBox="0 0 24 24"><path d="M4 20c0-8 6-14 16-15C19 13 13 20 5 20"/><path d="M4 20c3-4 6-6 10-8"/></svg></div>
+    <div class="pz-who"><b>Parça</b><small>aqui 24h · anônimo</small></div>
+  </div>
+  <div class="pz-chat" id="pz-chat"></div>
+  <div class="pz-inp">
+    <textarea id="pz-box" rows="1" placeholder="Fala com a Parça..."></textarea>
+    <button id="pz-send" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+  </div>
+  <div class="pz-foot">Apoio automático da dichava. Não substitui atendimento. Emergência: 188 (CVV) · 192 (SAMU).</div>
+</div>
+<div class="pz-toast" id="pz-toast"></div>
+
+<script>
+(function(){
+  var SUPA='https://gnpwaywyexcevtzbwiyq.supabase.co';
+  var ANON='sb_publishable_JBxiSIYDYRBxgBunmedHfA_BJDCffZ4';
+  var FN=SUPA+'/functions/v1/parca';
+  var NAV={ diario:['📓','Abrir meu diário'],pausa:['🌱','Ver minha pausa'],metas:['🎯','Minhas metas'],respiracao:['🫁','Respiração guiada'],sons:['🎧','Sons pra dormir'],cartas:['✉️','Cartas pra mim'],rede:['🤝','Falar com a rede'] };
+  var MARK=/\[abrir:(diario|pausa|metas|respiracao|sons|cartas|rede)\]/g;
+  var D=document, chat, box, send, msgs=[], started=false, busy=false, _tt;
+  function q(id){return D.getElementById(id);}
+  function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+  function toast(t){ var e=q('pz-toast'); if(!e)return; e.textContent=t; e.classList.add('pz-on'); clearTimeout(_tt); _tt=setTimeout(function(){e.classList.remove('pz-on');},2200); }
+  function anonId(){ try{ var a=localStorage.getItem('dr_anon')||localStorage.getItem('dichava_anon'); if(!a){a=(window.crypto&&crypto.randomUUID&&crypto.randomUUID())||('x'+Date.now()+Math.random()); try{localStorage.setItem('dichava_anon',a);}catch(_){}} return a; }catch(e){ return 'x'+Date.now(); } }
+  // contexto real, best-effort (lê a pausa pelos helpers do app, se existirem)
+  function ctx(){ var c={}; try{
+      var tb=(typeof getTb==='function')?getTb():((typeof ls==='function'&&typeof uid==='function')?ls('dr_tb_'+uid()):null);
+      if(tb&&tb.inicio){ var ini=new Date(tb.inicio+'T12:00:00').getTime(); var dia=Math.round((Date.now()-ini)/864e5)+1; var tot=tb.trilha||tb.dias;
+        if(dia>=1&&dia<=400){ c.pausaDia=dia; if(tot) c.pausaTotal=tot; } }
+    }catch(e){} return c; }
+
+  function autoGrow(){ box.style.height='auto'; box.style.height=Math.min(120,box.scrollHeight)+'px'; }
+  function limpo(s){ return s.replace(MARK,'').replace(/\[abrir:[a-z]*$/,'').replace(/\s+$/,''); }
+  function acoes(s){ var out=[],m; MARK.lastIndex=0; while((m=MARK.exec(s))){ if(out.indexOf(m[1])<0) out.push(m[1]); } return out; }
+  function addRow(cls,txt){ var r=D.createElement('div'); r.className='pz-row '+cls; var b=D.createElement('div'); b.className='pz-bub'; b.textContent=txt; r.appendChild(b); chat.appendChild(r); chat.scrollTop=chat.scrollHeight; return r; }
+  function addErr(t){ var d=D.createElement('div'); d.className='pz-err'; d.textContent=t; chat.appendChild(d); chat.scrollTop=chat.scrollHeight; }
+  function addDisc(){ var d=D.createElement('div'); d.className='pz-disc'; d.innerHTML='<b>🌿 Como funciona a Parça</b><p>Sou um apoio automático da dichava, pra te acompanhar no dia a dia. Não sou uma pessoa nem um profissional de saúde, e <span class="pz-em">não substituo atendimento</span>. Se precisar de ajuda, procure um profissional. Em emergência: 188 (CVV) ou 192 (SAMU).</p>'; chat.appendChild(d); }
+  function addAcoes(row,keys){ if(!keys.length)return; var w=D.createElement('div'); w.className='pz-acts';
+    keys.forEach(function(k){ var n=NAV[k]; if(!n)return; var b=D.createElement('button'); b.className='pz-actb';
+      b.innerHTML='<span class="pz-ic">'+n[0]+'</span><b>'+esc(n[1])+'</b><span class="pz-ar">›</span>';
+      b.onclick=function(){ pzGo(k,n[1]); }; w.appendChild(b); });
+    row.appendChild(w); chat.scrollTop=chat.scrollHeight; }
+  function pzGo(key,label){
+    // v1: volta a pessoa pro app (o deep-link direto pra cada ferramenta entra na proxima iteracao)
+    pzClose(); toast('Tá no app, é só seguir: '+label);
+  }
+  function greet(){ addDisc(); var c=ctx(); var g;
+    if(c.pausaDia) g='Oi, tô por aqui. 🌿 Vi que você tá no dia '+c.pausaDia+(c.pausaTotal?' de '+c.pausaTotal:'')+' da sua pausa. Como você tá hoje?';
+    else g='Oi, eu sou a Parça. 🌿 Tô aqui sem julgamento nenhum, pode falar o que tá rolando do seu jeito. Como você tá hoje?';
+    addRow('pz-p',g); }
+
+  function pzOpen(){ var s=q('pz-sheet'); s.classList.add('pz-on'); s.setAttribute('aria-hidden','false'); var f=q('pz-fab'); if(f)f.style.display='none'; if(!started){started=true;greet();} setTimeout(function(){try{box.focus();}catch(_){}} ,320); }
+  function pzClose(){ var s=q('pz-sheet'); s.classList.remove('pz-on'); s.setAttribute('aria-hidden','true'); var f=q('pz-fab'); if(f)f.style.display='grid'; }
+
+  async function pzSend(){
+    var txt=(box.value||'').trim(); if(!txt||busy) return;
+    busy=true; box.value=''; autoGrow();
+    addRow('pz-u',txt); msgs.push({role:'user',content:txt});
+    var row=addRow('pz-p',''); var bub=row.querySelector('.pz-bub'); bub.classList.add('pz-cursor'); var acc='';
+    try{
+      var resp=await fetch(FN,{method:'POST',headers:{'content-type':'application/json','apikey':ANON,'authorization':'Bearer '+ANON},body:JSON.stringify({anon_id:anonId(),messages:msgs,contexto:ctx()})});
+      if(!resp.ok){ var e={}; try{e=await resp.json();}catch(_){} row.remove(); addErr(e.error||('Erro '+resp.status)); busy=false; return; }
+      var reader=resp.body.getReader(), dec=new TextDecoder(), buf='';
+      while(true){ var r=await reader.read(); if(r.done)break; buf+=dec.decode(r.value,{stream:true}); var nl;
+        while((nl=buf.indexOf('\n'))>=0){ var line=buf.slice(0,nl).trim(); buf=buf.slice(nl+1);
+          if(!line.startsWith('data:'))continue; var pl=line.slice(5).trim(); if(!pl)continue;
+          try{ var ev=JSON.parse(pl); if(ev.t){acc+=ev.t; bub.textContent=limpo(acc); chat.scrollTop=chat.scrollHeight;} if(ev.error){addErr(ev.error);} }catch(_){}
+        } }
+      bub.classList.remove('pz-cursor'); bub.textContent=limpo(acc);
+      if(acc.trim()){ msgs.push({role:'assistant',content:acc}); addAcoes(row,acoes(acc)); }
+      else { row.remove(); addErr('A Parça não respondeu. Tenta de novo?'); }
+    }catch(err){ row.remove(); addErr('Sem conexão agora. Tenta de novo?'); }
+    busy=false; try{box.focus();}catch(_){}
+  }
+
+  function init(){
+    chat=q('pz-chat'); box=q('pz-box'); send=q('pz-send');
+    if(!chat||!box||!send) return;
+    q('pz-fab').addEventListener('click',pzOpen);
+    q('pz-min').addEventListener('click',pzClose);
+    send.addEventListener('click',pzSend);
+    box.addEventListener('input',autoGrow);
+    box.addEventListener('keydown',function(e){ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();pzSend();} });
+  }
+  if(D.readyState==='loading') D.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
+<!-- ===== fim Parça ===== -->
+
 </body></html>
