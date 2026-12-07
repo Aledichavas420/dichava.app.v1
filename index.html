@@ -10354,7 +10354,7 @@ setInterval(function(){tick(false);},15000);
 
 <!-- ===== Parça (widget autocontido) ===== -->
 <style>
-#pz-fab{position:fixed;right:16px;bottom:88px;width:56px;height:56px;border-radius:18px;background:linear-gradient(160deg,#2e7d32,#15492a);display:grid;place-items:center;cursor:pointer;z-index:99998;box-shadow:0 10px 24px -8px rgba(0,0,0,.5)}
+#pz-fab{position:fixed;right:16px;bottom:88px;width:56px;height:56px;border-radius:18px;background:linear-gradient(160deg,#2e7d32,#15492a);display:none;place-items:center;cursor:pointer;z-index:99998;box-shadow:0 10px 24px -8px rgba(0,0,0,.5)}
 #pz-fab svg{width:27px;height:27px;stroke:#eafff0;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 #pz-fab .pz-ring{position:absolute;inset:-4px;border-radius:22px;border:2px solid #4CAF5A;opacity:0;animation:pz-ring 2.6s ease-out infinite;pointer-events:none}
 @keyframes pz-ring{0%{opacity:.55;transform:scale(1)}100%{opacity:0;transform:scale(1.32)}}
@@ -10450,8 +10450,11 @@ setInterval(function(){tick(false);},15000);
     else g='Oi, eu sou a Parça. 🌿 Tô aqui sem julgamento nenhum, pode falar o que tá rolando do seu jeito. Como você tá hoje?';
     addRow('pz-p',g); }
 
+  var PZHIDE={va:1,vo:1,vtutorial:1,vlock:1,vresp:1,vcrise:1,vonda:1,vgrd:1};
+  function pzInApp(){ try{ var v=document.querySelector('.V.on'); return !!(v && !PZHIDE[v.id]); }catch(e){ return false; } }
+  function pzVisibility(){ var f=q('pz-fab'); if(!f)return; if(q('pz-sheet').classList.contains('pz-on')){ f.style.display='none'; return; } f.style.display = pzInApp() ? 'grid' : 'none'; }
   function pzOpen(){ var s=q('pz-sheet'); s.classList.add('pz-on'); s.setAttribute('aria-hidden','false'); var f=q('pz-fab'); if(f)f.style.display='none'; if(!started){started=true;greet();} setTimeout(function(){try{box.focus();}catch(_){}} ,320); }
-  function pzClose(){ var s=q('pz-sheet'); s.classList.remove('pz-on'); s.setAttribute('aria-hidden','true'); var f=q('pz-fab'); if(f)f.style.display='grid'; }
+  function pzClose(){ var s=q('pz-sheet'); s.classList.remove('pz-on'); s.setAttribute('aria-hidden','true'); pzVisibility(); }
 
   async function pzSend(){
     var txt=(box.value||'').trim(); if(!txt||busy) return;
@@ -10482,6 +10485,7 @@ setInterval(function(){tick(false);},15000);
     send.addEventListener('click',pzSend);
     box.addEventListener('input',autoGrow);
     box.addEventListener('keydown',function(e){ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();pzSend();} });
+    pzVisibility(); setInterval(pzVisibility,600);
   }
   if(D.readyState==='loading') D.addEventListener('DOMContentLoaded',init); else init();
 })();
