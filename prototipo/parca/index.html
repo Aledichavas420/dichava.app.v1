@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Protótipo · Parça</title>
+<title>Protótipo · Dichavaldo</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -34,7 +34,7 @@ body{font-family:'DM Sans',system-ui,-apple-system,sans-serif;background:#07100b
 .ni.on{color:var(--v)}
 .plus{width:52px;height:52px;border-radius:50%;background:var(--v);color:#06210f;font-size:30px;font-weight:300;display:grid;place-items:center;margin-top:-22px;box-shadow:0 8px 20px -6px rgba(76,175,90,.6);line-height:1}
 
-/* ===== botão flutuante da Parça ===== */
+/* ===== botão flutuante do Dichavaldo ===== */
 .pfab{position:absolute;right:16px;bottom:86px;width:58px;height:58px;border-radius:19px;background:linear-gradient(160deg,#2e7d32,#15492a);display:grid;place-items:center;cursor:pointer;z-index:15;box-shadow:0 10px 24px -8px rgba(0,0,0,.6);transition:transform .2s}
 .pfab:active{transform:scale(.94)}
 .pfab svg{width:28px;height:28px;stroke:#eafff0;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
@@ -103,7 +103,7 @@ body{font-family:'DM Sans',system-ui,-apple-system,sans-serif;background:#07100b
 </head>
 <body>
 <div class="phone">
-  <div class="proto">PROTÓTIPO · toque no botão da Parça (canto inferior direito)</div>
+  <div class="proto">PROTÓTIPO · toque no botão do Dichavaldo (canto inferior direito)</div>
 
   <div class="appwrap">
     <!-- cenário: tela do app -->
@@ -118,7 +118,7 @@ body{font-family:'DM Sans',system-ui,-apple-system,sans-serif;background:#07100b
         <div class="tile"><span class="ic">🫁</span><div><b>Respiração</b><small>3 min pra acalmar</small></div></div>
         <div class="tile"><span class="ic">🌱</span><div><b>Minha pausa</b><small>dia 5 de 14</small></div></div>
         <div class="tile"><span class="ic">📓</span><div><b>Diário</b><small>seus registros</small></div></div>
-        <div class="demo-tag">tela de demonstração · o que importa é o botão da Parça</div>
+        <div class="demo-tag">tela de demonstração · o que importa é o botão do Dichavaldo</div>
       </div>
       <div class="navbar">
         <div class="ni on"><span class="em">🏠</span>Início</div>
@@ -130,33 +130,33 @@ body{font-family:'DM Sans',system-ui,-apple-system,sans-serif;background:#07100b
     </div>
 
     <!-- botão flutuante + bolha -->
-    <div class="peek" id="peek" onclick="maximizar()"><b>Parça:</b> oi, sumiu? 🌿 passei pra saber como você tá.</div>
+    <div class="peek" id="peek" onclick="maximizar()"><b>Dichavaldo:</b> oi, sumiu? 🌿 passei pra saber como você tá.</div>
     <div class="pfab pulse" id="pfab" onclick="maximizar()">
       <span class="ring"></span><span class="dot"></span>
-      <svg viewBox="0 0 24 24"><path d="M4 20c0-8 6-14 16-15C19 13 13 20 5 20"/><path d="M4 20c3-4 6-6 10-8"/></svg>
+      <img src="../../guia-assets/dichavaldo.svg" alt="" style="width:100%;height:100%;object-fit:contain">
     </div>
-    <div class="hint" id="hint">toque na Parça pra abrir ↘</div>
+    <div class="hint" id="hint">toque no Dichavaldo pra abrir ↘</div>
 
     <!-- folha do chat -->
     <div class="sheet" id="sheet">
       <div class="top">
         <div class="min" onclick="minimizar()" title="minimizar"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
-        <div class="av"><svg viewBox="0 0 24 24"><path d="M4 20c0-8 6-14 16-15C19 13 13 20 5 20"/><path d="M4 20c3-4 6-6 10-8"/></svg><span class="on"></span></div>
-        <div class="who"><b>Parça</b><small>online · aqui 24h</small></div>
+        <div class="av"><img src="../../guia-assets/dichavaldo.svg" alt="" style="width:100%;height:100%;object-fit:contain"><span class="on"></span></div>
+        <div class="who"><b>Dichavaldo</b><small>online · aqui 24h</small></div>
         <div class="lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>anônimo</div>
       </div>
       <div class="chat" id="chat"><div class="day">hoje</div></div>
       <div class="qr">
         <div class="qr-lab" id="qrlab">toque pra responder</div>
         <div class="chips" id="chips"></div>
-        <div class="foot"><b>A Parça é um apoio automático da dichava.</b> Não é um profissional de saúde e não substitui atendimento.</div>
+        <div class="foot"><b>O Dichavaldo é um apoio automático da dichava.</b> Não é um profissional de saúde e não substitui atendimento.</div>
       </div>
     </div>
   </div>
 </div>
 
 <script>
-var NAME='Parça';
+var NAME='Dichavaldo';
 var chat=document.getElementById('chat'), chips=document.getElementById('chips'), qrlab=document.getElementById('qrlab');
 
 var U={ meta:'beber só nos fins de semana', diasSemRegistro:4, pausaDia:5, pausaTotal:14, metaBatida:9, metaDias:11, porque:'estar inteiro pra minha filha' };
@@ -206,7 +206,7 @@ var NODES={
   resp1:{ p:['Inspira em 4... segura 4... solta em 6. De novo, sem pressa. Como tá o corpo?'], chips:[['Mais calmo','resp_ok'],['Ainda difícil','resp_dif']] },
   resp_ok:{ p:['Isso. Você surfou uma vontade inteira. 🌊 Quer registrar esse momento?'], chips:[['Registrar','nav_diario'],['Ver meu porquê','porque'],['Só isso','fim']] },
   resp_dif:{ p:['Tá tudo bem não passar de primeira. Se tá pesado, posso te mostrar gente da rede pra te acompanhar agora.'], chips:[['Quero falar com alguém','handoff'],['Tentar mais um pouco','resp1']] },
-  porque:{ p:['"Quero '+U.porque+'." Foi o que você escreveu. Hoje você honrou isso.'], chips:[['Valeu, Parça','fim'],['Continuar','voltar']] },
+  porque:{ p:['"Quero '+U.porque+'." Foi o que você escreveu. Hoje você honrou isso.'], chips:[['Valeu, Dichavaldo','fim'],['Continuar','voltar']] },
   voltar:{ p:['Boa. Sobre o que você quer falar?'], chips:[['Tô com vontade agora','vontade'],['Como tão minhas metas','nav_metas'],['Só conversar','desabafo'],['Encerrar','fim']] },
   crise:{ p:['Obrigada por confiar isso em mim. Isso é sério, e você não tá sozinho agora.','Vamos falar com gente que pode te acolher neste momento:'], cards:[{t:'safety'}], chips:[['Já estou mais seguro','fim'],['Falar com a rede','handoff']] },
   handoff:{ p:['Tô te conectando com cuidado. Você escolhe o quanto quer contar.','Lembra: eu sou um apoio, não um profissional. Essas pessoas são de verdade.'], cards:[{t:'handoff'}], chips:[['Voltar a conversar','voltar'],['Encerrar','fim']] },
@@ -268,7 +268,7 @@ function minimizar(){
   document.getElementById('sheet').classList.remove('open');
   document.getElementById('pfab').classList.add('has'); // marca que tem conversa em andamento
 }
-/* a Parça "chama" depois de um tempo */
+/* o Dichavaldo "chama" depois de um tempo */
 setTimeout(function(){ document.getElementById('peek').classList.add('show'); }, 1600);
 </script>
 </body>

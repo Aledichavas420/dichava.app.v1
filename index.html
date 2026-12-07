@@ -10352,11 +10352,11 @@ setInterval(function(){tick(false);},15000);
 }catch(e){}})();
 </script>
 
-<!-- ===== Parça (widget autocontido) ===== -->
+<!-- ===== Dichavaldo (widget autocontido) ===== -->
 <style>
-#pz-fab{position:fixed;right:16px;bottom:88px;width:56px;height:56px;border-radius:18px;background:linear-gradient(160deg,#2e7d32,#15492a);display:none;place-items:center;cursor:pointer;z-index:99998;box-shadow:0 10px 24px -8px rgba(0,0,0,.5)}
-#pz-fab svg{width:27px;height:27px;stroke:#eafff0;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-#pz-fab .pz-ring{position:absolute;inset:-4px;border-radius:22px;border:2px solid #4CAF5A;opacity:0;animation:pz-ring 2.6s ease-out infinite;pointer-events:none}
+#pz-fab{position:fixed;right:16px;bottom:88px;width:58px;height:58px;border-radius:50%;background:#f4f6ef;border:1px solid #d9e0cf;display:none;place-items:center;cursor:pointer;z-index:99998;box-shadow:0 10px 24px -8px rgba(0,0,0,.5);overflow:hidden}
+#pz-fab img{width:52px;height:52px;object-fit:contain}
+#pz-fab .pz-ring{position:absolute;inset:-4px;border-radius:50%;border:2px solid #4CAF5A;opacity:0;animation:pz-ring 2.6s ease-out infinite;pointer-events:none}
 @keyframes pz-ring{0%{opacity:.55;transform:scale(1)}100%{opacity:0;transform:scale(1.32)}}
 #pz-sheet{position:fixed;inset:0;z-index:99999;background:radial-gradient(120% 50% at 50% -10%,#15271a,#0e1411 60%);display:flex;flex-direction:column;transform:translateY(100%);transition:transform .34s cubic-bezier(.3,.9,.3,1);visibility:hidden;font-family:'DM Sans',system-ui,-apple-system,sans-serif;color:#e9f2ec}
 #pz-sheet.pz-on{transform:none;visibility:visible}
@@ -10364,8 +10364,8 @@ setInterval(function(){tick(false);},15000);
 .pz-top{flex:none;display:flex;align-items:center;gap:11px;padding:calc(13px + env(safe-area-inset-top)) 14px 13px;border-bottom:1px solid #243029}
 .pz-min{width:34px;height:34px;border-radius:11px;border:1px solid #243029;background:#18231c;color:#9bb0a3;display:grid;place-items:center;cursor:pointer;flex:none}
 .pz-min svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.pz-av{width:38px;height:38px;border-radius:12px;background:linear-gradient(160deg,#2e7d32,#15492a);display:grid;place-items:center;flex:none}
-.pz-av svg{width:20px;height:20px;stroke:#eafff0;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pz-av{width:40px;height:40px;border-radius:50%;background:#f4f6ef;border:1px solid #d9e0cf;overflow:hidden;display:grid;place-items:center;flex:none}
+.pz-av img{width:36px;height:36px;object-fit:contain}
 .pz-who{flex:1;min-width:0}.pz-who b{font-size:16px}.pz-who small{display:block;color:#4CAF5A;font-size:11.5px;font-weight:600}
 .pz-chat{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:9px;scrollbar-width:thin;scrollbar-color:#2a3a30 transparent}
 .pz-chat::-webkit-scrollbar{width:6px}.pz-chat::-webkit-scrollbar-thumb{background:#2a3a30;border-radius:3px}.pz-chat::-webkit-scrollbar-button{display:none;width:0;height:0}
@@ -10393,18 +10393,18 @@ setInterval(function(){tick(false);},15000);
 .pz-toast.pz-on{opacity:1;transform:translateX(-50%)}
 </style>
 
-<div id="pz-fab" role="button" aria-label="Falar com a Parça"><span class="pz-ring"></span>
-  <svg viewBox="0 0 24 24"><path d="M4 20c0-8 6-14 16-15C19 13 13 20 5 20"/><path d="M4 20c3-4 6-6 10-8"/></svg>
+<div id="pz-fab" role="button" aria-label="Falar com o Dichavaldo"><span class="pz-ring"></span>
+  <img src="guia-assets/dichavaldo.svg" alt="Dichavaldo">
 </div>
 <div id="pz-sheet" aria-hidden="true">
   <div class="pz-top">
     <div class="pz-min" id="pz-min" aria-label="minimizar"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
-    <div class="pz-av"><svg viewBox="0 0 24 24"><path d="M4 20c0-8 6-14 16-15C19 13 13 20 5 20"/><path d="M4 20c3-4 6-6 10-8"/></svg></div>
-    <div class="pz-who"><b>Parça</b><small>aqui 24h · anônimo</small></div>
+    <div class="pz-av"><img src="guia-assets/dichavaldo.svg" alt=""></div>
+    <div class="pz-who"><b>Dichavaldo</b><small>aqui 24h · anônimo</small></div>
   </div>
   <div class="pz-chat" id="pz-chat"></div>
   <div class="pz-inp">
-    <textarea id="pz-box" rows="1" placeholder="Fala com a Parça..."></textarea>
+    <textarea id="pz-box" rows="1" placeholder="Fala com o Dichavaldo..."></textarea>
     <button id="pz-send" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
   </div>
   <div class="pz-foot">Apoio automático da dichava. Não substitui atendimento. Emergência: 188 (CVV) · 192 (SAMU).</div>
@@ -10437,7 +10437,7 @@ setInterval(function(){tick(false);},15000);
   function acoes(s){ var out=[],m; MARK.lastIndex=0; while((m=MARK.exec(s))){ if(out.indexOf(m[1])<0) out.push(m[1]); } return out; }
   function addRow(cls,txt){ var r=D.createElement('div'); r.className='pz-row '+cls; var b=D.createElement('div'); b.className='pz-bub'; b.textContent=txt; r.appendChild(b); chat.appendChild(r); chat.scrollTop=chat.scrollHeight; return r; }
   function addErr(t){ var d=D.createElement('div'); d.className='pz-err'; d.textContent=t; chat.appendChild(d); chat.scrollTop=chat.scrollHeight; }
-  function addDisc(){ var d=D.createElement('div'); d.className='pz-disc'; d.innerHTML='<b>🌿 Como funciona a Parça</b><p>Sou um apoio automático da dichava, pra te acompanhar no dia a dia. Não sou uma pessoa nem um profissional de saúde, e <span class="pz-em">não substituo atendimento</span>. Se precisar de ajuda, procure um profissional. Em emergência: 188 (CVV) ou 192 (SAMU).</p>'; chat.appendChild(d); }
+  function addDisc(){ var d=D.createElement('div'); d.className='pz-disc'; d.innerHTML='<b>🌿 Como funciona o Dichavaldo</b><p>Sou um apoio automático da dichava, pra te acompanhar no dia a dia. Não sou uma pessoa nem um profissional de saúde, e <span class="pz-em">não substituo atendimento</span>. Se precisar de ajuda, procure um profissional. Em emergência: 188 (CVV) ou 192 (SAMU).</p>'; chat.appendChild(d); }
   var PZGMAP={metas:'prog',cartas:'ref',respiracao:'jogos',sons:'jogos'};
   function pzIsLocked(k){ try{ var fid=PZGMAP[k]; if(!fid)return false; if(typeof _unlocked!=='function')return false; return !_unlocked().has(fid); }catch(e){ return false; } }
   function pzComoLibera(k,label){ var g=null; try{ var fid=PZGMAP[k]; if(fid&&typeof FEATURES!=='undefined'){ var f=FEATURES.find(function(x){return x.id===fid;}); if(f&&f.gate)g=f.gate; } }catch(e){} var msg=(g&&(g.reg||g.dias))?('A "'+label+'" ainda nao ta liberada. Ela abre depois de uns '+(g.reg||0)+' registros e '+(g.dias||0)+' dias de uso. Continua registrando por aqui que logo ela aparece. 🌿'):('Essa ainda vai liberar conforme voce for usando o app uns dias. To aqui enquanto isso. 🌿'); addRow('pz-p',msg); }
@@ -10452,7 +10452,7 @@ setInterval(function(){tick(false);},15000);
   }
   function greet(){ addDisc(); var c=ctx(); var g;
     if(c.pausaDia) g='Oi, tô por aqui. 🌿 Vi que você tá no dia '+c.pausaDia+(c.pausaTotal?' de '+c.pausaTotal:'')+' da sua pausa. Como você tá hoje?';
-    else g='Oi, eu sou a Parça. 🌿 Tô aqui sem julgamento nenhum, pode falar o que tá rolando do seu jeito. Como você tá hoje?';
+    else g='Oi, eu sou o Dichavaldo. 🌿 Tô aqui sem julgamento nenhum, pode falar o que tá rolando do seu jeito. Como você tá hoje?';
     addRow('pz-p',g); }
 
   var PZHIDE={va:1,vo:1,vtutorial:1,vlock:1,vresp:1,vcrise:1,vonda:1,vgrd:1};
@@ -10477,7 +10477,7 @@ setInterval(function(){tick(false);},15000);
         } }
       bub.classList.remove('pz-cursor'); bub.textContent=limpo(acc);
       if(acc.trim()){ msgs.push({role:'assistant',content:acc}); addAcoes(row,acoes(acc)); }
-      else { row.remove(); addErr('A Parça não respondeu. Tenta de novo?'); }
+      else { row.remove(); addErr('O Dichavaldo não respondeu. Tenta de novo?'); }
     }catch(err){ row.remove(); addErr('Sem conexão agora. Tenta de novo?'); }
     busy=false; try{box.focus();}catch(_){}
   }
@@ -10495,6 +10495,56 @@ setInterval(function(){tick(false);},15000);
   if(D.readyState==='loading') D.addEventListener('DOMContentLoaded',init); else init();
 })();
 </script>
-<!-- ===== fim Parça ===== -->
+<!-- ===== fim Dichavaldo ===== -->
+
+
+<!-- ===== aviso de novidade: o Dichavaldo ===== -->
+<style>
+#az-ov{position:fixed;inset:0;z-index:100001;background:rgba(5,10,7,.74);backdrop-filter:blur(3px);display:none;align-items:flex-end;justify-content:center;padding:16px;font-family:'DM Sans',system-ui,-apple-system,sans-serif}
+#az-ov.az-on{display:flex;animation:az-f .3s ease}
+@keyframes az-f{from{opacity:0}to{opacity:1}}
+#az-ov .az-card{width:100%;max-width:420px;background:#141c17;border:1px solid #2a4433;border-radius:22px;padding:24px 20px 18px;text-align:center;margin-bottom:6px;animation:az-up .42s cubic-bezier(.2,.9,.25,1)}
+@keyframes az-up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+#az-ov .az-ic{width:84px;height:84px;border-radius:50%;background:#f4f6ef;border:1px solid #d9e0cf;display:grid;place-items:center;margin:0 auto 14px;overflow:hidden}
+#az-ov .az-ic img{width:74px;height:74px;object-fit:contain}
+#az-ov .az-tag{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#4CAF5A}
+#az-ov h3{font-size:23px;font-weight:700;color:#e9f2ec;margin:7px 0 11px}
+#az-ov p{font-size:14.5px;color:#9bb0a3;line-height:1.5;margin-bottom:7px}
+#az-ov .az-mini{font-size:11.5px;color:#73897c;margin-bottom:18px}
+#az-ov .az-btns{display:flex;flex-direction:column;gap:9px}
+#az-ov .az-pri{background:#4CAF5A;color:#06210f;font-weight:700;font-size:15.5px;border:none;border-radius:13px;padding:14px;cursor:pointer;font-family:inherit}
+#az-ov .az-sec{background:transparent;color:#9bb0a3;font-weight:600;font-size:14px;border:none;padding:8px;cursor:pointer;font-family:inherit}
+</style>
+<div id="az-ov" aria-hidden="true">
+  <div class="az-card" role="dialog" aria-label="Novidade: o Dichavaldo">
+    <div class="az-ic"><img src="guia-assets/dichavaldo.svg" alt="Dichavaldo"></div>
+    <div class="az-tag">novidade 🌿</div>
+    <h3>Conheça o Dichavaldo</h3>
+    <p>Um apoio automático, 24 horas e anônimo, pra te acompanhar no dia a dia, sem julgamento. Fala com ele sobre o que tá rolando, a hora que você precisar, pelo botão com a carinha dele.</p>
+    <div class="az-mini">É um apoio, não substitui atendimento profissional.</div>
+    <div class="az-btns">
+      <button class="az-pri" id="az-go">Conhecer o Dichavaldo</button>
+      <button class="az-sec" id="az-no">Agora não</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY='dr_parca_aviso1', D=document, done=false;
+  function seen(){ try{return localStorage.getItem(KEY)==='1';}catch(e){return false;} }
+  function mark(){ try{localStorage.setItem(KEY,'1');}catch(e){} }
+  function naHome(){ try{var v=D.querySelector('.V.on'); return !!(v && v.id==='vapp');}catch(e){return false;} }
+  function abrir(){ if(done||seen()||!naHome())return; done=true; var o=D.getElementById('az-ov'); o.classList.add('az-on'); o.setAttribute('aria-hidden','false'); }
+  function fechar(){ mark(); var o=D.getElementById('az-ov'); o.classList.remove('az-on'); o.setAttribute('aria-hidden','true'); }
+  function init(){
+    var go=D.getElementById('az-go'), no=D.getElementById('az-no'); if(!go) return;
+    go.addEventListener('click',function(){ fechar(); var f=D.getElementById('pz-fab'); if(f) f.click(); });
+    no.addEventListener('click',fechar);
+    var iv=setInterval(function(){ if(seen()||done){clearInterval(iv);return;} if(naHome()){ abrir(); clearInterval(iv); } }, 800);
+  }
+  if(D.readyState==='loading') D.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
+<!-- ===== fim aviso ===== -->
 
 </body></html>
