@@ -132,19 +132,19 @@ var NAV={
 var NODES={
   start:{ cards:[{t:'disc'}], p:[
       'Oi, senti sua falta por aqui. 🌿',
-      'Faz '+U.diasSemRegistro+' dias que você não registra nada, e você tá no dia '+U.pausaDia+' da sua pausa de '+U.pausaTotal+'. Lá no começo você colocou uma meta: "'+U.meta+'". Como tá sendo segurar isso?'],
-    chips:[['Tô firme','firme'],['Tá difícil','dificil'],['Recaí','recaida'],['Só passei pra ver','passei'],['Quero ver algo no app','menu']] },
+      'Faz '+U.diasSemRegistro+' dias que você não registra nada, e você tá no dia '+U.pausaDia+' da sua pausa de '+U.pausaTotal+'. Lá no começo você colocou uma meta: "'+U.meta+'". Como tá sendo pra você esses dias?'],
+    chips:[['Tô conseguindo','firme'],['Tá difícil','dificil'],['Voltei a usar','recorrencia'],['Só passei pra ver','passei'],['Quero ver algo no app','menu']] },
 
   firme:{ p:['Que orgulho. 🌱 '+U.pausaDia+' dias de pausa e a meta batendo, isso é construção, não sorte.',
       'Quer deixar registrado? Ajuda demais olhar pra trás depois, e se um dia quiser, seu profissional da rede também vê.'],
     chips:[['Registrar isso','nav_diario'],['Me dá uma dica','dica'],['Só isso por hoje','fim']] },
 
-  dificil:{ p:['Difícil mesmo. E você veio falar em vez de desistir, isso conta muito.',
+  dificil:{ p:['Difícil mesmo. E você veio falar em vez de ficar sozinho nisso, isso conta muito.',
       'O que costuma te ajudar? A gente pode respirar junto, olhar sua pausa, ou só conversar.'],
     chips:[['Respirar','nav_resp'],['Ver minha pausa','nav_pausa'],['Falar mais','desabafo']] },
 
-  recaida:{ p:['Recaída não apaga os seus '+U.pausaDia+' dias, nem a sua meta. Em redução de danos a gente não conta dias perfeitos, a gente aprende com cada volta.',
-      'Sem cobrança: o que você acha que pesou dessa vez?'],
+  recorrencia:{ p:['Voltar a usar não apaga os seus '+U.pausaDia+' dias, nem a sua meta. Aqui a gente não conta dias perfeitos: cada volta ensina alguma coisa.',
+      'Sem cobrança nenhuma: o que você acha que pesou dessa vez?'],
     chips:[['Foi um gatilho','gatilho'],['Tava sozinho','desabafo'],['Não sei','desabafo']] },
   gatilho:{ p:['Reconhecer o gatilho já é meio caminho. Que tal registrar ele agora, enquanto tá fresco? Da próxima você vê ele chegando de longe.'],
     chips:[['Registrar o gatilho','nav_diario'],['Como assim?','dica'],['Voltar','voltar']] },
@@ -184,7 +184,7 @@ var NODES={
     chips:[['Bora','resp1'],['Prefiro falar','desabafo']] },
   resp1:{ p:['Inspira em 4... segura 4... solta em 6. De novo, sem pressa. Como tá o corpo?'],
     chips:[['Mais calmo','resp_ok'],['Ainda difícil','resp_dif']] },
-  resp_ok:{ p:['Isso. Você surfou uma vontade inteira. 🌊 Quer registrar essa vitória?'],
+  resp_ok:{ p:['Isso. Você surfou uma vontade inteira. 🌊 Quer registrar esse momento?'],
     chips:[['Registrar','nav_diario'],['Ver meu porquê','porque'],['Só isso','fim']] },
   resp_dif:{ p:['Tá tudo bem não passar de primeira. Se tá pesado, posso te mostrar gente da rede pra te acompanhar agora.'],
     chips:[['Quero falar com alguém','handoff'],['Tentar mais um pouco','resp1']] },
