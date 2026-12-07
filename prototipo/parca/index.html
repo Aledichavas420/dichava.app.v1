@@ -8,76 +8,104 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0e1411;--bg2:#121a15;--card:#18231c;--line:#243029;--tx:#e9f2ec;--txm:#9bb0a3;--txs:#73897c;--v:#4CAF5A;--ve:#2E7D32;--vd:#1d5a30;--am:#F2B705;--roxo:#7C3AED;--user:#2e7d4a}
+:root{--bg:#0e1411;--card:#18231c;--line:#243029;--tx:#e9f2ec;--txm:#9bb0a3;--txs:#73897c;--v:#4CAF5A;--ve:#2E7D32;--am:#F2B705;--user:#2e7d4a}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{font-family:'DM Sans',system-ui,-apple-system,sans-serif;background:#07100b;color:var(--tx);display:flex;justify-content:center;overflow:hidden}
-.phone{width:100%;max-width:440px;height:100dvh;background:radial-gradient(120% 60% at 50% -10%,#15271a,#0e1411 60%);display:flex;flex-direction:column;position:relative}
+.phone{width:100%;max-width:440px;height:100dvh;background:radial-gradient(120% 60% at 50% -10%,#15271a,#0e1411 60%);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.proto{flex:none;background:var(--am);color:#3a2b00;font-size:11px;font-weight:700;text-align:center;padding:6px;letter-spacing:.03em}
+/* notificação (entrada) */
+.notif{position:absolute;inset:0;z-index:20;background:rgba(5,10,7,.82);backdrop-filter:blur(3px);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:70px 16px 0;cursor:pointer;animation:fade .4s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.ncard{width:100%;background:rgba(32,42,35,.96);border:1px solid #33443a;border-radius:20px;padding:14px;box-shadow:0 20px 50px -20px #000;animation:drop .5s cubic-bezier(.2,.9,.25,1)}
+@keyframes drop{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}
+.nhead{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--txm);margin-bottom:9px}
+.nhead .nic{width:18px;height:18px;border-radius:5px;background:var(--ve);display:grid;place-items:center}
+.nhead .nic svg{width:11px;height:11px;stroke:#eafff0;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.nhead b{color:var(--tx);font-weight:700}.nhead .nt{margin-left:auto}
+.nbody b{font-size:14.5px}.nbody p{font-size:14px;color:#dbe7df;margin-top:2px;line-height:1.4}
+.nhint{margin-top:16px;color:#cfe0d4;font-size:12.5px;font-weight:600;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
 /* top */
-.top{flex:none;display:flex;align-items:center;gap:12px;padding:16px 16px 14px;border-bottom:1px solid var(--line);background:rgba(14,20,17,.85);backdrop-filter:blur(8px)}
-.back{color:var(--txm);font-size:22px;line-height:1;width:24px}
-.av{width:42px;height:42px;border-radius:14px;background:linear-gradient(160deg,#2e7d32,#15492a);display:grid;place-items:center;flex:none;position:relative}
-.av svg{width:22px;height:22px;stroke:#eafff0;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.av .on{position:absolute;right:-2px;bottom:-2px;width:12px;height:12px;border-radius:50%;background:var(--v);border:2.5px solid #0e1411}
-.who{flex:1;min-width:0}
-.who b{font-size:17px;font-weight:700;letter-spacing:-.01em}
-.who small{display:block;color:var(--v);font-size:12px;font-weight:600;margin-top:1px}
-.lock{color:var(--txs);font-size:11px;display:flex;align-items:center;gap:5px;text-align:right}
+.top{flex:none;display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:rgba(14,20,17,.85);backdrop-filter:blur(8px)}
+.back{color:var(--txm);font-size:22px;line-height:1;width:20px}
+.av{width:40px;height:40px;border-radius:13px;background:linear-gradient(160deg,#2e7d32,#15492a);display:grid;place-items:center;flex:none;position:relative}
+.av svg{width:21px;height:21px;stroke:#eafff0;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.av .on{position:absolute;right:-2px;bottom:-2px;width:11px;height:11px;border-radius:50%;background:var(--v);border:2.5px solid #0e1411}
+.who{flex:1;min-width:0}.who b{font-size:16px;font-weight:700}.who small{display:block;color:var(--v);font-size:11.5px;font-weight:600}
+.lock{color:var(--txs);font-size:11px;display:flex;align-items:center;gap:5px}
 .lock svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2}
 /* chat */
-.chat{flex:1;overflow-y:auto;padding:18px 16px 8px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
-.day{align-self:center;font-size:11px;color:var(--txs);background:var(--card);border:1px solid var(--line);padding:4px 12px;border-radius:20px;margin:2px 0 6px}
-.row{display:flex;max-width:84%;animation:pop .32s cubic-bezier(.2,.8,.25,1)}
-.row.p{align-self:flex-start}
-.row.u{align-self:flex-end}
-@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.bub{padding:11px 14px;border-radius:18px;font-size:15px;line-height:1.45}
-.row.p .bub{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px;color:var(--tx)}
+.chat{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:9px;scroll-behavior:smooth}
+.day{align-self:center;font-size:11px;color:var(--txs);background:var(--card);border:1px solid var(--line);padding:4px 12px;border-radius:20px;margin:2px 0 4px}
+.row{display:flex;max-width:85%;animation:pop .3s cubic-bezier(.2,.8,.25,1)}
+.row.p{align-self:flex-start}.row.u{align-self:flex-end}
+@keyframes pop{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.bub{padding:10px 14px;border-radius:17px;font-size:14.5px;line-height:1.45}
+.row.p .bub{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
 .row.u .bub{background:var(--user);color:#fff;border-bottom-right-radius:6px}
-.typing{display:flex;gap:4px;align-items:center;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:18px;border-bottom-left-radius:6px;width:fit-content}
+.typing{display:flex;gap:4px;padding:13px 15px;background:var(--card);border:1px solid var(--line);border-radius:17px;border-bottom-left-radius:6px;width:fit-content}
 .typing i{width:7px;height:7px;border-radius:50%;background:var(--txm);animation:bl 1.2s infinite}
 .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
 @keyframes bl{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
-/* safety / handoff cards */
-.scard{align-self:stretch;background:linear-gradient(160deg,#2a1414,#1a1110);border:1px solid #5a2a2a;border-radius:16px;padding:15px;animation:pop .32s ease}
-.scard.h{background:linear-gradient(160deg,#13281b,#111a14);border-color:#2e6a42}
-.scard h4{font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:7px}
-.scard p{font-size:13px;color:var(--txm);line-height:1.5;margin-bottom:12px}
-.scard .sbtn{display:flex;align-items:center;gap:10px;background:#0e0a0a;border:1px solid #4a2525;border-radius:12px;padding:11px 13px;margin-bottom:8px;text-decoration:none;color:var(--tx)}
-.scard.h .sbtn{background:#0b140e;border-color:#2e6a42}
-.scard .sbtn b{font-size:14px}.scard .sbtn small{display:block;color:var(--txs);font-size:11.5px}
-.scard .sbtn .ic{width:36px;height:36px;border-radius:10px;background:#3a1b1b;display:grid;place-items:center;flex:none;font-size:17px}
-.scard.h .sbtn .ic{background:#1d4029}
-.scard .sbtn .ar{margin-left:auto;color:var(--txs)}
-.scard .prim{background:var(--v);border:none;color:#06210f;font-weight:700;justify-content:center;font-size:14.5px}
-.scard .prim .ic,.scard .prim .ar{display:none}
+/* cards */
+.ccard{align-self:stretch;border-radius:15px;padding:13px;animation:pop .3s ease}
+.disc{background:#141c17;border:1px solid var(--line)}
+.disc b{font-size:13px;display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.disc p{font-size:12.5px;color:var(--txm);line-height:1.5}
+.disc .em{color:var(--am)}
+.navc{display:flex;align-items:center;gap:12px;background:linear-gradient(160deg,#17271c,#121a15);border:1px solid #2a4433}
+.navc .ic{width:42px;height:42px;border-radius:12px;background:#1d3324;display:grid;place-items:center;font-size:20px;flex:none}
+.navc .g{flex:1;min-width:0}.navc .g b{font-size:14.5px}.navc .g small{display:block;color:var(--txm);font-size:12px;margin-top:1px}
+.navc .op{font-size:12.5px;font-weight:700;color:#06210f;background:var(--v);padding:7px 12px;border-radius:20px;white-space:nowrap}
+.safe{background:linear-gradient(160deg,#2a1414,#1a1110);border:1px solid #5a2a2a}
+.safe.h{background:linear-gradient(160deg,#13281b,#111a14);border-color:#2e6a42}
+.safe h4{font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:7px}
+.safe p{font-size:12.5px;color:var(--txm);line-height:1.5;margin-bottom:11px}
+.safe a{display:flex;align-items:center;gap:10px;background:#0e0a0a;border:1px solid #4a2525;border-radius:12px;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:var(--tx)}
+.safe.h a{background:#0b140e;border-color:#2e6a42}
+.safe a b{font-size:14px}.safe a small{display:block;color:var(--txs);font-size:11.5px}
+.safe a .ic{width:34px;height:34px;border-radius:10px;background:#3a1b1b;display:grid;place-items:center;font-size:16px;flex:none}
+.safe.h a .ic{background:#1d4029}
+.safe a .ar{margin-left:auto;color:var(--txs)}
+.safe .prim{background:var(--v);border:none;color:#06210f;font-weight:700;justify-content:center;font-size:14px}
+.safe .prim .ic,.safe .prim .ar{display:none}
 /* quick replies */
-.qr{flex:none;padding:10px 14px 16px;border-top:1px solid var(--line);background:rgba(10,16,12,.9);backdrop-filter:blur(8px)}
-.qr-lab{font-size:11px;color:var(--txs);margin:0 2px 8px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{background:var(--card);border:1px solid var(--line);color:var(--tx);font:inherit;font-size:14px;font-weight:600;padding:10px 15px;border-radius:22px;cursor:pointer;transition:transform .12s,border-color .14s,background .14s}
-.chip:hover{border-color:var(--v);transform:translateY(-1px)}
-.chip:active{transform:scale(.97)}
+.qr{flex:none;padding:9px 14px 12px;border-top:1px solid var(--line);background:rgba(10,16,12,.92);backdrop-filter:blur(8px)}
+.qr-lab{font-size:11px;color:var(--txs);margin:0 2px 7px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--tx);font:inherit;font-size:13.5px;font-weight:600;padding:9px 14px;border-radius:21px;cursor:pointer;transition:transform .12s,border-color .14s}
+.chip:hover{border-color:var(--v);transform:translateY(-1px)}.chip:active{transform:scale(.97)}
 .chip.soft{background:transparent;color:var(--txm);border-style:dashed}
-.proto{flex:none;background:var(--am);color:#3a2b00;font-size:11px;font-weight:700;text-align:center;padding:6px;letter-spacing:.04em}
-.restart{display:block;margin:4px auto 0;background:none;border:none;color:var(--txs);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer}
-.foot{font-size:10.5px;color:var(--txs);text-align:center;margin-top:6px}
+.foot{font-size:10px;color:var(--txs);text-align:center;margin-top:6px;line-height:1.4}
+.foot b{color:var(--txm);font-weight:600}
 </style>
 </head>
 <body>
 <div class="phone">
   <div class="proto">PROTÓTIPO · respostas de demonstração, sem IA real ainda</div>
+
+  <div class="notif" id="notif" onclick="abrir()">
+    <div class="ncard">
+      <div class="nhead"><span class="nic"><svg viewBox="0 0 24 24"><path d="M4 20c0-8 6-14 16-15C19 13 13 20 5 20"/><path d="M4 20c3-4 6-6 10-8"/></svg></span><b>dichava</b><span class="nt">agora</span></div>
+      <div class="nbody"><b>Parça</b><p>Oi, sumiu? 🌿 Passei só pra saber como você tá. Tô aqui se quiser falar.</p></div>
+    </div>
+    <div class="nhint">toque na notificação pra abrir</div>
+  </div>
+
   <div class="top">
     <span class="back">‹</span>
     <div class="av"><svg viewBox="0 0 24 24"><path d="M4 20c0-8 6-14 16-15C19 13 13 20 5 20"/><path d="M4 20c3-4 6-6 10-8"/></svg><span class="on"></span></div>
     <div class="who"><b id="nm">Parça</b><small>online · aqui 24h</small></div>
     <div class="lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>anônimo</div>
   </div>
+
   <div class="chat" id="chat"><div class="day">hoje</div></div>
+
   <div class="qr">
     <div class="qr-lab" id="qrlab">toque pra responder</div>
     <div class="chips" id="chips"></div>
-    <div class="foot">conversa anônima · nada aqui te identifica</div>
+    <div class="foot"><b>A Parça é um apoio automático da dichava.</b> Não é um profissional de saúde e não substitui atendimento.</div>
   </div>
 </div>
 
@@ -86,114 +114,144 @@ var NAME='Parça';
 document.getElementById('nm').textContent=NAME;
 var chat=document.getElementById('chat'), chips=document.getElementById('chips'), qrlab=document.getElementById('qrlab');
 
+/* ===== "dados do usuário" (simulados no protótipo) ===== */
+var U={ meta:'beber só nos fins de semana', diasSemRegistro:4, pausaDia:5, pausaTotal:14, metaBatida:9, metaDias:11, porque:'estar inteiro pra minha filha' };
+
+/* ===== cartas de navegação pro próprio app ===== */
+var NAV={
+  diario:['📓','Diário','seus registros, só seus','Abrir'],
+  pausa:['🌱','Sua pausa','dia '+U.pausaDia+' de '+U.pausaTotal,'Ver trilha'],
+  metas:['🎯','Minhas metas',U.meta,'Abrir'],
+  resp:['🫁','Respiração guiada','3 min pra acalmar o corpo','Começar'],
+  sons:['🎧','Sons pra dormir','ruído e batidas binaurais','Abrir'],
+  cartas:['✉️','Cartas pra mim','escreva pro seu eu do futuro','Abrir'],
+  rede:['🤝','Rede dichava','profissionais de redução de danos','Ver']
+};
+
 /* ===== roteiro ===== */
 var NODES={
-  start:{ p:[
-      'Oi. Eu sou a '+NAME+'. 🌿 Tô aqui 24 horas, sem julgamento nenhum. Pode falar o que tá rolando, do seu jeito.',
-      'Vi que faz uns dias que você não aparecia por aqui. Como você tá chegando hoje?'],
-    chips:[['Tô com vontade agora','vontade'],['Acabei de usar','usei'],['Tô num dia ruim','ruim'],['Só quero conversar','conversa']] },
+  start:{ cards:[{t:'disc'}], p:[
+      'Oi, senti sua falta por aqui. 🌿',
+      'Faz '+U.diasSemRegistro+' dias que você não registra nada, e você tá no dia '+U.pausaDia+' da sua pausa de '+U.pausaTotal+'. Lá no começo você colocou uma meta: "'+U.meta+'". Como tá sendo segurar isso?'],
+    chips:[['Tô firme','firme'],['Tá difícil','dificil'],['Recaí','recaida'],['Só passei pra ver','passei'],['Quero ver algo no app','menu']] },
 
-  vontade:{ p:['Tô contigo. Vontade forte é fogo, mas ela sobe e desce, não dura pra sempre.','Faz quanto tempo que ela apareceu?'],
-    chips:[['Agora há pouco','vont_agora'],['Já faz um tempo','vont_agora'],['Tá insuportável','vont_pico']] },
-  vont_agora:{ p:['Então temos uma janela boa pra atravessar junto.','Topa 3 minutos comigo? Só respirar e deixar a onda passar. Eu não saio daqui.'],
-    chips:[['Bora','resp1'],['Prefiro só falar','conversa']] },
-  vont_pico:{ p:['Eu sei, parece que não passa. Mas olha: você abriu aqui em vez de agir no automático. Isso já é você no controle.','Respira comigo um segundo? Se ficar pesado demais, a gente chama reforço de verdade.'],
-    chips:[['Respira comigo','resp1'],['Quero falar com alguém','handoff']] },
-  resp1:{ p:['Inspira contando até 4... segura 4... e solta devagar em 6.','De novo, sem pressa. Não precisa fazer mais nada agora além disso. Como tá o corpo?'],
-    chips:[['Mais calmo','resp_ok'],['Ainda tá difícil','resp_dif']] },
-  resp_ok:{ p:['Isso. Você acabou de surfar uma vontade inteira. 🌊','Da próxima que vier, seu corpo já sabe que consegue. Quer que eu te lembre do seu porquê, aquele que você escreveu?'],
-    chips:[['Quero','porque'],['Agora não','conversa']] },
-  resp_dif:{ p:['Tá tudo bem não passar de primeira, sério. Você não falhou em nada.','Se tá pesado, que tal chamar alguém de verdade da rede pra te acompanhar agora? Anônimo, sem compromisso.'],
-    chips:[['Quero falar com alguém','handoff'],['Vou tentar mais um pouco','resp1']] },
-  porque:{ p:['"Quero estar inteiro pra minha filha." Foi isso que você me contou uma vez.','Hoje você honrou isso. Guarda essa, tá? Qualquer hora que a vontade voltar, eu tô aqui.'],
-    chips:[['Valeu, Parça','fim'],['Quero continuar falando','conversa']] },
+  firme:{ p:['Que orgulho. 🌱 '+U.pausaDia+' dias de pausa e a meta batendo, isso é construção, não sorte.',
+      'Quer deixar registrado? Ajuda demais olhar pra trás depois, e se um dia quiser, seu profissional da rede também vê.'],
+    chips:[['Registrar isso','nav_diario'],['Me dá uma dica','dica'],['Só isso por hoje','fim']] },
 
-  usei:{ p:['Beleza, sem sermão nenhum. O que importa agora é você ficar seguro.','Você tá sozinho ou tem alguém por perto?'],
-    chips:[['Tô sozinho','usei_so'],['Tem gente comigo','usei_gente']] },
-  usei_so:{ p:['Então bora reduzir risco: bebe água, fica num lugar fresco e arejado.','Quer que eu ative um "tá tudo bem?": de tempo em tempo eu te chamo, e se você não responder, a gente avisa um contato de confiança. Só por segurança.'],
-    chips:[['Ativar isso','fim'],['Agora não','conversa']] },
-  usei_gente:{ p:['Ótimo, ficar acompanhado já reduz muito o risco.','Combina com essa pessoa de ficar de olho um no outro. Bebe água e evita misturar com outras coisas agora. Como você tá se sentindo?'],
-    chips:[['Tranquilo','conversa'],['Meio estranho','ruim']] },
+  dificil:{ p:['Difícil mesmo. E você veio falar em vez de desistir, isso conta muito.',
+      'O que costuma te ajudar? A gente pode respirar junto, olhar sua pausa, ou só conversar.'],
+    chips:[['Respirar','nav_resp'],['Ver minha pausa','nav_pausa'],['Falar mais','desabafo']] },
 
-  ruim:{ p:['Que bom que você veio aqui em vez de segurar isso sozinho.','Quer me contar o que aconteceu, ou prefere que a gente respire primeiro?'],
-    chips:[['Contar','ruim_contar'],['Respirar','resp1'],['Tô pensando em me machucar','crise']] },
-  ruim_contar:{ p:['Tô te ouvindo, pode desabafar o quanto quiser. Não vou te julgar e não vou te apressar.','O que tá pesando mais hoje?'],
-    chips:[['Recaí e me senti um lixo','recaida'],['Tá tudo demais','conversa'],['Tô pensando em me machucar','crise']] },
-  recaida:{ p:['Recaída não apaga nada do que você já caminhou. Faz parte, e não te define.','Em redução de danos a gente não conta dias perfeitos, a gente aprende com cada volta. O que você acha que destravou dessa vez?'],
-    chips:[['Foi um gatilho','conversa'],['Não sei','conversa'],['Quero ajuda de um profissional','handoff']] },
+  recaida:{ p:['Recaída não apaga os seus '+U.pausaDia+' dias, nem a sua meta. Em redução de danos a gente não conta dias perfeitos, a gente aprende com cada volta.',
+      'Sem cobrança: o que você acha que pesou dessa vez?'],
+    chips:[['Foi um gatilho','gatilho'],['Tava sozinho','desabafo'],['Não sei','desabafo']] },
+  gatilho:{ p:['Reconhecer o gatilho já é meio caminho. Que tal registrar ele agora, enquanto tá fresco? Da próxima você vê ele chegando de longe.'],
+    chips:[['Registrar o gatilho','nav_diario'],['Como assim?','dica'],['Voltar','voltar']] },
 
-  conversa:{ p:['Então relaxa, sem agenda nenhuma. Pode ser sobre qualquer coisa.','Como foi seu dia de verdade?'],
-    chips:[['Foi corrido','conversa2'],['Tô pensativo','conversa2'],['Quero falar com um profissional','handoff']] },
-  conversa2:{ p:['Entendo. Às vezes só botar pra fora já alivia um tanto.','Tô aqui o tempo que você precisar. E quando quiser, posso te ligar com alguém da rede dichava pra um papo mais fundo.'],
-    chips:[['Pode ser','handoff'],['Por enquanto só você','fim']] },
+  passei:{ p:['Fico feliz que passou. 🌿 Não precisa de motivo pra aparecer.','Quer dar uma olhada em algo seu enquanto tá aqui?'],
+    chips:[['Minhas metas','nav_metas'],['Meu diário','nav_diario'],['Minha pausa','nav_pausa'],['Só isso','fim']] },
+
+  menu:{ p:['Claro, te mostro o caminho. O que você quer ver?'],
+    chips:[['Meu diário','nav_diario'],['Minha pausa','nav_pausa'],['Minhas metas','nav_metas'],['Respiração','nav_resp'],['Sons pra dormir','nav_sons'],['Cartas pra mim','nav_cartas']] },
+
+  nav_diario:{ p:['Teu diário fica aqui. É só seu, e você escolhe o que compartilhar.'], cards:[{nav:'diario'}],
+    chips:[['Voltar a conversar','voltar'],['Ver outra coisa','menu']] },
+  nav_pausa:{ p:['Você tá no dia '+U.pausaDia+' de '+U.pausaTotal+'. Falta pouco pro primeiro grande marco. Um dia de cada vez. 🌱'], cards:[{nav:'pausa'}],
+    chips:[['Voltar a conversar','voltar'],['Ver outra coisa','menu']] },
+  nav_metas:{ p:['Olha só: sua meta é "'+U.meta+'". Dos últimos '+U.metaDias+' dias que você registrou, '+U.metaBatida+' bateram com ela. Tá muito bem.'], cards:[{nav:'metas'}],
+    chips:[['Quero ajustar a meta','meta_ajuste'],['Voltar a conversar','voltar']] },
+  meta_ajuste:{ p:['Boa, meta é pra servir você, não o contrário. Dá pra mudar quando quiser lá nas suas metas.'], cards:[{nav:'metas'}],
+    chips:[['Voltar','voltar']] },
+  nav_resp:{ p:['Bora. Respirar devagar avisa o corpo que tá tudo bem.'], cards:[{nav:'resp'}],
+    chips:[['Voltar a conversar','voltar'],['Ver outra coisa','menu']] },
+  nav_sons:{ p:['Pra desacelerar ou dormir, esses sons ajudam bastante.'], cards:[{nav:'sons'}],
+    chips:[['Voltar a conversar','voltar'],['Ver outra coisa','menu']] },
+  nav_cartas:{ p:['Escrever pro seu eu do futuro é uma das coisas mais bonitas daqui.'], cards:[{nav:'cartas'}],
+    chips:[['Voltar a conversar','voltar'],['Ver outra coisa','menu']] },
+
+  dica:{ p:['Uma que funciona muito: quando a vontade vier, marca 10 minutos e faz outra coisa nesse tempo. Ela quase sempre perde força antes do fim.',
+      'Quer que eu te dê um toque por notificação nos horários que costumam ser mais puxados pra você?'],
+    chips:[['Quero esse lembrete','fim_lembrete'],['Agora não','voltar']] },
+
+  desabafo:{ p:['Tô aqui, pode falar o quanto precisar. Não vou te apressar nem te julgar.',
+      'Às vezes só botar pra fora já tira um peso. E se quiser um apoio mais fundo, eu te mostro gente da rede, sem pressão.'],
+    chips:[['Continuar falando','desabafo2'],['Tô pensando em me machucar','crise'],['Falar com um profissional','handoff'],['Tô melhor','fim']] },
+  desabafo2:{ p:['Isso. Respira. Você não precisa resolver tudo hoje.'],
+    chips:[['Ver minha pausa','nav_pausa'],['Só isso por agora','fim']] },
+
+  vontade:{ p:['Tô contigo. Vontade forte é fogo, mas sobe e desce, não dura pra sempre.','Topa 3 minutos comigo? Só respirar e deixar a onda passar.'],
+    chips:[['Bora','resp1'],['Prefiro falar','desabafo']] },
+  resp1:{ p:['Inspira em 4... segura 4... solta em 6. De novo, sem pressa. Como tá o corpo?'],
+    chips:[['Mais calmo','resp_ok'],['Ainda difícil','resp_dif']] },
+  resp_ok:{ p:['Isso. Você surfou uma vontade inteira. 🌊 Quer registrar essa vitória?'],
+    chips:[['Registrar','nav_diario'],['Ver meu porquê','porque'],['Só isso','fim']] },
+  resp_dif:{ p:['Tá tudo bem não passar de primeira. Se tá pesado, posso te mostrar gente da rede pra te acompanhar agora.'],
+    chips:[['Quero falar com alguém','handoff'],['Tentar mais um pouco','resp1']] },
+  porque:{ p:['"Quero '+U.porque+'." Foi o que você escreveu. Hoje você honrou isso.'],
+    chips:[['Valeu, Parça','fim'],['Continuar','voltar']] },
+
+  voltar:{ p:['Boa. Sobre o que você quer falar?'],
+    chips:[['Tô com vontade agora','vontade'],['Como tão minhas metas','nav_metas'],['Só conversar','desabafo'],['Encerrar','fim']] },
 
   crise:{ p:['Obrigada por confiar isso em mim. Isso é sério, e você não tá sozinho agora.','Vamos falar com gente que pode te acolher neste momento:'],
-    card:'safety',
-    chips:[['Já estou mais seguro','fim'],['Falar com a rede','handoff']] },
+    cards:[{t:'safety'}], chips:[['Já estou mais seguro','fim'],['Falar com a rede','handoff']] },
+  handoff:{ p:['Tô te conectando com cuidado. Você escolhe o quanto quer contar.','Lembra: eu sou um apoio, não um profissional. Essas pessoas são de verdade.'],
+    cards:[{t:'handoff'}], chips:[['Voltar a conversar','voltar'],['Encerrar','fim']] },
 
-  handoff:{ p:['Tô te conectando, com todo cuidado. Você escolhe o quanto quer contar.','A rede dichava tem profissionais de redução de danos prontos pra te atender, sem julgamento.'],
-    card:'handoff',
-    chips:[['Voltar a conversar','conversa'],['Encerrar por agora','fim']] },
-
-  fim:{ p:['Tô aqui sempre que precisar, de dia ou de madrugada. 🌿','Se cuida. Você não tá sozinho nessa.'],
-    chips:[['Recomeçar a demonstração','start']] }
+  fim:{ p:['Tô aqui sempre, de dia ou de madrugada. 🌿','E lembra: eu sou um apoio automático, não um profissional. Se precisar, procura ajuda de verdade, você merece.'],
+    chips:[['Recomeçar a demonstração','restart']] },
+  fim_lembrete:{ p:['Fechado. Vou te dar um toque com carinho nos horários mais puxados. 🌿','Qualquer hora que quiser falar, é só abrir aqui.'],
+    chips:[['Recomeçar a demonstração','restart']] }
 };
 
 function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
 function scrollDown(){ chat.scrollTop=chat.scrollHeight; }
 function addRow(cls,html){ var r=document.createElement('div'); r.className='row '+cls; r.innerHTML=html; chat.appendChild(r); scrollDown(); return r; }
-function userBubble(t){ addRow('u','<div class="bub">'+esc(t)+'</div>'); }
 function typing(){ var r=document.createElement('div'); r.className='row p'; r.innerHTML='<div class="typing"><i></i><i></i><i></i></div>'; chat.appendChild(r); scrollDown(); return r; }
 
-function safetyCard(kind){
-  if(kind==='safety'){
-    return '<div class="scard"><h4>⚠️ Você merece ajuda agora</h4><p>Falar com uma pessoa neste momento faz diferença. Toque pra ligar:</p>'
-      +'<a class="sbtn" href="tel:188"><span class="ic">📞</span><span><b>CVV · 188</b><small>Apoio emocional, 24h, ligação gratuita e sigilosa</small></span><span class="ar">›</span></a>'
-      +'<a class="sbtn" href="tel:192"><span class="ic">🚑</span><span><b>SAMU · 192</b><small>Emergência médica</small></span><span class="ar">›</span></a></div>';
-  }
-  return '<div class="scard h"><h4>🤝 Rede dichava</h4><p>Profissionais de redução de danos, prontos pra te acolher. Anônimo até você querer se identificar.</p>'
-    +'<a class="sbtn" href="#" onclick="return false"><span class="ic">💬</span><span><b>Falar agora por mensagem</b><small>Tempo médio de resposta: poucos minutos</small></span><span class="ar">›</span></a>'
-    +'<a class="sbtn prim" href="#" onclick="return false">Ver profissionais perto de mim</a></div>';
+function cardHTML(c){
+  if(c.t==='disc') return '<div class="ccard disc"><b>🌿 Como funciona a '+NAME+'</b><p>Sou um apoio automático da dichava, pra te acompanhar no dia a dia. Não sou uma pessoa nem um profissional de saúde, e <span class="em">não substituo atendimento</span>. Se precisar de ajuda, procure um profissional. Em emergência: 188 (CVV) ou 192 (SAMU).</p></div>';
+  if(c.t==='safety') return '<div class="ccard safe"><h4>⚠️ Você merece ajuda agora</h4><p>Falar com uma pessoa neste momento faz diferença. Toque pra ligar:</p>'
+    +'<a href="tel:188"><span class="ic">📞</span><span><b>CVV · 188</b><small>Apoio emocional, 24h, gratuito e sigiloso</small></span><span class="ar">›</span></a>'
+    +'<a href="tel:192"><span class="ic">🚑</span><span><b>SAMU · 192</b><small>Emergência médica</small></span><span class="ar">›</span></a></div>';
+  if(c.t==='handoff') return '<div class="ccard safe h"><h4>🤝 Rede dichava</h4><p>Profissionais de redução de danos, prontos pra te acolher. Anônimo até você querer se identificar.</p>'
+    +'<a href="#" onclick="return false"><span class="ic">💬</span><span><b>Falar agora por mensagem</b><small>Resposta em poucos minutos</small></span><span class="ar">›</span></a>'
+    +'<a class="prim" href="#" onclick="return false">Ver profissionais perto de mim</a></div>';
+  var n=NAV[c.nav];
+  return '<div class="ccard navc"><span class="ic">'+n[0]+'</span><span class="g"><b>'+n[1]+'</b><small>'+esc(n[2])+'</small></span><span class="op">'+n[3]+'</span></div>';
 }
 
 var busy=false;
 function go(key){
   if(busy) return; busy=true;
   chips.innerHTML=''; qrlab.textContent=NAME+' está digitando...';
-  var node=NODES[key], msgs=node.p.slice(), i=0;
+  var node=NODES[key], msgs=(node.p||[]).slice(), i=0;
+  function finish(){
+    (node.cards||[]).forEach(function(c){ addRow('p',cardHTML(c)); });
+    renderChips(node.chips); busy=false;
+  }
   function next(){
-    if(i>=msgs.length){
-      if(node.card){ addRow('p',safetyCard(node.card)); }
-      renderChips(node.chips); busy=false; return;
-    }
-    var t=typing();
-    var txt=msgs[i++];
-    var delay=Math.min(1400, 500+txt.length*18);
-    setTimeout(function(){
-      t.remove();
-      addRow('p','<div class="bub">'+esc(txt)+'</div>');
-      setTimeout(next, 380);
-    }, delay);
+    if(i>=msgs.length){ finish(); return; }
+    var t=typing(), txt=msgs[i++], delay=Math.min(1300, 450+txt.length*16);
+    setTimeout(function(){ t.remove(); addRow('p','<div class="bub">'+esc(txt)+'</div>'); setTimeout(next,340); }, delay);
   }
   next();
 }
 function renderChips(list){
-  qrlab.textContent='toque pra responder';
-  chips.innerHTML='';
+  qrlab.textContent='toque pra responder'; chips.innerHTML='';
   list.forEach(function(c){
     var b=document.createElement('button');
-    b.className='chip'+(/Recome|Encerrar|Agora n|Voltar|Por enquanto/.test(c[0])?' soft':'');
+    b.className='chip'+(/Recome|Encerrar|Agora n|Voltar|Só isso|Por enquanto|Tô melhor/.test(c[0])?' soft':'');
     b.textContent=c[0];
     b.onclick=function(){
-      if(c[1]==='start'){ chat.innerHTML='<div class="day">hoje</div>'; go('start'); return; }
-      userBubble(c[0]); go(c[1]);
+      if(c[1]==='restart'){ chat.innerHTML='<div class="day">hoje</div>'; go('start'); return; }
+      addRow('u','<div class="bub">'+esc(c[0])+'</div>'); go(c[1]);
     };
     chips.appendChild(b);
   });
 }
-
-/* início */
-setTimeout(function(){ go('start'); }, 350);
+function abrir(){ var n=document.getElementById('notif'); n.style.display='none'; setTimeout(function(){go('start');},250); }
 </script>
 </body>
 </html>
