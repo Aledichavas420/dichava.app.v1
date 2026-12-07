@@ -119,6 +119,11 @@ Deno.serve(async (req) => {
         max_tokens: 700,
         system,
         messages,
+        // Chat de acolhimento não precisa de "thinking". Desligar deixa a
+        // resposta rápida e barata, e evita pausas longas no meio do stream
+        // (o Haiku raciocina demais em temas sensíveis). Obs.: se um dia trocar
+        // PARCA_MODEL por Sonnet/Opus, remova esta linha (eles não aceitam).
+        thinking: { type: "disabled" },
         stream: true,
       }),
     });
