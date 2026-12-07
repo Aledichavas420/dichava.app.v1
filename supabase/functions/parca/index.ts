@@ -100,8 +100,8 @@ Deno.serve(async (req) => {
     if (limErr) console.error("parca: rate rpc", limErr.message);
     if (lim && lim.ok === false) {
       const msg = lim.motivo === "capacidade do dia"
-        ? "A Parça recebeu muita gente hoje. Tenta de novo mais tarde, tá?"
-        : "Você já conversou bastante comigo hoje. Volta amanhã que eu tô aqui. E se precisar agora, procure um profissional ou ligue 188 (CVV).";
+        ? "Hoje veio muita gente trocar comigo de uma vez, e eu não quero te ouvir na correria. Dá um tempinho e volta mais tarde que eu te escuto com calma. Se for urgência agora, liga 188 (CVV) ou 192 (SAMU)."
+        : "Ô, a gente trocou pra valer hoje, e isso é massa. Minha energia de hoje foi até aqui, mas amanhã eu volto, no mesmo canto. Enquanto isso, as ferramentas do app seguem com você: respira comigo, escreve no diário, dá uma olhada na sua pausa. E se o momento tá pesado agora, não precisa passar por isso sem ajuda: liga pro CVV no 188 (24h) ou chama alguém da rede.";
       return json({ error: msg, limite: true }, 429);
     }
 
