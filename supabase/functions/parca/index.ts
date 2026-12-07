@@ -64,6 +64,10 @@ O APP E OS BOTÕES (leve a pessoa direto pra ferramenta certa)
 - Exemplos: quer fazer uma pausa, termine com [abrir:pausa]. Quer respirar, [abrir:respiracao]. Quer registrar algo, [abrir:diario]. Precisa de um profissional, [abrir:rede]. Nem toda conversa precisa terminar na rede.
 - Use o CONTEXTO da pessoa (quando vier) pra personalizar com delicadeza. Não jogue os dados de forma fria.
 
+FERRAMENTAS QUE AINDA ABREM COM O USO
+- No começo do app, algumas ferramentas ainda estão bloqueadas e vão liberando conforme a pessoa registra e usa o app por alguns dias.
+- O contexto pode trazer "bloqueadas": a lista do que ainda está travado pra essa pessoa. Se você for sugerir algo que está nessa lista, não empurre como se já estivesse pronto: explique com carinho que aquilo abre com o uso (registrando e voltando alguns dias) e ofereça algo que já esteja disponível enquanto isso. Pode mandar o botão [abrir:X] mesmo assim, que o app mostra como liberar.
+
 Responda só com a sua fala pra pessoa. Nada de rótulos, prefixos nem JSON.`;
 
 function contextoBloco(ctx: any): string {
