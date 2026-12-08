@@ -166,6 +166,7 @@ async function carregarExtras(){
   try{ const{data}=await SB.rpc('portal_sessao_respostas_listar',{p_codigo:S.codigo,p_email:S.email}); SESRESP={}; (data||[]).forEach(r=>{ SESRESP[r.data]=r.tipo; }); }catch(e){}
   try{ const{data}=await SB.rpc('portal_materiais_listar',{p_codigo:S.codigo,p_email:S.email}); MATERIAIS=data||[]; }catch(e){}
   if(tab==='sessoes'||tab==='materiais'||tab==='config'){ try{ renderView(); }catch(e){} }
+  carregarEscalas();
 }
 
 /* ---------- login ---------- */
@@ -323,6 +324,7 @@ function viewSessoes(){
   const prox=(d.proximas||[]), hist=(d.historico||[]);
   const upd=d.atualizado_em?('Atualizado em '+fmtData((d.atualizado_em||'').slice(0,10))):'';
   let h=contratoBannerHTML();
+  h+=escBannerHTML();
   h+=`<div class="sec-h">Próximas sessões</div>`;
   h+= prox.length? `<div class="card">${prox.map(s=>sessItem(s,true,true)).join('')}</div>` : `<div class="card empty">Nenhuma sessão agendada por enquanto.</div>`;
   h+=`<div class="sec-h">Histórico</div>`;
@@ -539,7 +541,7 @@ async function apagarNota(id){
 
 /* ===== Ferramentas ===== */
 function viewFerramentas(v){
-  v.innerHTML=`<div class="sec-h">Ferramentas do seu processo</div>
+  v.innerHTML=escSecaoHTML()+`<div class="sec-h">Ferramentas do seu processo</div>
   <details class="fq" id="f-registro"><summary>Preparar a próxima sessão <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
     <div class="bd" id="bd-registro"><div style="text-align:center;padding:12px"><span class="spin dark"></span></div></div></details>
   <details class="fq" id="f-plano"><summary>Plano de enfrentamento <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -716,6 +718,163 @@ function tutRender(){
 function tutNext(){ if(_ti>=TUT.length-1){ tutClose(); return; } _ti++; tutRender(); }
 function tutPrev(){ if(_ti>0){ _ti--; tutRender(); } }
 function tutClose(){ tutMark(); const o=document.getElementById('tut-bk'); if(o)o.remove(); }
+
+/* ═══════════ Escalas (questionários pedidos pelo profissional) ═══════════ */
+(function(){var st=document.createElement('style');st.textContent=
+".esc-op{display:block;width:100%;text-align:left;padding:13px 15px;border:1.5px solid #e0e4dd;border-radius:12px;background:#fff;font:inherit;font-size:14.5px;color:#243029;cursor:pointer;line-height:1.35}"+
+".esc-op.on{border-color:var(--v,#2E7D32);background:#eef7f0;font-weight:600}"+
+"nav.tabs button.hasdot{position:relative}"+
+"nav.tabs button.hasdot::after{content:'';position:absolute;top:5px;right:calc(50% - 16px);width:7px;height:7px;border-radius:50%;background:#E8590C}";
+document.head.appendChild(st);})();
+
+const LIK4=[['Nenhuma vez',0],['Vários dias',1],['Mais da metade dos dias',2],['Quase todos os dias',3]];
+const ESCALAS={
+  phq9:{nome:'PHQ-9',sub:'Sintomas depressivos nas últimas 2 semanas',ops:LIK4,
+    itens:['Pouco interesse ou prazer em fazer as coisas','Sentir-se para baixo, deprimido(a) ou sem esperança','Dificuldade para dormir, ou dormir demais','Sentir-se cansado(a) ou com pouca energia','Falta de apetite ou comer demais','Sentir-se mal consigo mesmo(a), um fracasso ou que decepcionou a si/família','Dificuldade de concentração (ler, ver TV)','Lentidão ou inquietação percebida por outros','Pensamentos de que seria melhor estar morto(a) ou de se ferir'],
+    faixas:[[0,4,'Mínima'],[5,9,'Leve'],[10,14,'Moderada'],[15,19,'Moderadamente grave'],[20,27,'Grave']]},
+  gad7:{nome:'GAD-7',sub:'Sintomas de ansiedade nas últimas 2 semanas',ops:LIK4,
+    itens:['Sentir-se nervoso(a), ansioso(a) ou no limite','Não conseguir parar ou controlar as preocupações','Preocupar-se demais com coisas diferentes','Dificuldade para relaxar','Ficar tão inquieto(a) que é difícil ficar parado(a)','Ficar facilmente incomodado(a) ou irritado(a)','Sentir medo como se algo terrível fosse acontecer'],
+    faixas:[[0,4,'Mínima'],[5,9,'Leve'],[10,14,'Moderada'],[15,21,'Grave']]},
+  audit:{nome:'AUDIT',sub:'Uso de álcool',peritem:true,
+    itens:[
+      {q:'Com que frequência você toma bebidas alcoólicas?',ops:[['Nunca',0],['Mensalmente ou menos',1],['2 a 4 vezes/mês',2],['2 a 3 vezes/semana',3],['4+ vezes/semana',4]]},
+      {q:'Quantas doses toma num dia normal em que bebe?',ops:[['1 ou 2',0],['3 ou 4',1],['5 ou 6',2],['7 a 9',3],['10+',4]]},
+      {q:'Com que frequência toma 6+ doses numa única ocasião?',ops:[['Nunca',0],['Menos que mensal',1],['Mensalmente',2],['Semanalmente',3],['Diariamente/quase',4]]},
+      {q:'Com que frequência não conseguiu parar de beber depois de começar?',ops:[['Nunca',0],['Menos que mensal',1],['Mensalmente',2],['Semanalmente',3],['Diariamente/quase',4]]},
+      {q:'Com que frequência deixou de fazer o esperado por causa do álcool?',ops:[['Nunca',0],['Menos que mensal',1],['Mensalmente',2],['Semanalmente',3],['Diariamente/quase',4]]},
+      {q:'Com que frequência precisou beber pela manhã para se sentir bem?',ops:[['Nunca',0],['Menos que mensal',1],['Mensalmente',2],['Semanalmente',3],['Diariamente/quase',4]]},
+      {q:'Com que frequência sentiu culpa ou remorso depois de beber?',ops:[['Nunca',0],['Menos que mensal',1],['Mensalmente',2],['Semanalmente',3],['Diariamente/quase',4]]},
+      {q:'Com que frequência não lembrou do que aconteceu na noite anterior por beber?',ops:[['Nunca',0],['Menos que mensal',1],['Mensalmente',2],['Semanalmente',3],['Diariamente/quase',4]]},
+      {q:'Você ou outra pessoa já se machucou porque você bebeu?',ops:[['Não',0],['Sim, mas não no último ano',2],['Sim, no último ano',4]]},
+      {q:'Algum familiar, amigo ou profissional já se preocupou ou sugeriu que você bebesse menos?',ops:[['Não',0],['Sim, mas não no último ano',2],['Sim, no último ano',4]]}
+    ],
+    faixas:[[0,7,'Baixo risco'],[8,15,'Uso de risco'],[16,19,'Uso nocivo'],[20,40,'Provável dependência']]},
+  dast10:{nome:'DAST-10',sub:'Uso de drogas (exceto álcool) nos últimos 12 meses',simnao:true,
+    itens:[
+      {q:'Usou drogas além das indicadas por razões médicas?'},
+      {q:'Abusa de mais de uma droga ao mesmo tempo?'},
+      {q:'Consegue sempre parar de usar quando quer?',rev:true},
+      {q:'Já teve "brancos" ou flashbacks pelo uso?'},
+      {q:'Sente-se mal ou culpado(a) pelo uso?'},
+      {q:'Seu(sua) parceiro(a) ou pais reclamam do seu uso?'},
+      {q:'Já negligenciou a família por causa do uso?'},
+      {q:'Já se envolveu em atividades ilegais para obter drogas?'},
+      {q:'Já sentiu sintomas de abstinência ao parar?'},
+      {q:'Teve problemas de saúde pelo uso (memória, convulsões, hepatite, sangramento)?'}
+    ],
+    faixas:[[0,0,'Nenhum problema'],[1,2,'Baixo'],[3,5,'Moderado'],[6,8,'Substancial'],[9,10,'Grave']]},
+  assist:{nome:'ASSIST (OMS)',sub:'Envolvimento com substância nos últimos 3 meses',peritem:true,assist:true,
+    itens:[
+      {q:'Com que frequência usou nos últimos 3 meses?',ops:[['Nunca',0],['1 ou 2 vezes',2],['Mensalmente',3],['Semanalmente',4],['Diariamente/quase',6]]},
+      {q:'Com que frequência teve forte desejo/urgência de usar?',ops:[['Nunca',0],['1 ou 2 vezes',3],['Mensalmente',4],['Semanalmente',5],['Diariamente/quase',6]]},
+      {q:'Com que frequência o uso causou problemas (saúde, social, legal, financeiro)?',ops:[['Nunca',0],['1 ou 2 vezes',4],['Mensalmente',5],['Semanalmente',6],['Diariamente/quase',7]]},
+      {q:'Com que frequência deixou de fazer o que era esperado por causa do uso?',ops:[['Nunca',0],['1 ou 2 vezes',5],['Mensalmente',6],['Semanalmente',7],['Diariamente/quase',8]]},
+      {q:'Alguém já demonstrou preocupação com seu uso?',ops:[['Não, nunca',0],['Sim, nos últimos 3 meses',6],['Sim, mas não nos últimos 3 meses',3]]},
+      {q:'Já tentou reduzir/parar o uso sem conseguir?',ops:[['Não, nunca',0],['Sim, nos últimos 3 meses',6],['Sim, mas não nos últimos 3 meses',3]]}
+    ]}
+};
+function escItens(ek){const E=ESCALAS[ek];if(!E)return[];return E.itens.map(it=>{ if(E.simnao)return {q:it.q,ops:[['Não',it.rev?1:0],['Sim',it.rev?0:1]]}; if(E.peritem)return {q:it.q,ops:it.ops}; return {q:it,ops:E.ops}; });}
+function escMax(ek){const E=ESCALAS[ek];if(!E)return 0;if(E.simnao)return E.itens.length;if(E.peritem)return E.itens.reduce((s,it)=>s+Math.max.apply(null,it.ops.map(o=>o[1])),0);return E.itens.length*Math.max.apply(null,E.ops.map(o=>o[1]));}
+function escFaixa(ek,score){const E=ESCALAS[ek];if(!E||!E.faixas)return '';const f=E.faixas.find(x=>score>=x[0]&&score<=x[1]);return f?f[2]:'';}
+function assistRisco(subs,score){const alc=String(subs||'').toLowerCase().indexOf('lcool')>=0;const lo=alc?10:3;return score<=lo?'Baixo risco':(score<=26?'Risco moderado':'Alto risco');}
+function escNome(e){const E=ESCALAS[e.escala];let n=E?E.nome:e.escala;if(e.subs)n+=' · '+e.subs;return n;}
+
+let ESC=[], escAtual=null, escResp=[], escStep=-1;
+async function carregarEscalas(){
+  try{ const{data}=await SB.rpc('portal_escalas_listar',{p_codigo:S.codigo,p_email:S.email}); ESC=Array.isArray(data)?data:[]; }catch(e){ ESC=[]; }
+  escBadge();
+  if(!escAtual && (tab==='sessoes'||tab==='ferramentas')){ try{ renderView(); }catch(e){} }
+}
+function escPend(){ return ESC.filter(e=>e.status==='pendente'); }
+function escBadge(){ try{ const btns=document.querySelectorAll('nav.tabs button'); const idx=TABS.findIndex(t=>t.k==='ferramentas'); if(idx<0||!btns[idx])return; btns[idx].classList.toggle('hasdot', escPend().length>0); }catch(e){} }
+
+function escBannerHTML(){
+  const p=escPend(); if(!p.length) return '';
+  const one=p.length===1;
+  return `<div class="card" style="border:1px solid #cdeed6;background:#f1faf3;margin-bottom:14px">
+    <div style="display:flex;align-items:center;gap:11px">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2E7D32" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <div style="flex:1;min-width:0"><b>Seu profissional pediu um questionário</b>
+        <div class="muted" style="font-size:12.5px">${one?('“'+esc(escNome(p[0]))+'” pra você responder quando puder.'):(p.length+' questionários pra responder quando puder.')}</div>
+      </div>
+      <button class="btn sm" style="flex:none" onclick="${one?`abrirEscala('${p[0].id}')`:`setTab('ferramentas')`}">${one?'Responder':'Ver'}</button>
+    </div></div>`;
+}
+function escSecaoHTML(){
+  const pend=escPend(), resp=ESC.filter(e=>e.status==='respondida');
+  if(!pend.length && !resp.length) return '';
+  let h=`<div class="sec-h">Questionários do seu profissional</div>`;
+  if(pend.length){
+    h+=`<div class="card">`+pend.map(e=>`<div style="display:flex;align-items:center;gap:10px;padding:7px 0">
+      <div style="flex:1;min-width:0"><b>${esc(escNome(e))}</b>${e.obs?`<div class="muted" style="font-size:12.5px;margin-top:2px">“${esc(e.obs)}”</div>`:''}<div class="muted" style="font-size:11.5px;margin-top:2px">Pedido em ${fmtData((e.pedido_em||'').slice(0,10))}</div></div>
+      <button class="btn sm" style="flex:none" onclick="abrirEscala('${e.id}')">Responder</button></div>`).join('<div style="border-top:1px solid #eef0ec"></div>')+`</div>`;
+  }
+  if(resp.length){
+    h+=`<p class="muted" style="font-size:12px;margin:14px 2px 5px">Já respondidos</p><div class="card">`+resp.map(e=>`<div style="display:flex;align-items:center;gap:10px;padding:6px 0">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#2E7D32" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M20 6L9 17l-5-5"/></svg>
+      <div style="flex:1;min-width:0"><b style="font-weight:600">${esc(escNome(e))}</b><div class="muted" style="font-size:11.5px">Respondido em ${fmtData((e.respondida_em||'').slice(0,10))}. Seu profissional recebeu.</div></div></div>`).join('')+`</div>`;
+  }
+  return h;
+}
+function _escFoot(){ return `<p class="muted" style="font-size:11px;text-align:center;margin-top:16px;line-height:1.5">Apoio à avaliação, não é diagnóstico. Se precisar de ajuda agora: CVV <b>188</b> (24h) · SAMU <b>192</b>.</p>`; }
+function abrirEscala(id){
+  const e=ESC.find(x=>x.id===id&&x.status==='pendente');
+  if(!e){ toast('Esse questionário não está mais disponível.',true); carregarEscalas(); return; }
+  if(!ESCALAS[e.escala]){ toast('Questionário indisponível nesta versão do app.',true); return; }
+  escAtual=e; escResp=[]; escStep=-1; _renderEsc(); window.scrollTo(0,0);
+}
+function voltarEscala(){ escAtual=null; renderView(); window.scrollTo(0,0); }
+function escIr(step){ escStep=step; _renderEsc(); window.scrollTo(0,0); }
+function escPick(val){
+  escResp[escStep]=val; const itens=escItens(escAtual.escala);
+  if(escStep<itens.length-1){ escStep++; _renderEsc(); window.scrollTo(0,0); } else { enviarEscala(); }
+}
+function _renderEsc(){
+  const v=$('#view'); if(!v||!escAtual) return;
+  const E=ESCALAS[escAtual.escala], itens=escItens(escAtual.escala);
+  const topo=`<button class="llink" onclick="voltarEscala()" style="margin-bottom:10px">← Voltar</button>`;
+  if(escStep<0){
+    v.innerHTML=topo+`<div class="card">
+      <div class="sec-h" style="margin-top:0">${esc(E.nome)}</div>
+      <p style="margin:0 0 10px">${esc(E.sub||'')}${escAtual.subs?(' · <b>'+esc(escAtual.subs)+'</b>'):''}</p>
+      ${escAtual.obs?`<div class="card" style="background:#f6f3ea;border:none;font-size:13px;margin:0 0 12px"><b>Do seu profissional:</b> ${esc(escAtual.obs)}</div>`:''}
+      <p class="muted" style="font-size:13px;line-height:1.55">São ${itens.length} perguntas. Responda com sinceridade, pensando no período indicado. Não existe resposta certa ou errada. Isso ajuda seu profissional a te acompanhar melhor.</p>
+      <button class="btn block" style="margin-top:12px" onclick="escIr(0)">Começar</button>
+    </div>`+_escFoot();
+    return;
+  }
+  const it=itens[escStep], sel=escResp[escStep], pct=Math.round((escStep/itens.length)*100);
+  v.innerHTML=topo+`<div class="card">
+    <div style="height:6px;background:#eceee9;border-radius:4px;overflow:hidden;margin-bottom:12px"><div style="height:100%;width:${pct}%;background:var(--v,#2E7D32);transition:width .2s"></div></div>
+    <div class="muted" style="font-size:12px">Pergunta ${escStep+1} de ${itens.length}</div>
+    <div style="font-size:16px;font-weight:600;margin:6px 0 14px;line-height:1.4">${esc(it.q)}</div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      ${it.ops.map(o=>`<button class="esc-op${sel===o[1]&&escResp[escStep]!==undefined?' on':''}" onclick="escPick(${o[1]})">${esc(o[0])}</button>`).join('')}
+    </div>
+    ${escStep>0?`<button class="llink" onclick="escIr(${escStep-1})" style="margin-top:14px">← Pergunta anterior</button>`:''}
+  </div>`+_escFoot();
+}
+async function enviarEscala(){
+  const itens=escItens(escAtual.escala);
+  if(escResp.length<itens.length || escResp.slice(0,itens.length).some(x=>x===undefined||x===null)){ toast('Responda todas as perguntas.',true); return; }
+  const score=escResp.slice(0,itens.length).reduce((s,v)=>s+(+v||0),0);
+  const faixa=(escAtual.escala==='assist')?assistRisco(escAtual.subs,score):escFaixa(escAtual.escala,score);
+  const respostas={escala:escAtual.escala,subs:escAtual.subs||null,max:escMax(escAtual.escala),itens:itens.map((it,i)=>({q:it.q,valor:escResp[i]}))};
+  const cur=escAtual, nome=escNome(cur);
+  const v=$('#view'); if(v) v.innerHTML=`<div style="text-align:center;padding:48px"><span class="spin dark"></span></div>`;
+  try{
+    const{error}=await SB.rpc('portal_escala_responder',{p_codigo:S.codigo,p_email:S.email,p_id:cur.id,p_respostas:respostas,p_score:score,p_faixa:faixa});
+    if(error) throw error;
+    const e=ESC.find(x=>x.id===cur.id); if(e){ e.status='respondida'; e.score=score; e.faixa=faixa; e.respondida_em=new Date().toISOString(); }
+    escAtual=null; escBadge();
+    if(v) v.innerHTML=`<div class="card" style="text-align:center;padding:30px 18px">
+      <div style="font-size:40px;line-height:1;margin-bottom:8px">🌿</div>
+      <b style="font-size:18px">Respostas enviadas</b>
+      <p class="muted" style="margin:8px 0 0;line-height:1.55">Obrigado por responder “${esc(nome)}”. Seu profissional vai receber e conversar com você sobre isso quando se encontrarem.</p>
+      <button class="btn block" style="margin-top:20px" onclick="setTab('ferramentas')">Voltar aos questionários</button>
+    </div>`+_escFoot();
+  }catch(err){ toast('Não foi possível enviar agora. Tente de novo.',true); escAtual=cur; escStep=itens.length-1; _renderEsc(); }
+}
 
 boot();
 </script>
