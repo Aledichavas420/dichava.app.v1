@@ -710,7 +710,7 @@ body.has-demo-banner{padding-bottom:64px}
       <button class="btn" id="g-btn" onclick="gateLogin()">Entrar</button>
       <button class="btn ghost" id="g-demo" style="width:100%;justify-content:center;margin-top:10px" onclick="entrarDemo()">🎬 Ver demonstração (sem cadastro)</button>
       <div class="gate-note" style="margin-top:8px">Explore o painel completo com dados de exemplo, sem compromisso.</div>
-      <div class="gate-note">Ainda não faz parte da rede? <a href="/landing/profissionais.html#candidatura">Quero fazer parte →</a><br><span style="font-size:12px">Já conversou com a gente e recebeu o convite? <a href="#" onclick="event.preventDefault();gateShowSignup()">Criar minha conta</a></span></div>
+      <div class="gate-note">Ainda não tem conta? <a href="#" onclick="event.preventDefault();gateShowSignup()">Criar conta profissional →</a></div>
       <div class="gate-note" style="margin-top:10px">É paciente? <a href="#" onclick="event.preventDefault();voltarAoApp()">← Voltar ao app dichava</a></div>
     </div>
     <div id="gate-reset" class="hide">
@@ -743,7 +743,7 @@ body.has-demo-banner{padding-bottom:64px}
         </div>
       </div>
       <button class="btn" id="s-btn" onclick="gateSignup()">Criar conta profissional</button>
-      <div class="gate-note">A conta é criada depois da nossa <b>conversa de boas-vindas</b>. Ainda não conversamos? <a href="/landing/profissionais.html#candidatura">Se apresente por aqui</a>.<br>Já tem conta? <a href="#" onclick="event.preventDefault();gateShowLogin()">Entrar →</a></div>
+      <div class="gate-note">Ao criar, seu perfil público passa por uma <b>aprovação</b> antes de aparecer na rede. Você já pode usar o painel na hora.<br>Já tem conta? <a href="#" onclick="event.preventDefault();gateShowLogin()">Entrar →</a></div>
     </div>
     <div id="gate-notpro" class="hide">
       <div class="gate-info">Este e-mail está cadastrado como <b>paciente</b> no dichava.app. Esta área é exclusiva para contas <b>profissionais</b>.</div>
@@ -1743,7 +1743,7 @@ function redeHome(){
       <span class="mural-body"><span class="mural-t">${esc(m.t)}</span><span class="mural-d">${esc(m.d)}</span></span>
       ${badge}</button>`; }).join('');
   const acessos=`<div class="rede-acessos">
-      <button class="acesso-card" onclick="toast('Cursos em breve. Estamos preparando com carinho.',3000)"><span class="acesso-ic">${redeIco('cursos')}</span><span class="acesso-t">Cursos</span><span class="acesso-s">Em breve</span></button>
+      <button class="acesso-card" onclick="irRede('cursos')"><span class="acesso-ic">${redeIco('cursos')}</span><span class="acesso-t">Cursos</span><span class="acesso-s">${CURSOS.length} curso${CURSOS.length>1?'s':''}</span></button>
       <button class="acesso-card" onclick="irRede('biblioteca')"><span class="acesso-ic">${redeIco('biblio')}</span><span class="acesso-t">Biblioteca</span><span class="acesso-s">${totL} livros</span></button>
     </div>`;
   return `<div class="rede-hero">
@@ -2710,13 +2710,13 @@ function exportarTodosProntuarios(){
 /* =============== ESCALAS CLÍNICAS VALIDADAS =============== */
 const LIK4=[['Nenhuma vez',0],['Vários dias',1],['Mais da metade dos dias',2],['Quase todos os dias',3]];
 const ESCALAS={
-  phq9:{nome:'PHQ-9',sub:'Sintomas depressivos — últimas 2 semanas',ops:LIK4,ref:'PHQ-9 (Kroenke, Spitzer & Williams, 2001). Instrumento de rastreio de depressão, de uso livre. Validado no Brasil (Santos et al., 2013). Apoio à avaliação — não é diagnóstico.',
+  phq9:{nome:'PHQ-9',sub:'Sintomas depressivos nas últimas 2 semanas',ops:LIK4,ref:'PHQ-9 (Kroenke, Spitzer & Williams, 2001). Instrumento de rastreio de depressão, de uso livre. Validado no Brasil (Santos et al., 2013). Apoio à avaliação, não é diagnóstico.',
     itens:['Pouco interesse ou prazer em fazer as coisas','Sentir-se para baixo, deprimido(a) ou sem esperança','Dificuldade para dormir, ou dormir demais','Sentir-se cansado(a) ou com pouca energia','Falta de apetite ou comer demais','Sentir-se mal consigo mesmo(a), um fracasso ou que decepcionou a si/família','Dificuldade de concentração (ler, ver TV)','Lentidão ou inquietação percebida por outros','Pensamentos de que seria melhor estar morto(a) ou de se ferir'],
     faixas:[[0,4,'Mínima'],[5,9,'Leve'],[10,14,'Moderada'],[15,19,'Moderadamente grave'],[20,27,'Grave']]},
-  gad7:{nome:'GAD-7',sub:'Sintomas de ansiedade — últimas 2 semanas',ops:LIK4,ref:'GAD-7 (Spitzer et al., 2006). Rastreio de transtorno de ansiedade generalizada, de uso livre. Validado no Brasil (Moreno et al., 2016). Apoio à avaliação — não é diagnóstico.',
+  gad7:{nome:'GAD-7',sub:'Sintomas de ansiedade nas últimas 2 semanas',ops:LIK4,ref:'GAD-7 (Spitzer et al., 2006). Rastreio de transtorno de ansiedade generalizada, de uso livre. Validado no Brasil (Moreno et al., 2016). Apoio à avaliação, não é diagnóstico.',
     itens:['Sentir-se nervoso(a), ansioso(a) ou no limite','Não conseguir parar ou controlar as preocupações','Preocupar-se demais com coisas diferentes','Dificuldade para relaxar','Ficar tão inquieto(a) que é difícil ficar parado(a)','Ficar facilmente incomodado(a) ou irritado(a)','Sentir medo como se algo terrível fosse acontecer'],
     faixas:[[0,4,'Mínima'],[5,9,'Leve'],[10,14,'Moderada'],[15,21,'Grave']]},
-  audit:{nome:'AUDIT',sub:'Uso de álcool',peritem:true,ref:'AUDIT (Saunders et al., 1993 — OMS). Recomendado pela OMS e pelo Ministério da Saúde (Política de Atenção a Álcool e Outras Drogas) para rastreio do uso de álcool. Domínio público.',
+  audit:{nome:'AUDIT',sub:'Uso de álcool',peritem:true,ref:'AUDIT (Saunders et al., 1993, OMS). Recomendado pela OMS e pelo Ministério da Saúde (Política de Atenção a Álcool e Outras Drogas) para rastreio do uso de álcool. Domínio público.',
     itens:[
       {q:'Com que frequência você toma bebidas alcoólicas?',ops:[['Nunca',0],['Mensalmente ou menos',1],['2 a 4 vezes/mês',2],['2 a 3 vezes/semana',3],['4+ vezes/semana',4]]},
       {q:'Quantas doses toma num dia normal em que bebe?',ops:[['1 ou 2',0],['3 ou 4',1],['5 ou 6',2],['7 a 9',3],['10+',4]]},
@@ -2730,7 +2730,7 @@ const ESCALAS={
       {q:'Algum familiar, amigo ou profissional já se preocupou ou sugeriu que você bebesse menos?',ops:[['Não',0],['Sim, mas não no último ano',2],['Sim, no último ano',4]]}
     ],
     faixas:[[0,7,'Baixo risco'],[8,15,'Uso de risco'],[16,19,'Uso nocivo'],[20,40,'Provável dependência']]},
-  dast10:{nome:'DAST-10',sub:'Uso de drogas (exceto álcool) — últimos 12 meses',simnao:true,ref:'DAST-10 (Skinner, 1982). Rastreio de problemas relacionados ao uso de drogas, amplamente utilizado. Item 3 tem pontuação invertida. Apoio à avaliação — não é diagnóstico.',
+  dast10:{nome:'DAST-10',sub:'Uso de drogas (exceto álcool) nos últimos 12 meses',simnao:true,ref:'DAST-10 (Skinner, 1982). Rastreio de problemas relacionados ao uso de drogas, amplamente utilizado. Item 3 tem pontuação invertida. Apoio à avaliação, não é diagnóstico.',
     itens:[
       {q:'Usou drogas além das indicadas por razões médicas?'},
       {q:'Abusa de mais de uma droga ao mesmo tempo?'},
@@ -2744,8 +2744,8 @@ const ESCALAS={
       {q:'Teve problemas de saúde pelo uso (memória, convulsões, hepatite, sangramento)?'}
     ],
     faixas:[[0,0,'Nenhum problema'],[1,2,'Baixo'],[3,5,'Moderado'],[6,8,'Substancial'],[9,10,'Grave']]},
-  assist:{nome:'ASSIST (OMS)',sub:'Envolvimento com substância — últimos 3 meses',peritem:true,assist:true,
-    ref:'ASSIST v3.0 (OMS/WHO, Humeniuk et al., 2010). Rastreio de envolvimento com álcool, tabaco e outras substâncias, recomendado pela OMS e pelo Ministério da Saúde na atenção a álcool e outras drogas. Aplique por substância. Apoio à avaliação — não é diagnóstico.',
+  assist:{nome:'ASSIST (OMS)',sub:'Envolvimento com substância nos últimos 3 meses',peritem:true,assist:true,
+    ref:'ASSIST v3.0 (OMS/WHO, Humeniuk et al., 2010). Rastreio de envolvimento com álcool, tabaco e outras substâncias, recomendado pela OMS e pelo Ministério da Saúde na atenção a álcool e outras drogas. Aplique por substância. Apoio à avaliação, não é diagnóstico.',
     subs:['Tabaco','Álcool','Cannabis','Cocaína/crack','Estimulantes (anfetaminas)','Inalantes','Sedativos/hipnóticos','Alucinógenos','Opioides','Outra'],
     itens:[
       {q:'Q2. Com que frequência usou nos últimos 3 meses?',ops:[['Nunca',0],['1 ou 2 vezes',2],['Mensalmente',3],['Semanalmente',4],['Diariamente/quase',6]]},
@@ -2767,8 +2767,11 @@ function escMax(esc){const E=ESCALAS[esc];if(E.simnao)return E.itens.length;if(E
 function escColor(esc,score){const max=escMax(esc),r=score/max;return r<0.25?'#2E7D32':r<0.5?'#EA8B0C':r<0.75?'#E8590C':'#C62828';}
 // seção de escalas no prontuário do paciente
 function escalasSecao(pid){
-  const avs=(DB.avaliacoes||[]).filter(a=>a.pacienteId===pid&&meuReg(a)).sort((a,b)=>b.data.localeCompare(a.data)||(b.criadoEm||0)-(a.criadoEm||0));
-  if(!avs.length)return `<div class="card" style="padding:14px 16px;margin-bottom:14px"><div style="display:flex;align-items:center;gap:8px"><b style="font-size:14px">Escalas clínicas</b><span class="grow" style="flex:1"></span><button class="btn sm" onclick="escolherEscala('${pid}')">Aplicar escala</button></div><div style="font-size:12.5px;color:var(--txs);margin-top:6px">Aplique AUDIT, PHQ-9, GAD-7 ou DAST-10 — pontuação automática e evolução no tempo.</div></div>`;
+  if(PORTAL_ESC[pid]===undefined){ PORTAL_ESC[pid]=[]; carregarPortalEscalas(pid); }
+  const locais=(DB.avaliacoes||[]).filter(a=>a.pacienteId===pid&&meuReg(a));
+  const avs=locais.concat(PORTAL_ESC[pid]||[]).sort((a,b)=>b.data.localeCompare(a.data)||((b.criadoEm||0)-(a.criadoEm||0)));
+  const acoes=`<button class="btn sm ghost" onclick="escolherEscala('${pid}')">＋ Aplicar</button>`;
+  if(!avs.length)return `<div class="card" style="padding:14px 16px;margin-bottom:14px"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:14px">Escalas clínicas</b><span class="grow" style="flex:1"></span>${acoes}</div><div style="font-size:12.5px;color:var(--txs);margin-top:6px">Aplique você mesmo (AUDIT, PHQ-9, GAD-7, DAST-10, ASSIST), com pontuação automática e evolução no tempo. Para pedir que o <b>paciente</b> responda, use "Escalas e questionários" na seção <b>Portal do paciente</b>.</div></div>`;
   // agrupa por escala p/ sparkline
   const porEsc={}; avs.forEach(a=>{(porEsc[a.escala]=porEsc[a.escala]||[]).push(a);});
   let cards='';
@@ -2776,15 +2779,15 @@ function escalasSecao(pid){
     const arr=porEsc[k].slice().sort((a,b)=>a.data.localeCompare(b.data));
     const ult=arr[arr.length-1];
     cards+=`<div class="card" style="padding:14px 16px;margin-bottom:10px">
-      <div style="display:flex;align-items:center;gap:10px"><div><b style="font-size:14px">${ESCALAS[k]?ESCALAS[k].nome:k}</b><div style="font-size:12px;color:var(--txs)">Último: ${fmtDate(ult.data)}</div></div>
+      <div style="display:flex;align-items:center;gap:10px"><div><b style="font-size:14px">${ESCALAS[k]?ESCALAS[k].nome:k}</b><div style="font-size:12px;color:var(--txs)">Último: ${fmtDate(ult.data)}${ult.portal?' · respondida pelo paciente':''}</div></div>
         <span class="grow" style="flex:1"></span>
         <div style="text-align:right">${(()=>{const it=escInterpret(ult);return `<div style="font-size:22px;font-weight:800;color:${it.cor}">${ult.score}<span style="font-size:12px;color:var(--txm)">/${escMax(k)}</span></div><div style="font-size:11.5px;font-weight:700;color:${it.cor}">${esc(it.rotulo)}</div>`;})()}</div>
       </div>
       ${arr.length>1?escSpark(k,arr):''}
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${arr.slice().reverse().map(a=>`<span class="chip g" style="cursor:pointer" onclick="verEscala('${a.id}')">${fmtDate(a.data)}: ${a.score}</span>`).join('')}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${arr.slice().reverse().map(a=>`<span class="chip g" style="cursor:pointer${a.portal?';background:#eaf1fa;color:#1f4e79;border:1px solid #cfe0f2':''}" title="${a.portal?'Respondida pelo paciente no portal':'Aplicada por você'}" onclick="verEscala('${a.id}')">${fmtDate(a.data)}: ${a.score}${a.portal?' · paciente':''}</span>`).join('')}</div>
     </div>`;
   });
-  return `<div class="sec-title" style="margin-top:4px">Escalas clínicas <span class="grow" style="flex:1"></span><button class="btn sm ghost" onclick="escolherEscala('${pid}')">＋ Aplicar</button></div>${cards}`;
+  return `<div class="sec-title" style="margin-top:4px">Escalas clínicas <span class="grow" style="flex:1"></span>${acoes}</div>${cards}`;
 }
 function escSpark(k,arr){
   const max=escMax(k),W=260,H=44,n=arr.length;
@@ -2829,17 +2832,103 @@ function salvarEscala(pid,ek){
   setTimeout(()=>toast(E.nome+(subs?' ('+subs+')':'')+': '+score+' — '+escInterpret(av).rotulo),100);
 }
 function verEscala(id){
-  const av=(DB.avaliacoes||[]).find(a=>a.id===id);if(!av)return;const E=ESCALAS[av.escala];
-  openModal(`<div class="modal"><div class="modal-head"><h3>${E.nome} · ${fmtDate(av.data)}</h3><button aria-label="Fechar" title="Fechar" class="icon-btn" onclick="closeModal()">✕</button></div>
+  let av=(DB.avaliacoes||[]).find(a=>a.id===id);
+  if(!av){ for(const k in PORTAL_ESC){ const f=(PORTAL_ESC[k]||[]).find(a=>a.id===id); if(f){av=f;break;} } }
+  if(!av)return;const E=ESCALAS[av.escala];
+  const itensResp=(av.respostas&&av.respostas.itens)?av.respostas.itens:null;
+  openModal(`<div class="modal"><div class="modal-head"><h3>${E?E.nome:av.escala} · ${fmtDate(av.data)}</h3><button aria-label="Fechar" title="Fechar" class="icon-btn" onclick="closeModal()">✕</button></div>
     <div class="modal-body">
       ${(()=>{const it=escInterpret(av);return `<div style="text-align:center;margin-bottom:14px"><div style="font-size:34px;font-weight:800;color:${it.cor}">${av.score}<span style="font-size:15px;color:var(--txm)">/${escMax(av.escala)}</span></div><div style="font-weight:700;color:${it.cor}">${esc(it.rotulo)}</div></div>`;})()}
-      <p style="font-size:12px;color:var(--txs)">Paciente: <b>${esc(pacNome(av.pacienteId))}</b></p>
+      <p style="font-size:12px;color:var(--txs)">Paciente: <b>${esc(pacNome(av.pacienteId))}</b>${av.subs?' · '+esc(av.subs):''}${av.portal?` · <b style="color:var(--v)">respondida pelo paciente no portal</b>${av.respondida_em?(' em '+fmtDate((av.respondida_em||'').slice(0,10))):''}`:''}</p>
+      ${itensResp?`<div style="margin-top:12px"><b style="font-size:12.5px;color:var(--txs)">Respostas do paciente</b><div style="margin-top:4px">${itensResp.map((x,i)=>`<div style="font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--cin)">${i+1}. ${esc(x.q)} <b style="color:var(--v)">(${x.valor})</b></div>`).join('')}</div></div>`:''}
       ${E&&E.ref?`<div style="font-size:11px;color:var(--txm);background:var(--cin);border-radius:10px;padding:9px 11px;margin-top:10px">${esc(E.ref)}</div>`:''}
     </div>
-    <div class="modal-foot"><button class="btn danger ghost" style="margin-right:auto" onclick="delEscala('${id}')">Excluir</button><button class="btn" onclick="closeModal()">Fechar</button></div>
+    <div class="modal-foot">${av.portal?'':`<button class="btn danger ghost" style="margin-right:auto" onclick="delEscala('${id}')">Excluir</button>`}<button class="btn" onclick="closeModal()">Fechar</button></div>
   </div>`);
 }
 function delEscala(id){if(!confirm('Excluir esta avaliação?'))return;DB.avaliacoes=(DB.avaliacoes||[]).filter(a=>a.id!==id);save();try{closeModal();}catch(e){}render();}
+
+/* ===== Escalas respondidas pelo paciente (portal) ===== */
+let PORTAL_ESC={}, _pescLoad={};
+async function carregarPortalEscalas(pid){
+  if(!_SB||!CLINICA||!CLINICA.id||_pescLoad[pid])return; _pescLoad[pid]=true;
+  try{
+    const{data}=await _SB.from('portal_escalas')
+      .select('id,escala,subs,score,faixa,status,respondida_em,respostas,acesso:portal_acessos!inner(pac_local_id,clinica_id)')
+      .eq('acesso.clinica_id',CLINICA.id).eq('acesso.pac_local_id',pid).eq('status','respondida')
+      .order('respondida_em',{ascending:false});
+    PORTAL_ESC[pid]=(data||[]).map(r=>({id:'portal:'+r.id,portal:true,pacienteId:pid,escala:r.escala,subs:r.subs||'',score:r.score,faixa:r.faixa,respostas:r.respostas,respondida_em:r.respondida_em,data:(r.respondida_em||'').slice(0,10)}));
+  }catch(e){ PORTAL_ESC[pid]=PORTAL_ESC[pid]||[]; }
+  _pescLoad[pid]=false;
+  try{ if(prontSelPaciente===pid) render(); }catch(e){}
+}
+// Guia de cada escala (pra quê serve, como e quando aplicar)
+const ESC_GUIA={
+  audit:{praque:'Rastreia o padrão de uso de álcool e o nível de risco (uso de risco, uso nocivo, provável dependência).',como:'10 perguntas. O paciente responde pensando nos últimos 12 meses. Leva cerca de 2 minutos.',quando:'Na triagem inicial, diante de sinais de uso de álcool, ou para acompanhar a evolução ao longo do processo.'},
+  assist:{praque:'Avalia o envolvimento e o risco com uma substância específica (tabaco, álcool, cannabis, cocaína e outras) nos últimos 3 meses.',como:'Uma aplicação por substância; você escolhe a substância ao pedir. Leva cerca de 3 minutos.',quando:'Quando há uso de mais de uma substância, ou para detalhar o risco de cada uma separadamente.'},
+  dast10:{praque:'Rastreia problemas ligados ao uso de drogas (fora o álcool) nos últimos 12 meses.',como:'10 perguntas de sim ou não. Leva cerca de 2 minutos.',quando:'Na triagem de uso de drogas e para acompanhar mudanças ao longo do tempo.'},
+  phq9:{praque:'Rastreia sintomas depressivos e a gravidade nas últimas 2 semanas.',como:'9 perguntas sobre as últimas 2 semanas. Leva cerca de 2 minutos. Inclui um item sobre pensamentos de se ferir; converse sobre o resultado.',quando:'Na triagem de humor e para monitorar a resposta ao longo do acompanhamento.'},
+  gad7:{praque:'Rastreia sintomas de ansiedade nas últimas 2 semanas.',como:'7 perguntas sobre as últimas 2 semanas. Leva cerca de 1 minuto.',quando:'Na triagem de ansiedade e para monitorar a evolução.'}
+};
+async function portalEscalas(pid){
+  const p=pac(pid);
+  if(!(p&&p.portal&&p.portal.ativo)){ toast('Libere o portal do paciente primeiro.',1); return; }
+  openModal(`<div class="modal wide"><div class="modal-head"><h3>Escalas e questionários</h3><button aria-label="Fechar" title="Fechar" class="icon-btn" onclick="closeModal()">✕</button></div>
+    <div class="modal-body"><div style="text-align:center;padding:30px"><span class="spin"></span></div></div></div>`);
+  let lista=[];
+  try{
+    const{data}=await _SB.from('portal_escalas')
+      .select('id,escala,subs,status,score,faixa,pedido_em,respondida_em,acesso:portal_acessos!inner(pac_local_id,clinica_id)')
+      .eq('acesso.clinica_id',CLINICA.id).eq('acesso.pac_local_id',pid).order('pedido_em',{ascending:false});
+    lista=data||[];
+  }catch(e){}
+  const recente={}; lista.forEach(r=>{ if(!recente[r.escala]) recente[r.escala]=r; });
+  const cards=Object.keys(ESCALAS).map(k=>{
+    const g=ESC_GUIA[k]||{}, st=recente[k];
+    let chip='';
+    if(st&&st.status==='pendente') chip=`<span class="chip" style="background:#fff4e5;color:#9a5b00;border:1px solid #f0d9b3">Pendente</span>`;
+    else if(st&&st.status==='respondida') chip=`<span class="chip v">Respondida ${fmtDate((st.respondida_em||'').slice(0,10))}</span>`;
+    return `<div class="card" style="padding:14px 15px;margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:14px">${ESCALAS[k].nome}</b><span style="font-size:11.5px;color:var(--txs)">${esc(ESCALAS[k].sub)}</span><span class="grow" style="flex:1"></span>${chip}</div>
+      <p style="font-size:12.5px;margin:9px 0 0;line-height:1.5">${esc(g.praque||'')}</p>
+      <div style="font-size:11.5px;color:var(--txs);margin-top:7px;line-height:1.6;background:var(--cin);border-radius:9px;padding:9px 11px"><b>Como aplicar:</b> ${esc(g.como||'')}<br><b>Quando aplicar:</b> ${esc(g.quando||'')}</div>
+      <div style="margin-top:11px"><button class="btn sm" onclick="formPedirEscala('${pid}','${k}')">Pedir ao paciente</button></div>
+    </div>`;
+  }).join('');
+  const body=`<p style="font-size:12.5px;color:var(--txs);margin:0 0 14px">O paciente responde no portal (código + e-mail) e o resultado volta para o prontuário, com pontuação e evolução. Escolha abaixo o que faz sentido para <b>${esc(pacNome(pid))}</b>.</p>
+    ${cards}
+    <div style="font-size:11px;color:var(--txm);background:var(--cin);border-radius:10px;padding:10px 12px;margin-top:4px;line-height:1.6">
+      <b>Validade e posicionamento.</b> São instrumentos de <b>rastreio (screening)</b> de uso livre / domínio público, amplamente validados e usados em saúde pública. <b>OMS</b> e <b>Ministério da Saúde</b> recomendam AUDIT/ASSIST na atenção a álcool e outras drogas. Não são testes psicológicos restritos (SATEPSI/CFP) nem substituem a avaliação: o <b>diagnóstico e a conduta são responsabilidade do profissional</b>. Servem para apoiar a decisão clínica e acompanhar a evolução.
+    </div>`;
+  const mb=document.querySelector('.modal-body'); if(mb) mb.innerHTML=body;
+}
+function formPedirEscala(pid,ek){
+  const E=ESCALAS[ek];
+  openModal(`<div class="modal"><div class="modal-head"><h3>Pedir ${esc(E.nome)}</h3><button aria-label="Fechar" title="Fechar" class="icon-btn" onclick="closeModal()">✕</button></div>
+    <div class="modal-body">
+      <div style="font-size:12.5px;color:var(--txs);margin-bottom:10px">${esc(E.sub)} · <b>${esc(pacNome(pid))}</b></div>
+      ${E.assist?`<div class="field"><label>Substância avaliada</label><select id="ped-subs">${E.subs.map(s=>`<option>${esc(s)}</option>`).join('')}</select></div>`:''}
+      <div class="field"><label>Recado para o paciente (opcional)</label><textarea id="ped-obs" rows="3" placeholder="Ex.: responde com calma antes da nossa próxima sessão."></textarea></div>
+    </div>
+    <div class="modal-foot"><button class="btn ghost" onclick="portalEscalas('${pid}')">Voltar</button><button class="btn" onclick="enviarPedidoEscala('${pid}','${ek}')">Enviar ao paciente</button></div>
+  </div>`);
+}
+async function enviarPedidoEscala(pid,ek){
+  const E=ESCALAS[ek]; if(!E)return;
+  if(!_SB||!CLINICA||!CLINICA.id){ toast('Sem conexão agora.',1); return; }
+  const subs=E.assist?(($('#ped-subs')&&$('#ped-subs').value)||''):'';
+  const obs=(($('#ped-obs')&&$('#ped-obs').value)||'').trim();
+  try{
+    const{error}=await _SB.rpc('portal_escala_atribuir',{p_clinica:CLINICA.id,p_pac_local:pid,p_escala:ek,p_subs:subs||null,p_obs:obs||null});
+    if(error)throw error;
+    toast(E.nome+' enviada ao paciente no portal.');
+    portalEscalas(pid);
+  }catch(e){
+    const m=String((e&&e.message)||e||'');
+    if(/ativo/i.test(m)) toast('Libere o portal do paciente primeiro.',1);
+    else toast('Não foi possível enviar: '+m,1);
+  }
+}
 
 /* =============== CAIXA =============== */
 let caixaMes=todayISO().slice(0,7);
@@ -4055,6 +4144,7 @@ function portalSecHTML(p){
         <button class="btn sm ghost" onclick="portalCopiar('${p.id}')">Copiar acesso</button>
         <button class="btn sm ghost" onclick="portalContratos('${p.id}')">Contrato no portal</button>
         <button class="btn sm ghost" onclick="portalMateriais('${p.id}')">Materiais</button>
+        <button class="btn sm ghost" onclick="portalEscalas('${p.id}')">Escalas e questionários</button>
         <button class="btn sm ghost" style="color:var(--er)" onclick="portalDesativar('${p.id}')">Desativar</button>
       </div>
       <div id="pt-pend-${p.id}" style="margin-top:4px"></div>
@@ -4246,8 +4336,9 @@ function portalAlertHTML(){
         </div>`).join('')}</div>
     </div>`;
   }
-  if(!PORTAL_PEND||!PORTAL_PEND.length) return out;
-  const n=PORTAL_PEND.length;
+  const _hid=_pendHide(); const pend=(PORTAL_PEND||[]).filter(x=>!_hid[x.id]);
+  if(!pend.length) return out;
+  const n=pend.length;
   return out+`<div class="card" style="padding:14px 16px;margin-bottom:12px;border:1.5px solid #E6A23C">
     <div style="display:flex;align-items:center;gap:11px;margin-bottom:11px">
       <svg viewBox="0 0 24 24" fill="none" stroke="#D98324" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="width:26px;height:26px;flex:none"><path d="M10.3 3.6 2.4 17a1.9 1.9 0 0 0 1.6 2.9h16a1.9 1.9 0 0 0 1.6-2.9L13.7 3.6a1.9 1.9 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
@@ -4255,14 +4346,18 @@ function portalAlertHTML(){
         <div style="font-weight:800;font-size:15px">Atenção: ${n} pedido${n>1?'s':''} de documento</div>
         <div style="font-size:12.5px;color:var(--txs)">Pacientes pediram documentos pelo portal. Abra para responder e marcar como pronto.</div>
       </div>
+      <button class="btn sm ghost" style="flex:none;align-self:flex-start" title="Esconder este aviso (volta se chegar pedido novo)" onclick="portalPendDispensar()">Dispensar</button>
     </div>
-    <div style="display:flex;flex-direction:column;gap:7px">${PORTAL_PEND.map(x=>`
+    <div style="display:flex;flex-direction:column;gap:7px">${pend.map(x=>`
       <div style="display:flex;align-items:center;gap:8px;background:rgba(230,162,60,.13);border-radius:11px;padding:9px 12px">
         <div style="min-width:0;flex:1"><b>${esc(x.nome||'Paciente')}</b> <span style="color:var(--txs);font-size:12.5px">· ${esc(_PTIPOS[x.tipo]||x.tipo||'Documento')}</span>${x.descricao?`<div style="font-size:12px;color:var(--txs);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.descricao)}</div>`:''}</div>
         ${x.pac_local_id?`<button class="btn sm" style="flex:none" onclick="openPaciente('${x.pac_local_id}')">Abrir</button>`:''}
       </div>`).join('')}</div>
   </div>`;
 }
+
+function _pendHide(){ try{ return JSON.parse(localStorage.getItem('dr_portal_pend_hide')||'{}')||{}; }catch(e){ return {}; } }
+function portalPendDispensar(){ try{ const h=_pendHide(); (PORTAL_PEND||[]).forEach(x=>{ h[x.id]=1; }); localStorage.setItem('dr_portal_pend_hide',JSON.stringify(h)); }catch(e){} try{ toast('Aviso dispensado'); }catch(e){} render(); }
 
 /* -- Agendamento -- */
 function formAgendamento(id,dataDefault,pacDefault){
@@ -5314,7 +5409,7 @@ function upsellPro(titulo,desc){
 let _meuPlano=null;
 let _meuAcesso=null; // {ate, trial, plano} — usado pelo banner de teste grátis
 function meusCaps(){ return PLANO_CAPS[_meuPlano]||PLANO_CAPS.essencial; }
-function preencherPlanos(){ const s=$('#s-plano'); if(s&&!s.children.length) s.innerHTML=PLANOS.map(p=>`<option value="${p.k}"${p.k==='profissional'?' selected':''}>${p.nome} — ${p.preco}</option>`).join(''); }
+function preencherPlanos(){ const s=$('#s-plano'); if(s&&!s.children.length) s.innerHTML=PLANOS.map(p=>`<option value="${p.k}">${p.nome} — ${p.preco}</option>`).join(''); }
 async function enviarComprovante(file){
   if(!file||!_SB||!AUTH) return;
   if(!/^image\//.test(file.type||'')){toast('Envie uma imagem (JPG/PNG).',1);return;}
