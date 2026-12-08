@@ -20,7 +20,7 @@ alter table public.portal_acessos add column if not exists senha_hash text;
 
 -- define/redefine a senha (precisa do código + e-mail) e já devolve o login
 create or replace function public.portal_definir_senha(p_codigo text, p_email text, p_senha text)
-returns jsonb language plpgsql security definer set search_path = public as $$
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
 declare a public.portal_acessos;
 begin
   a := public._portal_acesso(p_codigo, p_email);
@@ -32,7 +32,7 @@ end $$;
 
 -- login por e-mail + senha (devolve o código para as demais operações)
 create or replace function public.portal_login_senha(p_email text, p_senha text)
-returns jsonb language plpgsql security definer set search_path = public as $$
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
 declare a public.portal_acessos;
 begin
   for a in
