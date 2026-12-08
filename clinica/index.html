@@ -2765,6 +2765,25 @@ function escInterpret(av){
 }
 function escMax(esc){const E=ESCALAS[esc];if(E.simnao)return E.itens.length;if(E.peritem)return E.itens.reduce((s,it)=>s+Math.max.apply(null,it.ops.map(o=>o[1])),0);return E.itens.length*Math.max.apply(null,E.ops.map(o=>o[1]));}
 function escColor(esc,score){const max=escMax(esc),r=score/max;return r<0.25?'#2E7D32':r<0.5?'#EA8B0C':r<0.75?'#E8590C':'#C62828';}
+
+// ── Leitura do resultado (significado por faixa + enquadramento clínico) ──
+const ESC_SIG={
+  phq9:{'Mínima':'Poucos ou nenhum sintoma depressivo neste recorte.','Leve':'Sintomas depressivos leves. Em geral, acompanhar e reavaliar ao longo do tempo.','Moderada':'Sintomas depressivos em intensidade moderada. Costuma justificar um plano de cuidado mais ativo e reavaliação próxima.','Moderadamente grave':'Sintomas depressivos moderadamente graves. Atenção clínica mais próxima, com avaliação de risco e de encaminhamentos.','Grave':'Sintomas depressivos graves. Pede avaliação clínica detalhada, atenção ao risco e definição de conduta ou encaminhamento.'},
+  gad7:{'Mínima':'Poucos ou nenhum sintoma de ansiedade neste recorte.','Leve':'Sintomas de ansiedade leves. Acompanhar e reavaliar ao longo do tempo.','Moderada':'Sintomas de ansiedade moderados. Costuma justificar um plano de manejo mais ativo.','Grave':'Sintomas de ansiedade graves. Atenção clínica mais próxima e avaliação de conduta.'},
+  audit:{'Baixo risco':'Padrão de uso de baixo risco neste recorte. Vale reforço de cuidado e orientação.','Uso de risco':'Uso em zona de risco. A OMS sugere orientação e intervenção breve com foco em redução de danos.','Uso nocivo':'Uso nocivo, com danos prováveis. Intervenção breve e acompanhamento mais próximo; avaliar metas de redução com a pessoa.','Provável dependência':'Padrão compatível com provável dependência. Avaliação mais aprofundada e, se a pessoa quiser, articulação com a rede (RAPS, CAPS AD).'},
+  dast10:{'Nenhum problema':'Sem indicativos de problemas ligados ao uso neste recorte.','Baixo':'Nível baixo de problemas relacionados ao uso. Orientação e acompanhamento.','Moderado':'Nível moderado. Costuma justificar intervenção breve e acompanhamento mais próximo.','Substancial':'Nível substancial de problemas. Avaliação mais detalhada e plano de cuidado; considerar articulação com a rede.','Grave':'Nível grave. Avaliação aprofundada e, se a pessoa quiser, articulação com a rede (RAPS, CAPS AD).'}
+};
+const ESC_SIG_ASSIST={'Baixo risco':'Risco baixo para esta substância neste recorte. Reforço de cuidado e orientação.','Risco moderado':'Risco moderado. A OMS sugere intervenção breve com foco em redução de danos.','Alto risco':'Alto risco, uso mais intenso e com mais problemas associados. Avaliação mais aprofundada e, se a pessoa quiser, articulação com a rede.'};
+const ESC_REFLEXAO='Isto é um recorte de um momento e de autorrelato, não um diagnóstico. Vale ler junto com o que tem aparecido nas sessões, com o contexto de vida e com a evolução ao longo do tempo. Como esse resultado conversa com o que vocês vêm trabalhando? A leitura clínica e a conduta são suas.';
+function assistFaixas(subs){ const alc=String(subs||'').toLowerCase().indexOf('lcool')>=0; const lo=alc?10:3; return [[0,lo,'Baixo risco'],[lo+1,26,'Risco moderado'],[27,39,'Alto risco']]; }
+function escSignificado(av){ if(av.escala==='assist') return ESC_SIG_ASSIST[assistRisco(av.subs,av.score)]||''; const m=ESC_SIG[av.escala]; return m?(m[escFaixa(av.escala,av.score)]||''):''; }
+function escFaixasDisplay(av){
+  const ek=av.escala;
+  const faixas = (ek==='assist') ? assistFaixas(av.subs) : ((ESCALAS[ek]&&ESCALAS[ek].faixas)||[]);
+  const atual = (ek==='assist') ? assistRisco(av.subs,av.score) : escFaixa(ek,av.score);
+  return faixas.map(f=>({label:f[2], range:(f[0]===f[1]?(''+f[0]):(f[0]+' a '+f[1])), atual:(f[2]===atual), cor:escColor(ek,f[1])}));
+}
+
 // seção de escalas no prontuário do paciente
 function escalasSecao(pid){
   if(PORTAL_ESC[pid]===undefined){ PORTAL_ESC[pid]=[]; carregarPortalEscalas(pid); }
@@ -2836,11 +2855,18 @@ function verEscala(id){
   if(!av){ for(const k in PORTAL_ESC){ const f=(PORTAL_ESC[k]||[]).find(a=>a.id===id); if(f){av=f;break;} } }
   if(!av)return;const E=ESCALAS[av.escala];
   const itensResp=(av.respostas&&av.respostas.itens)?av.respostas.itens:null;
+  const INT=escInterpret(av), faixas=escFaixasDisplay(av), sig=escSignificado(av);
   openModal(`<div class="modal"><div class="modal-head"><h3>${E?E.nome:av.escala} · ${fmtDate(av.data)}</h3><button aria-label="Fechar" title="Fechar" class="icon-btn" onclick="closeModal()">✕</button></div>
     <div class="modal-body">
-      ${(()=>{const it=escInterpret(av);return `<div style="text-align:center;margin-bottom:14px"><div style="font-size:34px;font-weight:800;color:${it.cor}">${av.score}<span style="font-size:15px;color:var(--txm)">/${escMax(av.escala)}</span></div><div style="font-weight:700;color:${it.cor}">${esc(it.rotulo)}</div></div>`;})()}
-      <p style="font-size:12px;color:var(--txs)">Paciente: <b>${esc(pacNome(av.pacienteId))}</b>${av.subs?' · '+esc(av.subs):''}${av.portal?` · <b style="color:var(--v)">respondida pelo paciente no portal</b>${av.respondida_em?(' em '+fmtDate((av.respondida_em||'').slice(0,10))):''}`:''}</p>
-      ${itensResp?`<div style="margin-top:12px"><b style="font-size:12.5px;color:var(--txs)">Respostas do paciente</b><div style="margin-top:4px">${itensResp.map((x,i)=>`<div style="font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--cin)">${i+1}. ${esc(x.q)} <b style="color:var(--v)">(${x.valor})</b></div>`).join('')}</div></div>`:''}
+      <div style="text-align:center;margin-bottom:6px"><div style="font-size:34px;font-weight:800;color:${INT.cor}">${av.score}<span style="font-size:15px;color:var(--txm)">/${escMax(av.escala)}</span></div><div style="font-weight:700;color:${INT.cor}">${esc(INT.rotulo)}</div></div>
+      <p style="font-size:12px;color:var(--txs);text-align:center;margin:0 0 12px">Paciente: <b>${esc(pacNome(av.pacienteId))}</b>${av.subs?' · '+esc(av.subs):''}${av.portal?` · <b style="color:var(--v)">respondida pelo paciente no portal</b>${av.respondida_em?(' em '+fmtDate((av.respondida_em||'').slice(0,10))):''}`:''}</p>
+      ${faixas.length?`<div style="margin-bottom:12px">${faixas.map(f=>`<div style="display:flex;align-items:center;gap:9px;padding:7px 11px;border-radius:9px;margin-bottom:4px;${f.atual?`background:${f.cor}1f;border:1px solid ${f.cor}66`:''}">
+        <span style="width:9px;height:9px;border-radius:50%;background:${f.cor};flex:none"></span>
+        <span style="font-size:12.5px;${f.atual?'font-weight:800;color:'+f.cor:'color:var(--txs)'}">${esc(f.label)}</span>
+        <span style="flex:1"></span><span style="font-size:11.5px;color:var(--txm)">${f.range}</span></div>`).join('')}</div>`:''}
+      ${sig?`<div style="font-size:13px;line-height:1.55;background:${INT.cor}12;border-left:3px solid ${INT.cor};border-radius:8px;padding:10px 12px;margin-bottom:10px"><b style="font-size:12px;color:var(--txs);display:block;margin-bottom:2px">O que esse resultado sugere</b>${esc(sig)}</div>`:''}
+      <div style="font-size:12.5px;line-height:1.6;color:var(--txs);background:var(--cin);border-radius:9px;padding:10px 12px;margin-bottom:10px">${esc(ESC_REFLEXAO)}</div>
+      ${itensResp?`<div style="margin-top:4px"><b style="font-size:12.5px;color:var(--txs)">Respostas do paciente</b><div style="margin-top:4px">${itensResp.map((x,i)=>`<div style="font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--cin)">${i+1}. ${esc(x.q)} <b style="color:var(--v)">(${x.valor})</b></div>`).join('')}</div></div>`:''}
       ${E&&E.ref?`<div style="font-size:11px;color:var(--txm);background:var(--cin);border-radius:10px;padding:9px 11px;margin-top:10px">${esc(E.ref)}</div>`:''}
     </div>
     <div class="modal-foot">${av.portal?'':`<button class="btn danger ghost" style="margin-right:auto" onclick="delEscala('${id}')">Excluir</button>`}<button class="btn" onclick="closeModal()">Fechar</button></div>
