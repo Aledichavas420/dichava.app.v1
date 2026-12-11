@@ -69,9 +69,25 @@ header p{font-size:15px;opacity:.85;max-width:520px;margin:0 auto}
 .termos a{color:var(--verde2);font-weight:600}
 .foot{text-align:center;font-size:12.5px;color:var(--txm);margin-top:24px;line-height:1.7}
 .foot a{color:var(--verde2)}
+/* promo topo */
+.promo-topo{margin-top:22px;background:linear-gradient(160deg,#1b3a2a,#0c2a19);color:#fff;border-radius:22px;padding:26px 22px;text-align:center}
+.promo-tag{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#9fe0ad}
+.promo-h{font-size:25px;font-weight:800;margin:6px 0 6px;letter-spacing:-.5px}
+.promo-h span{color:#ffd9b0}
+.promo-sub{font-size:13.5px;opacity:.92;max-width:520px;margin:0 auto 18px;line-height:1.5}
+.promo-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px;margin:0 auto}
+.promo-btn{display:flex;flex-direction:column;gap:2px;background:#fff;color:var(--tx);border-radius:14px;padding:15px 14px;text-decoration:none;border:2px solid transparent;transition:.15s}
+.promo-btn:hover{transform:translateY(-2px)}
+.promo-btn.best{border-color:var(--ouro)}
+.pb-n{font-size:15px;font-weight:800;color:var(--verde)}
+.pb-p{font-size:18px;font-weight:800;letter-spacing:-.3px}
+.pb-d{font-size:12px;color:var(--txm)}
+.promo-note{font-size:12px;opacity:.85;margin-top:14px}
+.promo-note a{color:#9fe0ad;font-weight:600}
 @media(max-width:720px){
   .planos{grid-template-columns:1fr}
   .metodos{grid-template-columns:1fr}
+  .promo-btns{grid-template-columns:1fr}
   h1{font-size:23px}
 }
 </style>
@@ -85,6 +101,26 @@ header p{font-size:15px;opacity:.85;max-width:520px;margin:0 auto}
 </header>
 
 <div class="wrap">
+
+  <!-- PROMO VIRADA DE ANO (primeiro mês 50%) -->
+  <div class="promo-topo">
+    <div class="promo-tag">Condição de virada de ano</div>
+    <div class="promo-h"><span>50% no primeiro mês</span></div>
+    <p class="promo-sub">Comece agora pagando metade no primeiro mês. Depois, segue no valor normal do plano. Disponível no Essencial e no Profissional, até 31 de janeiro.</p>
+    <div class="promo-btns">
+      <a class="promo-btn" href="https://pag.ae/82r4mcyNP" target="_blank" rel="noopener">
+        <span class="pb-n">Essencial</span>
+        <span class="pb-p">1º mês R$ 39,95</span>
+        <span class="pb-d">depois R$ 79,90/mês</span>
+      </a>
+      <a class="promo-btn best" href="https://pag.ae/82r4mBrM1" target="_blank" rel="noopener">
+        <span class="pb-n">Profissional</span>
+        <span class="pb-p">1º mês R$ 89,95</span>
+        <span class="pb-d">depois R$ 179,90/mês</span>
+      </a>
+    </div>
+    <p class="promo-note">Ao continuar, você concorda com os <a href="/landing/assinatura.html" target="_blank">Termos da Assinatura</a>. Os planos no valor normal estão logo abaixo.</p>
+  </div>
 
   <!-- CICLO -->
   <div class="sec">
