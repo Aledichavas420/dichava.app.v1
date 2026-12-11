@@ -540,6 +540,48 @@ body.has-demo-banner{padding-bottom:64px}
 .curso-bd .sub{font-size:12.5px;color:var(--txm);margin-top:3px;line-height:1.45}
 .curso-prog{height:6px;background:var(--cin);border-radius:6px;margin-top:12px;overflow:hidden}
 .curso-prog i{display:block;height:100%;background:var(--v);border-radius:6px;transition:.3s}
+/* ===== GUIA interativo do app (dentro de Cursos) ===== */
+.guia-wrap{margin-bottom:8px}
+.guia-hero{background:linear-gradient(135deg,#2FA35F,#0E7490);color:#fff;border-radius:var(--rlg);padding:18px;display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.guia-hero-ic{width:46px;height:46px;flex:none;border-radius:13px;background:rgba(255,255,255,.18);display:grid;place-items:center}
+.guia-hero-ic svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.guia-hero-t{font-size:16px;font-weight:800}
+.guia-hero-s{font-size:12.5px;opacity:.93;margin-top:2px;line-height:1.45}
+.guia-sec-h{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--txm);margin:18px 2px 11px}
+.guia-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+.guia-tile{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;transition:transform .14s,border-color .14s,box-shadow .14s;box-shadow:var(--sh);display:flex;flex-direction:column;gap:9px;font-family:inherit}
+.guia-tile:hover{transform:translateY(-2px);border-color:var(--v);box-shadow:0 8px 22px rgba(0,0,0,.09)}
+.guia-tile-ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center}
+.guia-tile-ic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.guia-tile-n{font-size:13.5px;font-weight:800;color:var(--tx)}
+.guia-tile-s{font-size:11.5px;color:var(--txm);line-height:1.4}
+.guia-badge{position:absolute;top:9px;right:9px;font-size:9px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;padding:2px 7px;border-radius:999px}
+.guia-badge.novo{background:#e7f7ec;color:#1d8a46}
+.guia-badge.upd{background:#fdf0d9;color:#c98a1a}
+.guia-dh{display:flex;gap:13px;align-items:center;margin-bottom:12px}
+.guia-dh-ic{width:52px;height:52px;flex:none;border-radius:14px;display:grid;place-items:center}
+.guia-dh-ic svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.guia-dh-t{font-size:17px;font-weight:800;color:var(--tx)}
+.guia-dh-s{font-size:12.5px;color:var(--txm);margin-top:2px}
+.guia-blk{margin-top:15px}
+.guia-blk-h{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--v);margin-bottom:8px}
+.guia-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.guia-steps li{display:flex;gap:10px;font-size:13px;color:var(--txs);line-height:1.45}
+.guia-steps li .gn{flex:none;width:20px;height:20px;border-radius:50%;background:var(--vf);color:var(--v);font-size:11.5px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.guia-dicas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.guia-dicas li{display:flex;gap:9px;font-size:12.5px;color:var(--txs);line-height:1.45}
+.guia-dicas li::before{content:'';flex:none;width:6px;height:6px;border-radius:50%;background:var(--v);margin-top:6px}
+.guia-news{display:flex;flex-direction:column;gap:10px}
+.guia-news-item{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+.guia-news-dot{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--vf);color:var(--v)}
+.guia-news-dot svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.guia-news-t{font-size:13.5px;font-weight:800;color:var(--tx);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.guia-news-d{font-size:12.5px;color:var(--txs);line-height:1.5;margin-top:3px}
+.guia-news-date{font-size:11px;color:var(--txm);font-weight:700;margin-top:5px}
+.guia-tag{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;padding:2px 7px;border-radius:999px}
+.guia-tag.novo{background:#e7f7ec;color:#1d8a46}
+.guia-tag.upd{background:#fdf0d9;color:#c98a1a}
+.guia-news-empty{text-align:center;font-size:12.5px;color:var(--txm);padding:16px;border:1px dashed var(--line);border-radius:14px;line-height:1.5}
 .aula-row{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;cursor:pointer;background:var(--card)}
 .aula-row:hover{border-color:var(--vc)}
 .aula-check{width:24px;height:24px;border-radius:50%;border:2px solid var(--cinm);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;font-weight:700}
@@ -1842,6 +1884,129 @@ function abrirLivro(si,li){
     </div></div>`);
 }
 
+// ----- GUIA interativo do app: cada ferramenta esmiuçada (toque pra explorar) -----
+const GUIA_TOOLS=[
+  {id:'agenda', nome:'Agenda', cor:'linear-gradient(135deg,#3E7BF0,#6FC3FF)', ic:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',
+   resumo:'Seus horários, sessões e recorrências.',
+   oque:'É onde você organiza seus atendimentos em dia, semana e mês, cria sessões avulsas ou recorrentes e acompanha quem já confirmou presença.',
+   passos:['Toque num horário vago pra abrir uma nova sessão.','Escolha o paciente, a duração e marque se repete toda semana.','Acompanhe pelos status e cores: agendada, confirmada e realizada.'],
+   dicas:['Sessões recorrentes poupam tempo com pacientes fixos.','A lista de espera ajuda a preencher encaixes de última hora.']},
+  {id:'pacientes', nome:'Pacientes', cor:'linear-gradient(135deg,#4CAF5A,#00897B)', ic:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/>',
+   resumo:'Cadastro e histórico de quem você atende.',
+   oque:'Reúne os dados de cada paciente, o histórico de sessões, contatos e o que você precisa ter à mão antes de atender.',
+   passos:['Toque em Novo paciente e preencha o básico (nome e contato).','Abra a ficha pra ver histórico, sessões e documentos ligados.','Atualize as informações sempre que algo importante mudar.'],
+   dicas:['Dá pra importar seus pacientes de uma planilha na primeira vez.','Cadastros completos deixam recibos e contratos prontos em segundos.']},
+  {id:'prontuarios', nome:'Prontuários', cor:'linear-gradient(135deg,#8E5BF0,#C77DFF)', ic:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/>',
+   resumo:'Evoluções e registros clínicos.',
+   oque:'O lugar seguro pra registrar a evolução de cada sessão. O assistente de IA ajuda a organizar o texto, sem substituir sua escuta nem sua decisão clínica.',
+   passos:['Abra o paciente e toque em Nova evolução.','Escreva a sessão do seu jeito, livre.','Se quiser, use a IA pra organizar a redação da evolução.'],
+   dicas:['O histórico fica em ordem de data, fácil de revisar antes da sessão.','A IA é apoio: você sempre revisa e assina o que fica registrado.']},
+  {id:'caixa', nome:'Caixa', cor:'linear-gradient(135deg,#16A34A,#0E7490)', ic:'<path d="M3 7h18v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 7l2-3h14l2 3M15 13h2"/>',
+   resumo:'O financeiro da sua clínica.',
+   oque:'Controla o que entra e sai no mês: recebimentos de sessões, despesas e saldo, pra você enxergar a saúde financeira do consultório.',
+   passos:['Registre o pagamento direto a partir da sessão realizada.','Lance despesas pra ver o resultado real do mês.','Acompanhe o total recebido e o previsto.'],
+   dicas:['Marcar o pagamento na hora evita esquecer depois.','O caixa alimenta os relatórios de faturamento e ticket médio.']},
+  {id:'projecao', nome:'Projeção', cor:'linear-gradient(135deg,#EA8C00,#F6B445)', ic:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+   resumo:'Metas e planejamento do mês.',
+   oque:'Ajuda a definir uma meta de faturamento e acompanhar o quanto você já caminhou, pra planejar agenda e captação com clareza.',
+   passos:['Defina a meta do mês.','Acompanhe a barra de progresso conforme as sessões acontecem.','Ajuste a meta quando o momento mudar, sem cobrança.'],
+   dicas:['Metas realistas motivam mais do que metas grandes demais.','Use a projeção pra decidir quando abrir novos horários.']},
+  {id:'documentos', nome:'Documentos', cor:'linear-gradient(135deg,#0E7490,#22B8CF)', ic:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><circle cx="12" cy="15" r="2.4"/>',
+   resumo:'Recibos, declarações, pareceres e relatórios.',
+   oque:'Gera documentos profissionais a partir dos dados do paciente: recibos, declarações de comparecimento, pareceres e relatórios técnicos com modelos por especialidade.',
+   passos:['Escolha o tipo de documento e o paciente.','Revise o conteúdo preenchido automaticamente.','Baixe ou compartilhe com o paciente.'],
+   dicas:['Recibos saem prontos a partir dos pagamentos do caixa.','Os modelos de parecer poupam tempo e mantêm o padrão.']},
+  {id:'contratos', nome:'Contratos', cor:'linear-gradient(135deg,#5C6BC0,#8E99F3)', ic:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 14l2 2 4-4"/>',
+   resumo:'Contrato terapêutico e aceite do paciente.',
+   oque:'Monta o contrato terapêutico e permite o aceite do paciente, deixando o combinado registrado de forma clara pros dois lados.',
+   passos:['Escolha o modelo de contrato e ajuste as cláusulas.','Envie pro paciente aceitar.','Guarde o aceite registrado na ficha dele.'],
+   dicas:['Um contrato claro previne mal-entendidos sobre faltas e valores.','O aceite fica datado e acessível quando você precisar.']},
+  {id:'mensagens', nome:'Mensagens', cor:'linear-gradient(135deg,#2FA35F,#5CE3CF)', ic:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+   resumo:'Conversas com seus pacientes.',
+   oque:'Centraliza a comunicação com quem você atende, pra combinar sessões e enviar lembretes sem misturar com o seu pessoal.',
+   passos:['Abra a conversa com o paciente.','Envie lembretes ou avisos quando precisar.','Acompanhe o que já foi respondido.'],
+   dicas:['Lembretes reduzem faltas sem você precisar lembrar na mão.','Manter o combinado por aqui deixa tudo registrado.']},
+  {id:'escalas', nome:'Escalas', cor:'linear-gradient(135deg,#8E5BF0,#C77DFF)', ic:'<path d="M9 11H3v10h6zM15 3H9v18h6zM21 7h-6v14h6z"/>', badge:'novo',
+   resumo:'AUDIT, PHQ-9, GAD-7, DAST-10 e ASSIST.',
+   oque:'Você libera escalas validadas pro paciente responder pelo Portal, e o resultado volta pro prontuário com a interpretação por faixa, pra apoiar a leitura clínica.',
+   passos:['Na área do Portal, escolha a escala e o paciente.','O paciente responde pelo app, no tempo dele.','Veja o resultado, a faixa e a reflexão clínica no prontuário.'],
+   dicas:['Use as escalas como recorte, em conversa com o que aparece na sessão.','O guia explica pra que serve e quando aplicar cada uma.']},
+  {id:'portal', nome:'Portal do paciente', cor:'linear-gradient(135deg,#3E7BF0,#6FC3FF)', ic:'<rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M10 18h4"/>',
+   resumo:'Libere o app pra quem você atende.',
+   oque:'É a ponte com o app do paciente: você libera o acesso, acompanha o que a pessoa compartilha e mantém o cuidado vivo entre as sessões.',
+   passos:['Libere o acesso do paciente pelo Portal.','A pessoa usa o app e, se quiser, compartilha registros com você.','Acompanhe o que ela compartilhou e as escalas respondidas.'],
+   dicas:['O app do paciente é gratuito, isso facilita a indicação.','O que a pessoa compartilha enriquece o acompanhamento.']},
+  {id:'perfil', nome:'Meu perfil', cor:'linear-gradient(135deg,#D4557A,#F59EB5)', ic:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+   resumo:'Como você aparece no diretório do app.',
+   oque:'Controla sua vitrine na rede: foto, especialidades, cidade, modalidade e contato. É assim que pessoas que procuram redução de danos te encontram.',
+   passos:['Preencha bio, especialidades e formas de atendimento.','Adicione uma foto que transmita acolhimento.','Revise como seu card aparece no diretório.'],
+   dicas:['Perfis completos aparecem melhor e passam mais confiança.','A presença no diretório vale a partir do plano Profissional.']},
+  {id:'equipe', nome:'Equipe', cor:'linear-gradient(135deg,#00897B,#4CAF5A)', ic:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+   resumo:'Profissionais da sua clínica.',
+   oque:'No plano Clínica, reúne vários profissionais numa conta só, com painel compartilhado de agenda, caixa e pacientes da equipe.',
+   passos:['Convide os profissionais da clínica.','Defina o que cada um acessa.','Acompanhe a agenda e o caixa da equipe num lugar só.'],
+   dicas:['Ideal pra clínicas e coletivos com mais de um profissional.','Cada profissional mantém seus prontuários, com visão de equipe no gestor.']},
+  {id:'divulgacao', nome:'Divulgação', cor:'linear-gradient(135deg,#EA8C00,#FF6F61)', ic:'<path d="M3 11v2a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 8a5 5 0 0 1 0 8"/>',
+   resumo:'Materiais pra indicar o app.',
+   oque:'Traz materiais prontos pra você indicar o dichava pros seus pacientes e divulgar seu trabalho com redução de danos.',
+   passos:['Escolha o material que combina com seu canal.','Personalize com seu nome quando possível.','Compartilhe com pacientes ou nas suas redes.'],
+   dicas:['Indicar o app ao paciente fortalece o cuidado entre sessões.','Conteúdo pronto economiza seu tempo de comunicação.']},
+  {id:'rede', nome:'Rede dichava', cor:'linear-gradient(135deg,#2FA35F,#0E7490)', ic:'<path d="M22 9 12 5 2 9l10 4 10-4z"/><path d="M6 11v5c0 1 2.7 2.4 6 2.4s6-1.4 6-2.4v-5"/>',
+   resumo:'Encontros, cursos e biblioteca.',
+   oque:'Seu espaço de pertencimento: encontros e intervisão com a rede, cursos pra fazer no seu tempo e uma biblioteca de leituras sobre o cuidado.',
+   passos:['Veja o mural e confirme interesse nos encontros.','Faça os cursos direto no painel, com progresso salvo.','Explore a biblioteca de sugestões de leitura.'],
+   dicas:['A intervisão ajuda a não carregar os casos difíceis sozinho.','Os cursos rendem certificado ao concluir.']},
+  {id:'backup', nome:'Backup e dados', cor:'linear-gradient(135deg,#546E7A,#90A4AE)', ic:'<path d="M18 10a4 4 0 0 0-7.7-1.3A3.5 3.5 0 1 0 6 15h11a3 3 0 0 0 1-5z"/><path d="M12 11v5m-2-2 2 2 2-2"/>',
+   resumo:'Seus dados seguros e portáteis.',
+   oque:'Garante que seus dados são seus: dá pra exportar, importar e manter backup, com segurança e seguindo a LGPD.',
+   passos:['Exporte seus dados quando quiser uma cópia.','Importe pacientes de uma planilha na primeira vez.','Mantenha um backup recente por segurança.'],
+   dicas:['Seus dados nunca ficam presos: você leva quando quiser.','Um backup periódico é um bom hábito.']},
+  {id:'config', nome:'Personalização', cor:'linear-gradient(135deg,#6B7280,#9CA3AF)', ic:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.65 1.65 0 0 0 14 21a2 2 0 0 1-4 0 1.65 1.65 0 0 0-2.9-1.17l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3 10a2 2 0 0 1 0-4 1.65 1.65 0 0 0 1.17-2.9l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3a2 2 0 0 1 4 0 1.65 1.65 0 0 0 2.9 1.17l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 21 14z"/>',
+   resumo:'Ajuste o painel do seu jeito.',
+   oque:'Nas configurações você ajusta preferências do painel, a identidade visual dos documentos e os detalhes que deixam o sistema com a sua cara.',
+   passos:['Abra Configurações no menu.','Ajuste preferências e dados da clínica.','Personalize a aparência dos seus documentos.'],
+   dicas:['Documentos com a sua identidade passam mais profissionalismo.','Revise seus dados de contato de tempos em tempos.']},
+];
+// Novidades e atualizações. Pra adicionar, basta colocar um item novo no topo desta lista.
+const GUIA_NEWS=[
+  {data:'Dezembro de 2026', tag:'novo', titulo:'Guia interativo do app', desc:'Este guia que você está usando: toque em cada ferramenta pra ver, no detalhe, o que ela faz e como usar no dia a dia.'},
+  {data:'Dezembro de 2026', tag:'novo', titulo:'Escalas no Portal do Paciente', desc:'Libere AUDIT, PHQ-9, GAD-7, DAST-10 e ASSIST pro paciente responder pelo app. O resultado volta pro prontuário com a faixa e uma reflexão clínica.'},
+  {data:'Dezembro de 2026', tag:'upd', titulo:'Resultado de escala mais completo', desc:'Cada resultado agora mostra o que a faixa sugere e ganchos pra conversar com o que vem aparecendo em sessão, sempre como um recorte.'},
+];
+function guiaVer(id){
+  const t=GUIA_TOOLS.find(x=>x.id===id); if(!t)return;
+  const passos=(t.passos||[]).map((p,i)=>`<li><span class="gn">${i+1}</span><span>${esc(p)}</span></li>`).join('');
+  const dicas=(t.dicas||[]).map(d=>`<li>${esc(d)}</li>`).join('');
+  openModal(`<div class="modal" style="max-width:480px"><div class="modal-head"><h3>Guia da ferramenta</h3><button aria-label="Fechar" title="Fechar" class="icon-btn" onclick="closeModal()">✕</button></div>
+    <div class="modal-body">
+      <div class="guia-dh"><span class="guia-dh-ic" style="background:${t.cor}"><svg viewBox="0 0 24 24">${t.ic}</svg></span>
+        <div><div class="guia-dh-t">${esc(t.nome)}</div><div class="guia-dh-s">${esc(t.resumo)}</div></div></div>
+      <p style="font-size:13.5px;color:var(--txs);line-height:1.6;margin:0">${esc(t.oque)}</p>
+      ${passos?`<div class="guia-blk"><div class="guia-blk-h">Como usar</div><ul class="guia-steps">${passos}</ul></div>`:''}
+      ${dicas?`<div class="guia-blk"><div class="guia-blk-h">Dicas</div><ul class="guia-dicas">${dicas}</ul></div>`:''}
+    </div></div>`);
+}
+function guiaBloco(){
+  const tiles=GUIA_TOOLS.map(t=>`<button class="guia-tile" onclick="guiaVer('${t.id}')">
+    ${t.badge?`<span class="guia-badge ${t.badge==='novo'?'novo':'upd'}">${t.badge==='novo'?'novo':'atualizado'}</span>`:''}
+    <span class="guia-tile-ic" style="background:${t.cor}"><svg viewBox="0 0 24 24">${t.ic}</svg></span>
+    <span class="guia-tile-n">${esc(t.nome)}</span>
+    <span class="guia-tile-s">${esc(t.resumo)}</span></button>`).join('');
+  const icNovo='<path d="M12 5v14M5 12h14"/>', icUpd='<path d="M20 6 9 17l-5-5"/>';
+  const news=GUIA_NEWS.length?GUIA_NEWS.map(n=>`<div class="guia-news-item">
+      <span class="guia-news-dot"><svg viewBox="0 0 24 24">${n.tag==='novo'?icNovo:icUpd}</svg></span>
+      <div><div class="guia-news-t">${esc(n.titulo)}<span class="guia-tag ${n.tag==='novo'?'novo':'upd'}">${n.tag==='novo'?'novo':'melhoria'}</span></div>
+        <div class="guia-news-d">${esc(n.desc)}</div>
+        <div class="guia-news-date">${esc(n.data)}</div></div></div>`).join('')
+    :`<div class="guia-news-empty">Toda vez que uma ferramenta nova chega ou algo melhora, aparece aqui.</div>`;
+  return `<div class="guia-wrap">
+    <div class="guia-hero"><span class="guia-hero-ic"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span>
+      <div><div class="guia-hero-t">Guia do app</div><div class="guia-hero-s">Toque em cada ferramenta pra ver, no detalhe, o que ela faz e como usar. No seu tempo.</div></div></div>
+    <div class="guia-grid">${tiles}</div>
+    <div class="guia-sec-h">Novidades e atualizações</div>
+    <div class="guia-news">${news}</div>
+  </div>`;
+}
 function listaCursos(){
   const intro=`<div class="card" style="padding:16px;margin-bottom:16px;background:var(--vf)"><p style="margin:0;font-size:13.5px;color:var(--txs);line-height:1.55">Cursos rápidos pra fazer no seu tempo, direto aqui no painel. Seu progresso fica salvo neste aparelho.</p></div>`;
   const cards=CURSOS.map(c=>{ const p=cursoTotais(c); return `<div class="curso-card" onclick="abrirCurso('${c.id}')">
@@ -1851,7 +2016,9 @@ function listaCursos(){
       <div class="curso-prog"><i style="width:${p.pct}%"></i></div>
       <div style="font-size:11.5px;color:var(--txs);margin-top:6px">${p.done}/${p.tot} concluídas</div>
     </div></div>`; }).join('');
-  return intro+`<div class="curso-grid">${cards}</div>`;
+  return guiaBloco()
+    +`<div class="guia-sec-h" style="margin-top:24px">Cursos</div>`
+    +intro+`<div class="curso-grid">${cards}</div>`;
 }
 function abrirCurso(id){ _cursoAtual=id; _aulaAtual=null; render(); window.scrollTo(0,0); }
 function voltarRede(){ _cursoAtual=null; _aulaAtual=null; _redeView='cursos'; render(); window.scrollTo(0,0); }
