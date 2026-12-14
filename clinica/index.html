@@ -541,7 +541,9 @@ body.has-demo-banner{padding-bottom:64px}
 .curso-prog{height:6px;background:var(--cin);border-radius:6px;margin-top:12px;overflow:hidden}
 .curso-prog i{display:block;height:100%;background:var(--v);border-radius:6px;transition:.3s}
 /* ===== GUIA interativo do app (dentro de Cursos) ===== */
-.guia-wrap{margin-bottom:8px}
+.guia-wrap{margin-bottom:8px;max-width:840px;margin-left:auto;margin-right:auto}
+.guia-cat-h{font-size:13px;font-weight:800;color:var(--tx);margin:20px 2px 10px}
+.guia-cat-h:first-of-type{margin-top:6px}
 .guia-hero{background:linear-gradient(135deg,#2FA35F,#0E7490);color:#fff;border-radius:var(--rlg);padding:18px;display:flex;gap:14px;align-items:center;margin-bottom:16px}
 .guia-hero-ic{width:46px;height:46px;flex:none;border-radius:13px;background:rgba(255,255,255,.18);display:grid;place-items:center}
 .guia-hero-ic svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -582,6 +584,25 @@ body.has-demo-banner{padding-bottom:64px}
 .guia-tag.novo{background:#e7f7ec;color:#1d8a46}
 .guia-tag.upd{background:#fdf0d9;color:#c98a1a}
 .guia-news-empty{text-align:center;font-size:12.5px;color:var(--txm);padding:16px;border:1px dashed var(--line);border-radius:14px;line-height:1.5}
+/* tela de detalhe da ferramenta (nova tela, com print) */
+.gd-wrap{max-width:720px;margin:0 auto}
+.gd-head{display:flex;gap:13px;align-items:center;margin-bottom:14px}
+.gd-ic{width:52px;height:52px;flex:none;border-radius:14px;display:grid;place-items:center}
+.gd-ic svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.gd-t{font-size:19px;font-weight:800;color:var(--tx);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gd-s{font-size:13px;color:var(--txm);margin-top:2px}
+.gd-shot{border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08);background:var(--card)}
+.gd-shot-bar{display:flex;gap:7px;align-items:center;padding:11px 14px;background:var(--cin);border-bottom:1px solid var(--line)}
+.gd-shot-bar span{width:11px;height:11px;border-radius:50%;background:#cfd8cf}
+.gd-shot-img{max-height:440px;overflow:hidden;background:var(--cin)}
+.gd-shot-img img{width:100%;display:block}
+.gd-hero{height:190px;border-radius:16px;display:grid;place-items:center}
+.gd-hero svg{width:66px;height:66px;stroke:#fff;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.96}
+.gd-oque{font-size:14px;color:var(--txs);line-height:1.6;margin:18px 0 0}
+.gd-nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+.gd-nav span{flex:1}
+.gd-navb{background:var(--cin);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:12.5px;font-weight:700;color:var(--txs);font-family:inherit;cursor:pointer;max-width:49%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:.14s}
+.gd-navb:hover{border-color:var(--v);color:var(--v)}
 .aula-row{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;cursor:pointer;background:var(--card)}
 .aula-row:hover{border-color:var(--vc)}
 .aula-check{width:24px;height:24px;border-radius:50%;border:2px solid var(--cinm);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;font-weight:700}
@@ -1122,6 +1143,8 @@ function copiarModelo(k){ const t=_DIVUL[k]; if(!t){ toast('Nada pra copiar',1);
    ============================================================ */
 let _redeTab='biblioteca';
 let _redeView='home';
+let _guiaTool=null;
+const CURSOS_ATIVOS=false; /* cursos ainda não ativos: escondidos do menu da Rede */
 let _cursoAtual=null, _aulaAtual=null;
 
 // ----- BIBLIOTECA: estante de sugestões de leitura (livros reais, por tema) -----
@@ -1702,11 +1725,12 @@ function muralProx(m){ let hoje; try{hoje=todayISO();}catch(e){hoje='';} const d
 
 function viewRede(){
   if(_cursoAtual){ const c=CURSOS.find(x=>x.id===_cursoAtual); if(c) return _aulaAtual? viewAula(c) : viewCursoDetalhe(c); _cursoAtual=null; }
+  if(_redeView==='guia') return _guiaTool? guiaDetalhe(_guiaTool) : guiaExplorer();
   if(_redeView==='biblioteca') return `<button class="btn ghost sm" style="margin-bottom:8px" onclick="irRede('home')">‹ Rede</button>`+listaBiblioteca();
-  if(_redeView==='cursos') return `<button class="btn ghost sm" style="margin-bottom:8px" onclick="irRede('home')">‹ Rede</button>`+listaCursos();
+  if(_redeView==='cursos' && CURSOS_ATIVOS) return `<button class="btn ghost sm" style="margin-bottom:8px" onclick="irRede('home')">‹ Rede</button>`+listaCursos();
   return redeHome();
 }
-function irRede(v){ _redeView=v; _cursoAtual=null; _aulaAtual=null; _bibTema=-1; render(); window.scrollTo(0,0); }
+function irRede(v){ _redeView=v; _cursoAtual=null; _aulaAtual=null; _bibTema=-1; _guiaTool=null; render(); window.scrollTo(0,0); }
 function _pad2(n){ return String(n).padStart(2,'0'); }
 function gcalUrl(i, area){
   const dur = area==='eventos'?120:90;
@@ -1784,8 +1808,10 @@ function redeHome(){
       <span class="mural-ic" style="background:${m.tint}">${redeIco(m.ic)}</span>
       <span class="mural-body"><span class="mural-t">${esc(m.t)}</span><span class="mural-d">${esc(m.d)}</span></span>
       ${badge}</button>`; }).join('');
-  const acessos=`<div class="rede-acessos">
-      <button class="acesso-card" onclick="irRede('cursos')"><span class="acesso-ic">${redeIco('cursos')}</span><span class="acesso-t">Cursos</span><span class="acesso-s">${CURSOS.length} curso${CURSOS.length>1?'s':''}</span></button>
+  const guiaIco=cicUniq(`<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="cic-guia" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5CE3CF"/><stop offset="1" stop-color="#2FA35F"/></linearGradient></defs><path d="M12 3 3 7.5l9 4.5 9-4.5z" fill="url(#cic-guia)"/><path d="M3 16.5 12 21l9-4.5M3 12 12 16.5 21 12" fill="none" stroke="url(#cic-guia)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
+  const guiaCard=`<button class="acesso-card" onclick="irRede('guia')"><span class="acesso-ic">${guiaIco}</span><span class="acesso-t">Guia do app</span><span class="acesso-s">${GUIA_TOOLS.length} ferramentas</span></button>`;
+  const cursosCard=CURSOS_ATIVOS?`<button class="acesso-card" onclick="irRede('cursos')"><span class="acesso-ic">${redeIco('cursos')}</span><span class="acesso-t">Cursos</span><span class="acesso-s">${CURSOS.length} curso${CURSOS.length>1?'s':''}</span></button>`:'';
+  const acessos=`<div class="rede-acessos">${guiaCard}${cursosCard}
       <button class="acesso-card" onclick="irRede('biblioteca')"><span class="acesso-ic">${redeIco('biblio')}</span><span class="acesso-t">Biblioteca</span><span class="acesso-s">${totL} livros</span></button>
     </div>`;
   return `<div class="rede-hero">
@@ -1799,13 +1825,13 @@ function redeHome(){
       <div class="rede-hero-tags">
         <span class="rede-hero-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Encontros</span>
         <span class="rede-hero-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4a2 2 0 0 1 2-2h12v18H7a2 2 0 0 0-2 2z"/><path d="M5 20a2 2 0 0 1 2-2h12"/></svg>Biblioteca</span>
-        <span class="rede-hero-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 5 2 9l10 4 10-4z"/><path d="M6 11v5c0 1 2.7 2.4 6 2.4s6-1.4 6-2.4v-5"/></svg>Cursos</span>
+        <span class="rede-hero-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5l9 4.5 9-4.5z"/><path d="M3 16.5 12 21l9-4.5M3 12 12 16.5 21 12"/></svg>Guia do app</span>
       </div></div>
     ${destaque}
     ${vcard}
     <div class="rede-sec-h">Mural</div>
     <div class="mural">${mural}</div>
-    <div class="rede-sec-h">Formação e leitura</div>
+    <div class="rede-sec-h">Explore o painel</div>
     ${acessos}`;
 }
 let _muralArea=null, _muralItens=[];
@@ -1973,25 +1999,28 @@ const GUIA_NEWS=[
   {data:'Dezembro de 2026', tag:'novo', titulo:'Escalas no Portal do Paciente', desc:'Libere AUDIT, PHQ-9, GAD-7, DAST-10 e ASSIST pro paciente responder pelo app. O resultado volta pro prontuário com a faixa e uma reflexão clínica.'},
   {data:'Dezembro de 2026', tag:'upd', titulo:'Resultado de escala mais completo', desc:'Cada resultado agora mostra o que a faixa sugere e ganchos pra conversar com o que vem aparecendo em sessão, sempre como um recorte.'},
 ];
-function guiaVer(id){
-  const t=GUIA_TOOLS.find(x=>x.id===id); if(!t)return;
-  const passos=(t.passos||[]).map((p,i)=>`<li><span class="gn">${i+1}</span><span>${esc(p)}</span></li>`).join('');
-  const dicas=(t.dicas||[]).map(d=>`<li>${esc(d)}</li>`).join('');
-  openModal(`<div class="modal" style="max-width:480px"><div class="modal-head"><h3>Guia da ferramenta</h3><button aria-label="Fechar" title="Fechar" class="icon-btn" onclick="closeModal()">✕</button></div>
-    <div class="modal-body">
-      <div class="guia-dh"><span class="guia-dh-ic" style="background:${t.cor}"><svg viewBox="0 0 24 24">${t.ic}</svg></span>
-        <div><div class="guia-dh-t">${esc(t.nome)}</div><div class="guia-dh-s">${esc(t.resumo)}</div></div></div>
-      <p style="font-size:13.5px;color:var(--txs);line-height:1.6;margin:0">${esc(t.oque)}</p>
-      ${passos?`<div class="guia-blk"><div class="guia-blk-h">Como usar</div><ul class="guia-steps">${passos}</ul></div>`:''}
-      ${dicas?`<div class="guia-blk"><div class="guia-blk-h">Dicas</div><ul class="guia-dicas">${dicas}</ul></div>`:''}
-    </div></div>`);
-}
-function guiaBloco(){
-  const tiles=GUIA_TOOLS.map(t=>`<button class="guia-tile" onclick="guiaVer('${t.id}')">
+// categorias do guia (organiza a grade)
+const GUIA_CATS=[
+  {t:'Atendimento', ids:['agenda','pacientes','prontuarios','escalas']},
+  {t:'Financeiro', ids:['caixa','projecao']},
+  {t:'Documentos', ids:['documentos','contratos']},
+  {t:'Paciente e comunicação', ids:['portal','mensagens']},
+  {t:'Sua presença na rede', ids:['perfil','divulgacao','rede']},
+  {t:'Conta e dados', ids:['equipe','backup','config']},
+];
+// ferramentas que já têm print real (demo). As demais mostram um visual com o ícone.
+const GUIA_PRINTS={agenda:'agenda',pacientes:'guia-pacientes',prontuarios:'guia-prontuarios',caixa:'caixa',projecao:'projecao',documentos:'documentos',divulgacao:'divulgacao',config:'config',rede:'rede'};
+function _guiaTile(t){ return `<button class="guia-tile" onclick="irGuia('${t.id}')">
     ${t.badge?`<span class="guia-badge ${t.badge==='novo'?'novo':'upd'}">${t.badge==='novo'?'novo':'atualizado'}</span>`:''}
     <span class="guia-tile-ic" style="background:${t.cor}"><svg viewBox="0 0 24 24">${t.ic}</svg></span>
     <span class="guia-tile-n">${esc(t.nome)}</span>
-    <span class="guia-tile-s">${esc(t.resumo)}</span></button>`).join('');
+    <span class="guia-tile-s">${esc(t.resumo)}</span></button>`; }
+function guiaExplorer(){
+  const cats=GUIA_CATS.map(c=>{
+    const tiles=c.ids.map(id=>GUIA_TOOLS.find(x=>x.id===id)).filter(Boolean).map(_guiaTile).join('');
+    if(!tiles) return '';
+    return `<div class="guia-cat-h">${esc(c.t)}</div><div class="guia-grid">${tiles}</div>`;
+  }).join('');
   const icNovo='<path d="M12 5v14M5 12h14"/>', icUpd='<path d="M20 6 9 17l-5-5"/>';
   const news=GUIA_NEWS.length?GUIA_NEWS.map(n=>`<div class="guia-news-item">
       <span class="guia-news-dot"><svg viewBox="0 0 24 24">${n.tag==='novo'?icNovo:icUpd}</svg></span>
@@ -1999,14 +2028,41 @@ function guiaBloco(){
         <div class="guia-news-d">${esc(n.desc)}</div>
         <div class="guia-news-date">${esc(n.data)}</div></div></div>`).join('')
     :`<div class="guia-news-empty">Toda vez que uma ferramenta nova chega ou algo melhora, aparece aqui.</div>`;
-  return `<div class="guia-wrap">
+  return `<button class="btn ghost sm" style="margin-bottom:8px" onclick="irRede('home')">‹ Rede</button>
+  <div class="guia-wrap">
     <div class="guia-hero"><span class="guia-hero-ic"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span>
-      <div><div class="guia-hero-t">Guia do app</div><div class="guia-hero-s">Toque em cada ferramenta pra ver, no detalhe, o que ela faz e como usar. No seu tempo.</div></div></div>
-    <div class="guia-grid">${tiles}</div>
+      <div><div class="guia-hero-t">Guia do app</div><div class="guia-hero-s">Toque numa ferramenta pra abrir a prévia, com imagem e o passo a passo. No seu tempo.</div></div></div>
+    ${cats}
     <div class="guia-sec-h">Novidades e atualizações</div>
     <div class="guia-news">${news}</div>
   </div>`;
 }
+function guiaDetalhe(id){
+  const t=GUIA_TOOLS.find(x=>x.id===id); if(!t) return guiaExplorer();
+  const idx=GUIA_TOOLS.findIndex(x=>x.id===id);
+  const prev=GUIA_TOOLS[idx-1], next=GUIA_TOOLS[idx+1];
+  const passos=(t.passos||[]).map((p,i)=>`<li><span class="gn">${i+1}</span><span>${esc(p)}</span></li>`).join('');
+  const dicas=(t.dicas||[]).map(d=>`<li>${esc(d)}</li>`).join('');
+  const visual = GUIA_PRINTS[id]
+    ? `<div class="gd-shot"><div class="gd-shot-bar"><span></span><span></span><span></span></div><div class="gd-shot-img"><img src="/clinica/guia-prints/${GUIA_PRINTS[id]}.webp" alt="Prévia de ${esc(t.nome)}" loading="lazy"></div></div>`
+    : `<div class="gd-hero" style="background:${t.cor}"><svg viewBox="0 0 24 24">${t.ic}</svg></div>`;
+  const badge=t.badge?` <span class="guia-tag ${t.badge==='novo'?'novo':'upd'}">${t.badge==='novo'?'novo':'atualizado'}</span>`:'';
+  return `<button class="btn ghost sm" style="margin-bottom:10px" onclick="voltarGuia()">‹ Guia do app</button>
+  <div class="gd-wrap">
+    <div class="gd-head"><span class="gd-ic" style="background:${t.cor}"><svg viewBox="0 0 24 24">${t.ic}</svg></span>
+      <div><div class="gd-t">${esc(t.nome)}${badge}</div><div class="gd-s">${esc(t.resumo)}</div></div></div>
+    ${visual}
+    <p class="gd-oque">${esc(t.oque)}</p>
+    ${passos?`<div class="guia-blk"><div class="guia-blk-h">Como usar</div><ul class="guia-steps">${passos}</ul></div>`:''}
+    ${dicas?`<div class="guia-blk"><div class="guia-blk-h">Dicas</div><ul class="guia-dicas">${dicas}</ul></div>`:''}
+    <div class="gd-nav">
+      ${prev?`<button class="gd-navb" onclick="irGuia('${prev.id}')">‹ ${esc(prev.nome)}</button>`:'<span></span>'}
+      ${next?`<button class="gd-navb" onclick="irGuia('${next.id}')">${esc(next.nome)} ›</button>`:'<span></span>'}
+    </div>
+  </div>`;
+}
+function irGuia(id){ _redeView='guia'; _guiaTool=id; _cursoAtual=null; _aulaAtual=null; render(); window.scrollTo(0,0); }
+function voltarGuia(){ _guiaTool=null; render(); window.scrollTo(0,0); }
 function listaCursos(){
   const intro=`<div class="card" style="padding:16px;margin-bottom:16px;background:var(--vf)"><p style="margin:0;font-size:13.5px;color:var(--txs);line-height:1.55">Cursos rápidos pra fazer no seu tempo, direto aqui no painel. Seu progresso fica salvo neste aparelho.</p></div>`;
   const cards=CURSOS.map(c=>{ const p=cursoTotais(c); return `<div class="curso-card" onclick="abrirCurso('${c.id}')">
@@ -2016,9 +2072,7 @@ function listaCursos(){
       <div class="curso-prog"><i style="width:${p.pct}%"></i></div>
       <div style="font-size:11.5px;color:var(--txs);margin-top:6px">${p.done}/${p.tot} concluídas</div>
     </div></div>`; }).join('');
-  return guiaBloco()
-    +`<div class="guia-sec-h" style="margin-top:24px">Cursos</div>`
-    +intro+`<div class="curso-grid">${cards}</div>`;
+  return intro+`<div class="curso-grid">${cards}</div>`;
 }
 function abrirCurso(id){ _cursoAtual=id; _aulaAtual=null; render(); window.scrollTo(0,0); }
 function voltarRede(){ _cursoAtual=null; _aulaAtual=null; _redeView='cursos'; render(); window.scrollTo(0,0); }
