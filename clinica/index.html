@@ -2009,7 +2009,7 @@ const GUIA_CATS=[
   {t:'Conta e dados', ids:['equipe','backup','config']},
 ];
 // ferramentas que já têm print real (demo). As demais mostram um visual com o ícone.
-const GUIA_PRINTS={agenda:1,pacientes:1,prontuarios:1,caixa:1,projecao:1,documentos:1,divulgacao:1,config:1,rede:1};
+const GUIA_PRINTS={agenda:'agenda',pacientes:'guia-pacientes',prontuarios:'guia-prontuarios',caixa:'caixa',projecao:'projecao',documentos:'documentos',divulgacao:'divulgacao',config:'config',rede:'rede'};
 function _guiaTile(t){ return `<button class="guia-tile" onclick="irGuia('${t.id}')">
     ${t.badge?`<span class="guia-badge ${t.badge==='novo'?'novo':'upd'}">${t.badge==='novo'?'novo':'atualizado'}</span>`:''}
     <span class="guia-tile-ic" style="background:${t.cor}"><svg viewBox="0 0 24 24">${t.ic}</svg></span>
@@ -2044,7 +2044,7 @@ function guiaDetalhe(id){
   const passos=(t.passos||[]).map((p,i)=>`<li><span class="gn">${i+1}</span><span>${esc(p)}</span></li>`).join('');
   const dicas=(t.dicas||[]).map(d=>`<li>${esc(d)}</li>`).join('');
   const visual = GUIA_PRINTS[id]
-    ? `<div class="gd-shot"><div class="gd-shot-bar"><span></span><span></span><span></span></div><div class="gd-shot-img"><img src="/clinica/guia-prints/${id}.webp" alt="Prévia de ${esc(t.nome)}" loading="lazy"></div></div>`
+    ? `<div class="gd-shot"><div class="gd-shot-bar"><span></span><span></span><span></span></div><div class="gd-shot-img"><img src="/clinica/guia-prints/${GUIA_PRINTS[id]}.webp" alt="Prévia de ${esc(t.nome)}" loading="lazy"></div></div>`
     : `<div class="gd-hero" style="background:${t.cor}"><svg viewBox="0 0 24 24">${t.ic}</svg></div>`;
   const badge=t.badge?` <span class="guia-tag ${t.badge==='novo'?'novo':'upd'}">${t.badge==='novo'?'novo':'atualizado'}</span>`:'';
   return `<button class="btn ghost sm" style="margin-bottom:10px" onclick="voltarGuia()">‹ Guia do app</button>
