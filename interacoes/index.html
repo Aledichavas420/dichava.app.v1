@@ -9,6 +9,14 @@
 <meta property="og:title" content="Vai misturar? Tabela de interações entre substâncias">
 <meta property="og:description" content="Escolha duas substâncias e veja o risco da combinação. Redução de danos, sem julgamento.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://dichava.app/interacoes">
+<meta property="og:image" content="https://dichava.app/interacoes/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vai misturar? Tabela de interações entre substâncias">
+<meta name="twitter:description" content="Escolha duas substâncias e veja o risco da combinação. Redução de danos, sem julgamento.">
+<meta name="twitter:image" content="https://dichava.app/interacoes/og.png">
 <meta name="robots" content="index,follow">
 <style>
 :root{
@@ -77,6 +85,12 @@ footer .lg{font-weight:800;color:var(--verde);font-size:15px}
 footer .lg em{font-style:normal;color:var(--ve)}
 footer a{color:var(--verde2)}
 .fonte{font-size:11.5px;color:var(--txm);margin-top:14px}
+.share{display:flex;justify-content:center;margin-top:18px}
+.share button{display:inline-flex;align-items:center;gap:9px;background:var(--card);border:1.5px solid var(--line);color:var(--verde);font-family:inherit;font-weight:800;font-size:14.5px;padding:12px 20px;border-radius:999px;cursor:pointer;transition:border-color .14s;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.share button:hover{border-color:var(--ve)}
+.share button svg{width:18px;height:18px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#16241b;color:#fff;font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.22s;z-index:50;max-width:88vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media(max-width:600px){ h1{font-size:22px} .cta h2{font-size:18px} }
 </style>
 </head>
@@ -109,6 +123,9 @@ footer a{color:var(--verde2)}
       <div class="cmb-legend" id="cmb-legend"></div>
       <div class="cmbwrap" id="cmb-res"></div>
     </div>
+    <div class="share">
+      <button onclick="compartilhar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5 15.4 17.5M15.4 6.5 8.6 10.5"/></svg>Compartilhar esta tabela</button>
+    </div>
   </div>
 
   <div class="cta">
@@ -129,9 +146,20 @@ footer a{color:var(--verde2)}
 
 </div>
 
+<div id="toast"></div>
+
 <script>
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function vib(){}
+let _toastT;
+function toast(m){var t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('show');clearTimeout(_toastT);_toastT=setTimeout(function(){t.classList.remove('show');},2600);}
+async function compartilhar(){
+  var url='https://dichava.app/interacoes';
+  var data={title:'Vai misturar? Tabela de interações',text:'Veja o risco de combinar substâncias. Redução de danos, sem julgamento.',url:url};
+  try{ if(navigator.share){ await navigator.share(data); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+  try{ await navigator.clipboard.writeText(url); toast('Link copiado'); return; }catch(e){}
+  try{ var ta=document.createElement('textarea');ta.value=url;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('Link copiado'); }catch(e){ toast(url); }
+}
 
 const CMB_SUBS=['Álcool','Cannabis','Tabaco','Cocaína / Crack','MDMA','LSD','Cogumelo','Ketamina','Opioide','Benzodiaz.','Cafeína'];
 const CLS={'Álcool':'Depressor','Cannabis':'Depressor / Psicodélico leve','Tabaco':'Estimulante','Cocaína / Crack':'Estimulante','MDMA':'Estimulante / Empatógeno','LSD':'Psicodélico','Cogumelo':'Psicodélico','Ketamina':'Dissociativo','Opioide':'Depressor','Benzodiaz.':'Depressor','Cafeína':'Estimulante'};
