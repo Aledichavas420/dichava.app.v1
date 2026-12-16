@@ -74,6 +74,47 @@ header p{font-size:14.5px;opacity:.9;max-width:460px}
 .cmb-tx{font-size:13px;line-height:1.55;font-weight:600}
 .cmb-obs{font-size:12.5px;line-height:1.55;color:var(--txs);margin-top:10px;background:rgba(255,255,255,.6);border-radius:10px;padding:9px 11px}
 .cmb-alert{font-size:12.5px;line-height:1.55;color:#B71C1C;margin-top:8px;background:rgba(255,255,255,.65);border-radius:10px;padding:9px 11px}
+/* doses (ver doses) */
+.dz-stack{display:flex;flex-direction:column;gap:10px;margin-top:13px}
+.dzc-btn{display:flex;align-items:center;gap:11px;width:100%;text-align:left;cursor:pointer;font-family:inherit;background:linear-gradient(150deg,#f7dd7f,#e6b94a);border:1.5px solid #d9a93b;border-radius:14px;padding:9px 12px;box-shadow:0 2px 7px rgba(0,0,0,.1);transition:transform .12s}
+.dzc-btn:active{transform:scale(.98)}
+.dzc-ic{width:38px;height:38px;border-radius:9px;background:rgba(255,255,255,.7);border:1.5px solid rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.dzc-txt{flex:1;display:flex;flex-direction:column;line-height:1.2}
+.dzc-txt b{font-size:14.5px;font-weight:900;color:#2a2208}
+.dzc-txt small{font-size:10.5px;font-weight:600;color:#6b5512}
+.dzc-act{font-size:10.5px;font-weight:800;color:#5b4a1a;text-transform:uppercase;letter-spacing:.03em;display:flex;align-items:center;gap:3px;flex-shrink:0}
+.dzc-act i{font-style:normal;display:inline-block;transition:transform .25s}
+.dzc.open .dzc-act i{transform:rotate(180deg)}
+.dzc.open .dzc-btn{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.dzc-full{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.dzc.open .dzc-full{max-height:1600px;margin-top:8px}
+.pkc{border-radius:16px;padding:8px;background:linear-gradient(150deg,#f7dd7f,#e9bd4d 55%,#d9a93b);box-shadow:0 4px 16px rgba(0,0,0,.16);border:1px solid rgba(0,0,0,.12);position:relative}
+.pkc-top{display:flex;align-items:center;gap:7px;padding:3px 5px 7px}
+.pkc-stage{font-size:8.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#5b4a1a;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.15);border-radius:8px;padding:2px 6px}
+.pkc-name{flex:1;font-size:17px;font-weight:900;color:#2a2208;line-height:1;letter-spacing:-.3px}
+.pkc-type{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.7);border:1.5px solid rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.pkc-art{border:3px solid #d9b441;border-radius:7px;height:120px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.pkc-art-in{display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 3px 6px rgba(0,0,0,.28))}
+.pkc-cls{margin:6px 6px 0;background:linear-gradient(#f3ead0,#e6d7b0);border:1px solid #cbb472;border-radius:20px;font-size:9.5px;font-weight:700;color:#5b4a1a;text-align:center;padding:3px 8px;letter-spacing:.02em}
+.pkc-body{background:linear-gradient(180deg,#fffdf4,#fbf3da);border-radius:10px;margin:7px 4px 4px;padding:11px 12px;border:1px solid rgba(0,0,0,.06)}
+.pkc-via{font-size:11px;font-weight:800;color:var(--pkc);text-transform:uppercase;letter-spacing:.04em;margin:0 0 7px;display:flex;align-items:center;gap:5px}
+.pkc-via::before{content:'';width:13px;height:13px;border-radius:50%;background:var(--pkc);opacity:.85}
+.pkc-un{color:#999;font-weight:600;text-transform:none}
+.pkc-atks{display:flex;flex-direction:column;gap:5px;margin-bottom:9px}
+.pkc-atk{display:flex;align-items:center;justify-content:space-between;border-radius:9px;padding:7px 11px;border:1px solid rgba(0,0,0,.05)}
+.pkc-atk-n{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.03em}
+.pkc-atk-v{font-size:13px;font-weight:900}
+.s-leve{background:#E8F5E9;color:#2E7D32}
+.s-comum{background:#FFF9C4;color:#7A6A00}
+.s-forte{background:#FFE0B2;color:#C2700A}
+.s-pesada{background:#FFCDD2;color:#C62828}
+.pkc-novar{font-size:11.5px;color:#a35;background:#fdeef0;border-radius:9px;padding:8px 10px;margin-bottom:9px;font-weight:600}
+.pkc-stats{display:flex;justify-content:space-between;gap:6px;border-top:1.5px solid #ece2c4;padding-top:9px}
+.pkc-stats div{flex:1;text-align:center;line-height:1.25}
+.pkc-stats small{display:block;font-size:8.5px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.02em;margin-bottom:2px}
+.pkc-stats b{font-size:11px;font-weight:800;color:#3a2f10}
+.pkc-flavor{font-size:11px;line-height:1.5;color:#4a3d12;font-style:italic;margin:6px 8px 0;padding:0 2px}
+.pkc-warn{font-size:9px;line-height:1.45;color:#6b5512;text-align:center;margin:7px 6px 2px;opacity:.85}
 /* CTA */
 .cta{background:linear-gradient(160deg,#1f8f5a,#0e8a7d);color:#fff;border-radius:22px;padding:26px 22px;text-align:center;margin-top:26px}
 .cta h2{font-size:20px;font-weight:800;letter-spacing:-.3px}
@@ -164,11 +205,52 @@ async function compartilhar(){
 const CMB_SUBS=['Álcool','Cannabis','Tabaco','Cocaína / Crack','MDMA','LSD','Cogumelo','Ketamina','Opioide','Benzodiaz.','Cafeína'];
 const CLS={'Álcool':'Depressor','Cannabis':'Depressor / Psicodélico leve','Tabaco':'Estimulante','Cocaína / Crack':'Estimulante','MDMA':'Estimulante / Empatógeno','LSD':'Psicodélico','Cogumelo':'Psicodélico','Ketamina':'Dissociativo','Opioide':'Depressor','Benzodiaz.':'Depressor','Cafeína':'Estimulante'};
 const DZ_THEME={
-  'Álcool':{cor:'#5B8DEF',emo:'🌙'},'Cannabis':{cor:'#4CAF5A',emo:'🌿'},'Tabaco':{cor:'#C2700A',emo:'🚬'},
-  'Cocaína / Crack':{cor:'#F0584A',emo:'⚡'},'MDMA':{cor:'#EC5B95',emo:'💗'},'LSD':{cor:'#9B5DE5',emo:'🔮'},
-  'Cogumelo':{cor:'#8D6E63',emo:'🍄'},'Ketamina':{cor:'#2BB3A3',emo:'🌀'},'Opioide':{cor:'#7E57C2',emo:'⚠️'},
-  'Benzodiaz.':{cor:'#5C6BC0',emo:'💤'},'Cafeína':{cor:'#A1887F',emo:'☕'}
+  'Álcool':{cor:'#5B8DEF',emo:'🌙',bg:['#dbe9ff','#b9d3ff']},'Cannabis':{cor:'#4CAF5A',emo:'🌿',bg:['#dcf3df','#b9e6c0']},'Tabaco':{cor:'#C2700A',emo:'🚬',bg:['#f6e4c8','#ecd0a3']},
+  'Cocaína / Crack':{cor:'#F0584A',emo:'⚡',bg:['#ffe0db','#ffc4bb']},'MDMA':{cor:'#EC5B95',emo:'💗',bg:['#ffdcec','#ffbcd9']},'LSD':{cor:'#9B5DE5',emo:'🔮',bg:['#ece0ff','#d6bdff']},
+  'Cogumelo':{cor:'#8D6E63',emo:'🍄',bg:['#ece2db','#dbc8bd']},'Ketamina':{cor:'#2BB3A3',emo:'🌀',bg:['#d3f4ef','#b0e8e0']},'Opioide':{cor:'#7E57C2',emo:'⚠️',bg:['#e6ddf5','#cdbceb']},
+  'Benzodiaz.':{cor:'#5C6BC0',emo:'💤',bg:['#dde1f7','#c3cbef']},'Cafeína':{cor:'#A1887F',emo:'☕',bg:['#ece4df','#d8c9c1']}
 };
+// dados de dosagem (TripSit / PsychonautWiki — redução de danos)
+const SUB_INFO={
+  'Álcool':{cls:'Depressor',vias:[{via:'Oral',un:'doses',leve:'1-2',comum:'3-4',forte:'5-7',pesada:'8+',inicio:'10-30 min',dur:'1-3 h',res:'6-24 h (ressaca)'}],aviso:'Uma "dose" ≈ uma lata de cerveja, uma taça de vinho ou um drinque destilado. Beba água entre as doses.'},
+  'Cannabis':{cls:'Depressor / Psicodélico leve',vias:[{via:'Fumada',un:'',leve:'1-2 tragadas',comum:'3-5 tragadas',forte:'várias',pesada:'—',inicio:'segundos a min',dur:'1-3 h',res:'2-6 h'},{via:'Comestível',un:'mg THC',leve:'2,5-5',comum:'5-15',forte:'15-30',pesada:'30+',inicio:'30 min-2 h',dur:'4-8 h',res:'até 12 h'}],aviso:'Comestível demora a fazer efeito: não repita a dose por impaciência. Espere pelo menos 2 horas.'},
+  'Tabaco':{cls:'Estimulante',vias:[{via:'Fumado',un:'',leve:'1 tragada',comum:'1 cigarro',forte:'—',pesada:'—',inicio:'segundos',dur:'5-30 min',res:'—'}],aviso:'Nicotina cria dependência rápida. Combinar com outras substâncias aumenta o consumo.'},
+  'Cocaína / Crack':{cls:'Estimulante',vias:[{via:'Nasal',un:'mg',leve:'15-30',comum:'30-60',forte:'60-90',pesada:'90+',inicio:'1-5 min',dur:'15-30 min',res:'1-2 h'}],aviso:'O efeito curto leva à redosagem. Espaçar doses reduz a sobrecarga no coração. Pureza muito variável.'},
+  'MDMA':{cls:'Estimulante / Empatógeno',vias:[{via:'Oral',un:'mg',leve:'40-75',comum:'75-125',forte:'125-180',pesada:'180+',inicio:'30-60 min',dur:'3-5 h',res:'1-3 dias'}],aviso:'Dose comum ≈ 1,5 mg por kg de peso. Hidrate com moderação (≈ 500 ml/h) e evite superaquecer. Não redose mais que metade da dose inicial.'},
+  'LSD':{cls:'Psicodélico',vias:[{via:'Oral',un:'µg',leve:'25-75',comum:'75-150',forte:'150-300',pesada:'300+',inicio:'30-90 min',dur:'8-12 h',res:'2-5 h'}],aviso:'Dose muito difícil de medir em "selos". Set e setting (estado emocional e ambiente) importam tanto quanto a dose.'},
+  'Cogumelo':{cls:'Psicodélico',vias:[{via:'Oral',un:'g secos',leve:'0,25-1',comum:'1-2,5',forte:'2,5-5',pesada:'5+',inicio:'20-60 min',dur:'4-6 h',res:'2-4 h'}],aviso:'A potência varia muito entre espécies e exemplares. Comece baixo, especialmente em material desconhecido.'},
+  'Ketamina':{cls:'Dissociativo',vias:[{via:'Nasal',un:'mg',leve:'20-50',comum:'50-100',forte:'100-150',pesada:'150+ (k-hole)',inicio:'5-15 min',dur:'45-90 min',res:'1-3 h'}],aviso:'Doses altas levam ao "k-hole" (imobilidade dissociativa). Use sentado/deitado em local seguro. Risco de vômito.'},
+  'Opioide':{cls:'Depressor',vias:[{via:'Varia',un:'',leve:'—',comum:'—',forte:'—',pesada:'—',inicio:'min a 1 h',dur:'3-6 h',res:'horas'}],aviso:'Potência altíssima e variável (especialmente fentanil). Risco de depressão respiratória. Tenha naloxona por perto e nunca use sozinho(a).'},
+  'Benzodiaz.':{cls:'Depressor',vias:[{via:'Oral',un:'',leve:'—',comum:'—',forte:'—',pesada:'—',inicio:'15-60 min',dur:'4-12 h',res:'até 24 h'}],aviso:'Dose varia muito conforme o tipo. Causa amnésia: anote o que tomou. Não combine com álcool ou opioides.'},
+  'Cafeína':{cls:'Estimulante',vias:[{via:'Oral',un:'mg',leve:'20-100',comum:'100-200',forte:'200-400',pesada:'400+',inicio:'10-45 min',dur:'3-6 h',res:'até 12 h'}],aviso:'Um café ≈ 80-120 mg. Acima de 400 mg/dia: ansiedade, tremor e taquicardia. Energéticos somam bastante.'},
+};
+function _doseTable(sub){
+  const info=SUB_INFO[sub];if(!info)return'';
+  const th=DZ_THEME[sub]||{cor:'#888',emo:'✨',bg:['#eee','#ddd']};
+  let h='<div class="pkc" style="--pkc:'+th.cor+'">';
+  h+='<div class="pkc-top"><span class="pkc-stage">Substância</span><span class="pkc-name">'+esc(sub.replace(' / Crack',''))+'</span><span class="pkc-type">'+th.emo+'</span></div>';
+  h+='<div class="pkc-art" style="background:linear-gradient(135deg,'+th.bg[0]+','+th.bg[1]+')"><div class="pkc-art-in"><span style="font-size:54px">'+th.emo+'</span></div></div>';
+  h+='<div class="pkc-cls">'+esc(info.cls)+'</div><div class="pkc-body">';
+  info.vias.forEach(function(v){
+    h+='<div class="pkc-via">'+esc(v.via)+(v.un?' <span class="pkc-un">('+esc(v.un)+')</span>':'')+'</div>';
+    if(v.leve!=='—'){
+      h+='<div class="pkc-atks"><div class="pkc-atk s-leve"><span class="pkc-atk-n">Leve</span><span class="pkc-atk-v">'+esc(v.leve)+'</span></div><div class="pkc-atk s-comum"><span class="pkc-atk-n">Comum</span><span class="pkc-atk-v">'+esc(v.comum)+'</span></div><div class="pkc-atk s-forte"><span class="pkc-atk-n">Forte</span><span class="pkc-atk-v">'+esc(v.forte)+'</span></div><div class="pkc-atk s-pesada"><span class="pkc-atk-n">Pesada</span><span class="pkc-atk-v">'+esc(v.pesada)+'</span></div></div>';
+    } else {
+      h+='<div class="pkc-novar">Dose muito variável, sem faixa segura definida.</div>';
+    }
+    h+='<div class="pkc-stats"><div><small>Início</small><b>'+esc(v.inicio)+'</b></div><div><small>Duração</small><b>'+esc(v.dur)+'</b></div>'+(v.res&&v.res!=='—'?'<div><small>Resíduo</small><b>'+esc(v.res)+'</b></div>':'')+'</div>';
+  });
+  h+='</div>';
+  if(info.aviso)h+='<div class="pkc-flavor">'+esc(info.aviso)+'</div>';
+  h+='<div class="pkc-warn">Faixas aproximadas (TripSit/PsychonautWiki), não validadas clinicamente. Redução de danos, não prescrição.</div></div>';
+  return h;
+}
+function _doseCard(sub){
+  const info=SUB_INFO[sub];if(!info)return'';
+  const th=DZ_THEME[sub]||{cor:'#888',emo:'✨'};
+  return '<div class="dzc"><button type="button" class="dzc-btn" style="--pkc:'+th.cor+'" onclick="dzToggle(this)"><span class="dzc-ic">'+th.emo+'</span><span class="dzc-txt"><b>'+esc(sub.replace(' / Crack',''))+'</b><small>'+esc(info.cls)+'</small></span><span class="dzc-act">ver doses <i>▼</i></span></button><div class="dzc-full">'+_doseTable(sub)+'</div></div>';
+}
+function dzToggle(btn){var c=btn.closest('.dzc');if(!c)return;c.classList.toggle('open');}
 const CMB_NIVEIS={
   P:{t:'🔴 PERIGOSO',cor:'#C62828',bg:'#FFEBEE',x:'Combinação de altíssimo risco, com potencial de morte. Evite sempre.'},
   I:{t:'🟠 INSEGURO',cor:'#EA580C',bg:'#FFF7ED',x:'Alto risco de dano físico. Reações imprevisíveis.'},
@@ -271,7 +353,7 @@ function calcCombo(){
   if(!a||!b){res.innerHTML='';return;}
   const ca=CLS[a]||'',cb=CLS[b]||'';
   if(a===b){
-    res.innerHTML='<div class="cmb-head" style="border-color:#999;background:var(--cin)"><div class="cmb-badge" style="background:#999">MESMA</div><div class="cmb-tx" style="color:#555">Atenção à <strong>redosagem</strong>: somar doses da mesma substância aumenta o risco de forma não linear. O efeito não dobra, o risco sim.</div></div>';
+    res.innerHTML='<div class="cmb-head" style="border-color:#999;background:var(--cin)"><div class="cmb-badge" style="background:#999">MESMA</div><div class="cmb-tx" style="color:#555">Atenção à <strong>redosagem</strong>: somar doses da mesma substância aumenta o risco de forma não linear. O efeito não dobra, o risco sim.</div></div><div class="dz-stack">'+_doseCard(a)+'</div>';
     return;
   }
   const k1=a+'|'+b,k2=b+'|'+a;
@@ -287,6 +369,7 @@ function calcCombo(){
   if(nota)h+='<div class="cmb-obs"><strong>Nessa combinação:</strong> '+esc(nota)+'</div>';
   if(alerta)h+='<div class="cmb-alert"><strong>⚠️ Sinais de alerta:</strong> '+esc(alerta)+'</div>';
   h+='</div>';
+  h+='<div class="dz-stack">'+_doseCard(a)+_doseCard(b)+'</div>';
   res.innerHTML=h;
 }
 
