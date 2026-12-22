@@ -121,20 +121,49 @@ if(self!==top){try{top.location=self.location;}catch(e){document.documentElement
       <div class="termo-agg" id="termo-agg" style="display:none"></div>
     </div>
     <div id="h-alts"></div>
-    <div id="h-missao"></div>
-    <div id="h-quick"></div>
-    <div id="h-passa"></div>
-    <div id="h-news"></div>
-    <div id="h-install"></div>
 
-    <div class="cartazes">
+    <div class="cartazes cima">
       <button class="cartaz c-res" onclick="openMod('mfiss')">
-        <svg viewBox="0 0 180 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 210V150C22 96 66 74 104 86C132 95 140 122 122 136C108 147 92 134 100 122C78 116 58 142 66 166C76 194 140 190 180 172V210Z" fill="#1F5FB8"/><path d="M0 210V184C40 160 80 196 120 190S170 176 180 180V210Z" fill="#0F3E82"/><circle cx="146" cy="60" r="14" fill="#fff"/></svg>
+        <svg viewBox="0 92 180 126" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 230V174C22 120 66 98 104 110C132 119 140 146 122 160C108 171 92 158 100 146C78 140 58 166 66 190C76 218 140 214 180 196V230Z" fill="#1F5FB8"/><path d="M0 230V206C40 182 80 218 120 212S170 198 180 202V230Z" fill="#0F3E82"/><circle cx="152" cy="106" r="13" fill="#fff"/></svg>
         <b>Quis usar e segurou?</b><small>Registre aqui</small>
       </button>
       <button class="cartaz c-mix" onclick="openCombo()">
-        <svg viewBox="0 0 180 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="62" cy="152" r="50" fill="#EE5A2A"/><circle cx="122" cy="152" r="50" fill="#fff"/><path d="M92 112a50 50 0 0 1 0 80a50 50 0 0 1 0-80Z" fill="#2A1540"/></svg>
+        <svg viewBox="0 104 180 108" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="62" cy="160" r="50" fill="#EE5A2A"/><circle cx="122" cy="160" r="50" fill="#fff"/><path d="M92 120a50 50 0 0 1 0 80a50 50 0 0 1 0-80Z" fill="#2A1540"/></svg>
         <b>Vai misturar?</b><small>Veja as interações</small>
+      </button>
+    </div>
+    <div id="h-quick"></div>
+
+    <div class="tit"><h2>Um tempo pra você</h2></div>
+    <div class="cartazes">
+      <button class="cartaz c-pau larga" onclick="goPg('p-jogos')" data-gate="jogos">
+        <svg class="chao" viewBox="0 0 360 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V20C50 0 100 30 160 16S290 0 360 12V40Z" fill="#5A41A8"/><path d="M0 40V34C70 16 130 42 210 32S320 22 360 32V40Z" fill="#1F8A46"/></svg>
+        <svg viewBox="180 0 180 150" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><g fill="#fff"><circle cx="196" cy="34" r="2.500"/><circle cx="336" cy="30" r="2.500"/><circle cx="212" cy="86" r="2"/><circle cx="334" cy="92" r="2.500"/></g><path d="M285 16a50 50 0 1 0 31 82a57 57 0 0 1-31-82Z" fill="#FFC93C"/></svg>
+        <b>Pausa pra mente</b><small>Sons, respiração e jogos</small>
+      </button>
+      <button class="cartaz c-tol" onclick="premDo(abrirTbreak)" data-gate="tbreak">
+        <svg viewBox="0 64 180 116" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="140" cy="86" r="17" fill="#FFF3CF"/><path d="M0 190V150C50 134 120 164 180 146V190Z" fill="#7A3E1C"/><g fill="none" stroke="#17703A" stroke-width="6" stroke-linecap="round"><path d="M34 150V138M84 152V118M138 152V100"/></g><g fill="#1F8A46"><path d="M34 140c-3-13-13-15-19-14c0 9 8 15 19 14ZM34 140c3-13 13-15 19-14c0 9-8 15-19 14Z"/><path d="M84 122c-4-20-19-23-29-22c1 14 13 23 29 22ZM84 122c4-20 19-23 29-22c-1 14-13 23-29 22Z"/><path d="M138 104c-5-25-23-29-35-27c1 17 16 28 35 27ZM138 104c5-25 23-29 35-27c-1 17-16 28-35 27Z"/><path d="M138 134c-4-14-15-17-24-16c1 11 11 17 24 16Z"/></g></svg>
+        <b>Pausa de tolerância</b><small>Um dia de cada vez</small>
+      </button>
+      <button class="cartaz c-car" onclick="abrirCartas()">
+        <svg viewBox="0 78 180 112" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g transform="rotate(-7 92 140)"><rect x="38" y="86" width="108" height="84" rx="8" fill="#fff"/><path d="M52 102h62M52 116h78" stroke="#D9CBFB" stroke-width="6" stroke-linecap="round"/><path d="M26 118L92 160L158 118V196a10 10 0 0 1-10 10H36a10 10 0 0 1-10-10Z" fill="#D6437F"/><path d="M26 206L82 153M158 206L102 153" stroke="#A92B60" stroke-width="5" stroke-linecap="round"/><path d="M92 186c-17-11-19-26-8-27q6 0 8 7q2-7 8-7c11 1 9 16-8 27Z" fill="#FFC93C"/></g></svg>
+        <b>Cartas para mim</b><small>Pro seu eu do futuro</small>
+      </button>
+    </div>
+
+    <div class="tit"><h2>Com quem contar</h2></div>
+    <div class="cartazes">
+      <button class="cartaz c-pro larga" onclick="abrirProfs()">
+        <svg viewBox="180 0 180 160"preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M186 160c0-34 18-52 44-52s44 18 44 52Z" fill="#1F5FB8"/><circle cx="230" cy="80" r="27" fill="#8B4A2B"/><path d="M203 80c-4-28 12-38 28-38s30 12 26 34c-12 2-22-4-28-12c-4 8-14 14-26 16Z" fill="#2A1540"/><path d="M272 160c0-34 18-50 44-50s44 16 44 50Z" fill="#FFC93C"/><circle cx="316" cy="82" r="26" fill="#FFD9B8"/><path d="M289 84c-6-34 16-42 30-40s30 14 23 44c-4-14-14-22-26-24c-8 8-16 14-27 20Z" fill="#A9351A"/><path d="M252 14h52a12 12 0 0 1 12 12v10a12 12 0 0 1-12 12h-24l-12 11l-1-11h-15a12 12 0 0 1-12-12V26a12 12 0 0 1 12-12Z" fill="#fff"/><g fill="#2A1540"><circle cx="262" cy="31" r="4"/><circle cx="278" cy="31" r="4"/><circle cx="294" cy="31" r="4"/></g></svg>
+        <b>Fale com um profissional</b><small>Psicologia e psiquiatria com redução de danos</small>
+      </button>
+      <button class="cartaz c-duv" onclick="openFAQ()">
+        <svg viewBox="0 78 180 112" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M50 84h84a24 24 0 0 1 24 24v44a24 24 0 0 1-24 24H98l-26 24l-2-24H50a24 24 0 0 1-24-24V108a24 24 0 0 1 24-24Z" fill="#fff"/><path d="M76 118a17 17 0 1 1 25 15q-9 5-9 13" fill="none" stroke="#5A41A8" stroke-width="11" stroke-linecap="round"/><circle cx="92" cy="161" r="7" fill="#5A41A8"/></svg>
+        <b>Tire suas dúvidas</b><small>Efeitos e riscos</small>
+      </button>
+      <button class="cartaz c-bib" onclick="abrirArts()">
+        <svg viewBox="0 74 180 116" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect y="176" width="180" height="24" fill="#0B4D50"/><rect x="24" y="94" width="28" height="82" rx="5" fill="#EE5A2A"/><rect x="56" y="80" width="34" height="96" rx="5" fill="#fff"/><rect x="94" y="102" width="24" height="74" rx="5" fill="#FFC93C"/><rect x="118" y="92" width="28" height="84" rx="5" fill="#5A41A8" transform="rotate(12 132 176)"/><path d="M24 110h28M24 160h28M94 116h24" stroke="#2A1540" stroke-width="5"/><path d="M64 98h18M64 110h18" stroke="#8BDDE6" stroke-width="5"/></svg>
+        <b>Biblioteca</b><small id="libcard-count">Substâncias, direitos e mitos</small>
       </button>
     </div>
 
@@ -143,6 +172,7 @@ if(self!==top){try{top.location=self.location;}catch(e){document.documentElement
       <div class="sem" id="h-wds"></div>
       <div class="trio"><div><b id="hs-sw">0</b><small>nesta semana</small></div><div><b id="hs-mes">0</b><small>neste mês</small></div><div><b id="hs-mt">0%</b><small>das metas</small></div></div>
     </div>
+    <div id="h-missao"></div>
     <div id="h-tempo"></div>
 
     <div class="lista">
@@ -154,15 +184,9 @@ if(self!==top){try{top.location=self.location;}catch(e){document.documentElement
       </div>
     </div>
 
-    <div class="tit"><h2>Pra quando precisar</h2></div>
-    <div class="lista">
-      <button class="lin" onclick="openFAQ()"><span class="lin-ic" data-ic="question"></span><span class="lin-tx"><b>Tire suas dúvidas</b><small>Uso, efeitos e riscos</small></span><i data-ic="caret-right-b"></i></button>
-      <button class="lin" onclick="abrirProfs()"><span class="lin-ic" data-ic="stethoscope"></span><span class="lin-tx"><b>Profissionais disponíveis</b><small>Psicologia e psiquiatria com redução de danos</small></span><i data-ic="caret-right-b"></i></button>
-      <button class="lin" data-gate="jogos" onclick="goPg('p-jogos')"><span class="lin-ic" data-ic="moon-stars"></span><span class="lin-tx"><b>Pausa pra mente</b><small>Sons, respiração e jogos</small></span><i data-ic="caret-right-b"></i></button>
-      <button class="lin" data-gate="tbreak" onclick="premDo(abrirTbreak)"><span class="lin-ic" data-ic="plant"></span><span class="lin-tx"><b>Pausa de Tolerância</b><small>Um t-break guiado, dia a dia</small></span><i data-ic="caret-right-b"></i></button>
-      <button class="lin" onclick="abrirCartas()"><span class="lin-ic" data-ic="envelope-simple"></span><span class="lin-tx"><b>Cartas para mim</b><small>Escreva pro seu eu do futuro</small></span><i data-ic="caret-right-b"></i></button>
-      <button class="lin" onclick="abrirArts()"><span class="lin-ic" data-ic="books"></span><span class="lin-tx"><b>Biblioteca</b><small id="libcard-count">Substâncias, direitos, mitos e mais</small></span><i data-ic="caret-right-b"></i></button>
-    </div>
+    <div id="h-passa"></div>
+    <div id="h-news"></div>
+    <div id="h-install"></div>
     <button class="meta-l" onclick="reabrirOb()">Seu objetivo: <b id="h-mt"></b></button>
     <button class="prem-l hero-prem" id="hero-prem" onclick="abrirPremium()"><i data-ic="crown-simple"></i><span id="hero-prem-lb">Premium</span></button>
     <div id="h-resumo"></div>
