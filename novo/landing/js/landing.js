@@ -3,7 +3,7 @@ const $ = i => document.getElementById(i), $$ = s => [...document.querySelectorA
 const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* maioridade: mesma chave da landing atual */
-function ageOk() { try { localStorage.setItem('dr_maior', '1'); } catch (e) { } document.documentElement.classList.add('maior'); $('top').querySelector('.bt').focus({ preventScroll: true }); }
+function ageOk() { try { localStorage.setItem('dr_maior', '1'); } catch (e) { } document.documentElement.classList.add('maior'); $('top').tabIndex = -1; $('top').focus({ preventScroll: true }); }
 function ageNo() { $('idade-b').hidden = true; $('age-no').hidden = false; }
 if (!document.documentElement.classList.contains('maior')) $('idade-b').firstElementChild.focus({ preventScroll: true });
 
