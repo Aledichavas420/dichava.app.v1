@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script>/* não abre dentro de iframe */
+if(self!==top){try{top.location=self.location;}catch(e){document.documentElement.style.display='none';}}
+try{var t=localStorage.getItem('dichava_admin_tema');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin, dichava.app</title>
+<link rel="icon" href="../icones/painel-2-192.png">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<div class="porta" id="gate"><form class="porta-c" onsubmit="entrar();return false">
+  <b class="marca">dichava</b><h1>Admin</h1><p>Acesso restrito.</p>
+  <label class="c"><span>E-mail</span><input id="g-email" type="email" autocomplete="email"></label>
+  <label class="c"><span>Senha</span><input id="g-pw" type="password" autocomplete="current-password"></label>
+  <p class="erro" id="gerr" role="alert"></p><button class="bt" id="g-btn" type="submit">Entrar</button>
+</form></div>
+
+<div class="porta hide" id="mfa"><form class="porta-c" onsubmit="verificarMfa();return false">
+  <b class="marca">dichava</b><h1 id="mfa-title">Verificação em 2 etapas</h1><p id="mfa-sub">Digite o código do seu app autenticador.</p>
+  <div id="mfa-enroll-box" class="hide mfa-q"><img id="mfa-qr" alt="QR para o app autenticador" width="190" height="190"><p>Escaneie com Google Authenticator, Authy ou similar. Ou use a chave: <code id="mfa-secret"></code></p></div>
+  <label class="c"><span>Código de 6 dígitos</span><input id="mfa-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label>
+  <p class="erro" id="mfa-err" role="alert"></p><button class="bt" id="mfa-btn" type="submit">Verificar</button><button class="bt cl" type="button" onclick="sair()">Cancelar</button>
+</form></div>
+
+<div id="app" class="hide">
+  <aside class="lado" id="lado">
+    <div class="lado-m"><b class="marca">dichava</b><span>admin</span></div>
+    <nav id="nav" aria-label="Principal"></nav>
+    <div class="lado-p"><button onclick="mudaTema()" id="b-tema"></button><button onclick="sair()"><i data-ic="sign-out"></i>Sair</button></div>
+  </aside>
+  <div class="veu" onclick="menuLado(false)"></div>
+  <main>
+    <header class="topo"><button class="ibt so-cel" onclick="menuLado(true)" aria-label="Abrir menu"><i data-ic="menu"></i></button><h1 id="titulo">Hoje</h1>
+      <div class="busca-g"><i data-ic="magnifying-glass-b"></i><input id="busca-g" type="search" placeholder="Buscar profissional" autocomplete="off" aria-label="Buscar profissional"><div id="busca-r" hidden></div></div>
+      <div id="topo-a"></div><button class="ibt" onclick="atualiza(this)" aria-label="Atualizar" title="Atualizar"><i data-ic="arrows-clockwise"></i></button></header>
+
+    <section class="pg" id="pg-hoje"><div id="hj-num" class="faixa"></div><div id="hj-fila"></div></section>
+
+    <section class="pg" id="pg-profs">
+      <div class="abas" id="pf-abas"></div>
+      <div class="barra"><div class="cx-b"><i data-ic="magnifying-glass-b"></i><input id="pf-q" type="search" placeholder="Nome, e-mail, cidade ou registro" oninput="PF.q=this.value;PF.n=40;renderProfs()"></div>
+        <select id="pf-plano" aria-label="Plano" onchange="PF.plano=this.value;renderProfs()"><option value="">Todos os planos</option><option value="essencial">Essencial</option><option value="profissional">Profissional</option><option value="clinica">Clínica</option></select>
+        <select id="pf-ord" aria-label="Ordem" onchange="PF.ord=this.value;renderProfs()"><option value="novo">Mais recentes</option><option value="nome">Nome</option><option value="vence">Vence antes</option></select>
+        <span id="prof-bulk" class="bts"></span></div>
+      <div id="plist"></div>
+    </section>
+
+    <section class="pg" id="pg-assina"><div id="fin-resumo"></div><div class="dois"><div><h2>Vencem nos próximos 7 dias</h2><div id="vencer-list"></div></div><div><h2>Comprovantes a conferir</h2><div id="comp-list"></div></div></div>
+      <h2>Vencidos que continuam com acesso</h2><p class="aj">Já passou do prazo, contando a carência de quem é recorrente, mas a conta segue liberada.</p><div id="vencidos-box"></div></section>
+
+    <section class="pg" id="pg-espera"><div class="abas" id="wl-filters"></div><div class="barra"><div class="cx-b"><i data-ic="magnifying-glass-b"></i><input id="wl-q" type="search" placeholder="Nome, cidade ou especialidade" oninput="renderWaitlist()"></div><span id="wl-funnel" class="aj"></span><span id="wl-bulk" class="bts"></span></div><div id="wl-list"></div></section>
+
+    <section class="pg" id="pg-suporte"><div class="sup"><div id="suplist"></div><div id="sup-conv"></div></div></section>
+
+    <section class="pg" id="pg-contas"><div class="dois"><div><h2>Procurar conta</h2><form class="barra" onsubmit="buscarUsuario();return false"><div class="cx-b"><i data-ic="magnifying-glass-b"></i><input id="us-q" type="search" placeholder="E-mail ou parte dele"></div><button class="bt">Buscar</button></form><div id="us-list"></div></div>
+      <div><h2>Contas que o profissional excluiu</h2><p class="aj">Exclusão definitiva. Ficam só e-mail, motivo e data.</p><div id="exclusoes-box"></div></div></div></section>
+
+    <section class="pg" id="pg-encontros"><p class="aj">Aparecem no mural da aba Rede do painel da clínica. Área sem encontro mostra "Em breve".</p><div id="re-list"></div></section>
+    <section class="pg" id="pg-inscr"><div class="barra"><div class="cx-b"><i data-ic="magnifying-glass-b"></i><input id="insc-q" type="search" placeholder="Nome, e-mail ou roda" oninput="renderInscricoes()"></div><select id="insc-f" aria-label="Situação" onchange="renderInscricoes()"><option value="">Todas</option><option value="g">Sem convite do grupo</option><option value="e">Sem e-mail enviado</option></select><span class="bts" id="insc-sel"></span></div><div id="insc-lista"></div></section>
+    <section class="pg" id="pg-convites"><p class="aj">Quem participou de uma roda e marcou interesse na rede. O botão abre o WhatsApp com a mensagem pronta e marca como enviado.</p>
+      <div class="barra"><div class="cx-b"><i data-ic="magnifying-glass-b"></i><input id="roda-q" type="search" placeholder="Nome ou cidade" oninput="rodaF.q=this.value;renderRoda()"></div><div class="seg" id="roda-resp"><button class="ft on" data-v="todas" onclick="rodaSetResp('todas')">Todas</button><button class="ft" data-v="sim" onclick="rodaSetResp('sim')">Sim</button><button class="ft" data-v="talvez" onclick="rodaSetResp('talvez')">Talvez</button></div>
+        <label class="ck"><input type="checkbox" id="roda-pend" onchange="rodaF.soPend=this.checked;renderRoda()">Só não enviados</label><label class="ck"><input type="checkbox" id="roda-np" onchange="rodaF.incluirNaoProf=this.checked;renderRoda()">Incluir estudantes e interessados</label><span class="aj" id="roda-prog"></span></div><div id="roda-lista"></div></section>
+    <section class="pg" id="pg-certs"><p class="aj">Crie a roda, divulgue o link ou o QR de presença e emita os certificados por e-mail depois.</p><div id="certs-lista"></div></section>
+
+    <section class="pg" id="pg-blog"><div class="barra"><div class="cx-b"><i data-ic="magnifying-glass-b"></i><input id="bl-q" type="search" placeholder="Título ou autor" oninput="renderBlogList()"></div><select id="bl-f" aria-label="Situação" onchange="renderBlogList()"><option value="">Todos</option><option value="publicado">Publicados</option><option value="rascunho">Rascunhos</option></select><span class="aj" id="bl-bio-hint"></span></div><div id="bl-list"></div></section>
+
+    <section class="pg" id="pg-editor"><div class="edt"><div class="cartao edt-t"><input type="hidden" id="bl-id">
+        <textarea id="bl-titulo" rows="1" placeholder="Título" oninput="blSlugAuto();blSeoPreview();cresce(this)"></textarea>
+        <input id="bl-subtitulo" placeholder="Linha fina, opcional">
+        <div class="bl-tb" role="toolbar" aria-label="Formatação"></div>
+        <div id="bl-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Texto" data-ph="Escreva aqui. Selecione um trecho e use os botões acima pra formatar."></div></div>
+      <aside class="edt-l"><div class="cartao"><div class="bts"><button class="bt" onclick="salvarBlog(true)">Publicar</button><button class="bt cl" onclick="salvarBlog(false)">Salvar rascunho</button></div><p class="st" id="bl-status" role="status"></p>
+          <label class="c"><span>Data de publicação</span><input id="bl-data" type="date"><small>Em branco, usa a de hoje.</small></label>
+          <label class="c"><span>Tema</span><select id="bl-tema"><option value="">Escolher</option><option value="rd">Redução de danos</option><option value="clinica">Clínica e cuidado</option><option value="politica">Política de drogas</option><option value="saude">Saúde mental</option><option value="familia">Família e vínculos</option><option value="ciencia">Ciência e evidências</option><option value="historias">Histórias e vivências</option></select></label>
+          <label class="c"><span>Tags, separadas por vírgula</span><input id="bl-tags"></label></div>
+        <div class="cartao"><h3>Autoria</h3><label class="c"><span>Profissional da rede</span><select id="bl-autor-sel" onchange="blAutorSel()"><option value="">Escolher</option></select></label><div id="bl-autor-prev" hidden></div><label class="c"><span>Ou um nome de fora da rede</span><input id="bl-autor" oninput="blAutorManual()"></label></div>
+        <div class="cartao"><h3>Capa</h3><div id="bl-capa-prev"></div><div class="bts"><label class="bt cl">Escolher imagem<input type="file" accept="image/*" id="bl-capa" onchange="blCapaSel(this)" hidden></label><button class="bt tx" onclick="blCapaRm()">Remover</button></div></div>
+        <div class="cartao"><h3>Como aparece no Google</h3><label class="c"><span>Resumo</span><textarea id="bl-resumo" rows="3" oninput="blSeoPreview()" placeholder="De 120 a 160 caracteres."></textarea></label><label class="c"><span>Endereço</span><input id="bl-slug" oninput="this.dataset.touched='1';blSeoPreview()"></label><div id="bl-seo"></div></div></aside></div></section>
+
+    <section class="pg" id="pg-banners"><div class="dois"><div><div class="tt"><h2>No topo do blog</h2><button class="bt cl" onclick="limparBanner();gav('g-banner')">Novo banner</button></div><p class="aj">Giram no topo. Sem nenhum ativo, o blog usa os banners padrão.</p><div id="bn-list"></div></div>
+      <div><div class="tt"><h2>Na tela inicial do app</h2><button class="bt cl" onclick="gav('g-noticia')">Nova notícia</button></div><p class="aj">Notícias em rodízio, com link para o site de origem.</p><div id="nt-list"></div></div></div></section>
+
+    <section class="pg" id="pg-comunicado"><div class="dois"><div class="cartao"><p class="nl"><b id="nl-count"></b><span id="nl-origem"></span></p><label class="c"><span>Assunto</span><input id="cm-subject" oninput="prevCom()"></label><label class="c"><span>Mensagem, em texto ou HTML</span><textarea id="cm-html" rows="12" oninput="prevCom()"></textarea></label>
+        <div class="bts"><button class="bt" onclick="enviarComunicado(true)">Enviar teste para mim</button><button class="bt cl" onclick="modeloLancamento();prevCom()">Usar modelo</button><button class="bt pg-t" onclick="enviarComunicado(false)">Enviar para todos</button></div><p class="st" id="cm-status" role="status"></p></div>
+      <div><h2>Prévia</h2><iframe id="cm-prev" title="Prévia do e-mail" sandbox="" class="cm-prev"></iframe></div></div></section>
+
+    <section class="pg" id="pg-bio"><div class="bio"><div class="cartao"><label class="c"><span>Nome</span><input id="bio-nome" oninput="bioPush()"></label><label class="c"><span>Subtítulo</span><input id="bio-subt" oninput="bioPush()"></label>
+        <div class="c"><span>Tema</span><div id="bio-temas" class="bio-temas"></div></div><label class="c"><span>Cor de destaque</span><input id="bio-cor" type="color" value="#8FE06B" oninput="bioPush()"></label>
+        <h3>Links</h3><div id="bio-links"></div><button class="bt cl" onclick="bioAddLink()">Adicionar link</button><h3>Perguntas frequentes</h3><div id="bio-faq"></div><button class="bt cl" onclick="bioAddFaq()">Adicionar pergunta</button>
+        <div class="bts fim"><button class="bt" onclick="salvarBioSite()">Salvar e publicar</button><button class="bt cl" onclick="window.open('/dichavando/','_blank')">Abrir página</button><button class="bt tx" onclick="bioCopiar()">Copiar link</button></div><p class="st" id="bio-status" role="status"></p></div>
+      <iframe id="bio-frame" src="about:blank" title="Prévia da página"></iframe></div></section>
+
+    <section class="pg" id="pg-uso"><div id="uso-box"></div><div class="dois"><div><h2>Contas novas por mês</h2><div class="cartao" id="growth"></div></div><div><h2>Visitas nas páginas públicas</h2><div id="visitas-box"></div></div></div><h2>Totais</h2><div id="kpis"></div></section>
+    <section class="pg" id="pg-notas"><div class="dois"><div><h2>O que acham do app</h2><div id="aval-box"></div></div><div><h2>Avaliações de profissionais</h2><p class="aj">Escritas por pacientes. Remover apaga de vez.</p><div id="av-list"></div></div></div></section>
+  </main>
+</div>
+
+<!-- formulários em gaveta: ficam no documento porque o motor lê os campos pelo id -->
+<div class="gav" id="g-encontro" hidden><div class="gav-v"></div><aside role="dialog" aria-modal="true" aria-label="Encontro"><header><h2>Encontro da rede</h2></header><div class="gav-c"><input type="hidden" id="re-id">
+  <label class="c"><span>Área do mural</span><select id="re-area"><option value="interv">Grupos de intervisão</option><option value="rodas">Rodas de conversa</option><option value="eventos">Eventos internos</option></select></label><label class="c"><span>Título</span><input id="re-titulo"></label><label class="c"><span>Quem facilita ou detalhe, opcional</span><input id="re-sub"></label>
+  <div class="l2"><label class="c"><span>Data</span><input id="re-data" type="date"></label><label class="c"><span>Hora</span><input id="re-hora" placeholder="20h"></label></div><label class="c"><span>Link da sala ou inscrição, opcional</span><input id="re-link"></label><label class="c"><span>Etiqueta, opcional</span><input id="re-tag" placeholder="Online"></label><label class="c"><span>Gravação no YouTube, opcional</span><input id="re-video"></label><p class="st" id="re-status"></p></div>
+  <footer><button class="bt" onclick="salvarEventoRede()">Salvar encontro</button></footer></aside></div>
+
+<div class="gav" id="g-roda" hidden><div class="gav-v"></div><aside role="dialog" aria-modal="true" aria-label="Nova roda"><header><h2>Nova roda com certificado</h2></header><div class="gav-c"><label class="c"><span>Título</span><input id="ce-titulo"></label><div class="l2"><label class="c"><span>Data</span><input id="ce-data" type="date"></label><label class="c"><span>Carga horária</span><input id="ce-carga" placeholder="1 hora"></label></div><div class="l2"><label class="c"><span>Modalidade</span><input id="ce-mod" value="Online"></label><label class="c"><span>Local de emissão</span><input id="ce-local" value="Vitória/ES"></label></div>
+  <label class="c"><span>Modelo do certificado</span><select id="ce-modelo"><option value="b">B, moderno</option><option value="a">A, clássico</option></select></label><p class="st" id="ce-status" role="status"></p></div><footer><button class="bt" onclick="criarEvento()">Criar roda</button></footer></aside></div>
+
+<div class="gav" id="g-inscr" hidden><div class="gav-v"></div><aside role="dialog" aria-modal="true" aria-label="Importar inscrições"><header><h2>Importar inscrições</h2></header><div class="gav-c"><label class="c"><span>Roda</span><input id="insc-roda"></label><label class="c"><span>Quando</span><input id="insc-quando" placeholder="02/12 às 19h"></label><label class="c"><span>Respostas do Google Forms, uma pessoa por linha</span><textarea id="insc-paste" rows="8" placeholder="Maria Clara, maria@email.com, 27 99999-8888"></textarea><small>Nome, e-mail e WhatsApp, em qualquer ordem. O cabeçalho é ignorado.</small></label><div id="insc-prev"></div></div><footer><button class="bt" onclick="inscPreview()">Conferir</button></footer></aside></div>
+
+<div class="gav" id="g-banner" hidden><div class="gav-v"></div><aside role="dialog" aria-modal="true" aria-label="Banner do blog"><header><h2>Banner do blog</h2></header><div class="gav-c"><input type="hidden" id="bn-id"><label class="c"><span>Título</span><input id="bn-titulo"></label><label class="c"><span>Frase curta</span><input id="bn-texto"></label><div class="l2"><label class="c"><span>Botão</span><input id="bn-cta"></label><label class="c"><span>Link</span><input id="bn-url"></label></div><div class="l2"><label class="c"><span>Cor</span><select id="bn-cor"><option value="app">Verde, app</option><option value="cuidado">Azul, busca por cuidado</option><option value="pro">Roxo, profissionais</option></select></label><label class="c"><span>Ordem</span><input id="bn-ordem" type="number" value="0"></label></div><label class="ck"><input type="checkbox" id="bn-ativo" checked>Ativo</label>
+  <h3>Imagem</h3><p class="aj">1600 por 320. Com imagem, ela ocupa o banner inteiro e o texto fica de reserva.</p><div id="bn-img-prev"></div><div class="bts"><label class="bt cl">Enviar imagem<input type="file" accept="image/*" id="bn-img" onchange="bnImgSel(this)" hidden></label><button class="bt tx" onclick="bnImgRm()">Remover</button></div><label class="c"><span>Ou o endereço de uma imagem</span><input id="bn-imgurl" oninput="_bnImg=this.value.trim();bnImgRender()"></label><p class="st" id="bn-status" role="status"></p></div><footer><button class="bt" onclick="salvarBanner()">Salvar banner</button></footer></aside></div>
+
+<div class="gav" id="g-noticia" hidden><div class="gav-v"></div><aside role="dialog" aria-modal="true" aria-label="Notícia do app"><header><h2>Notícia no app</h2></header><div class="gav-c"><label class="c"><span>Manchete</span><input id="nt-manchete"></label><label class="c"><span>Link</span><input id="nt-link" placeholder="https://"></label><label class="c"><span>Fonte</span><input id="nt-fonte" value="Cannabis Monitor"></label>
+  <h3>Imagem</h3><div class="bts"><label class="bt cl">Enviar e recortar<input type="file" accept="image/*" id="nt-file" onchange="ntCropOpen(this)" hidden></label></div><div id="nt-crop-wrap" style="display:none"><div id="nt-crop"><img id="nt-crop-img" alt="" draggable="false"></div><label class="c"><span>Zoom</span><input type="range" id="nt-zoom" min="1" max="3" step="0.01" value="1" oninput="ntCropZoom(this.value)"></label><p class="aj">Arraste a imagem para posicionar.</p><div class="bts"><button class="bt" onclick="ntCropUse()">Usar esta imagem</button><button class="bt tx" onclick="ntCropCancel()">Cancelar</button></div></div><div id="nt-img-prev"></div><label class="c"><span>Ou o endereço de uma imagem</span><input id="nt-img"></label><p class="st" id="nt-status" role="status"></p></div><footer><button class="bt" onclick="addNoticia()">Colocar no app</button></footer></aside></div>
+
+<div id="modalRoot"></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="../js/icones.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/telas.js"></script>
+</body>
+</html>
