@@ -88,3 +88,14 @@ Ao lançar: o fluxo `.github/workflows/blog-static.yml` precisa incluir `blog/in
 - Limite conhecido: a pontuação é feita no aparelho. Há um teto por jogo contra números absurdos, mas alguém com conhecimento técnico consegue forjar. Por isso, não dar prêmio com base nele.
 
 Antes de lançar: rodar `sql/jogos-ranking-setup.sql` no Supabase e citar o ranking na Política de Privacidade.
+
+## Gente do outro lado (`js/junto.js`, `sql/rede-junto-setup.sql`)
+
+Ninguém escreve nada, então não há moderação. As telas só recebem contagens.
+
+- **Respirar junto:** quem está respirando vira uma luz em volta do círculo. O exercício continua 4-7-8 e começa na hora; com mais gente, a saída do ar varia até 2 segundos por volta, até todos ficarem no mesmo compasso. Sozinho, mostra quantas pessoas respiraram ali na semana.
+- **Mandar força:** depois de registrar uma fissura, o app pergunta "Quer receber força?". Dois "agora não" seguidos e ele para de perguntar; na Pausa há um atalho pra pedir quando quiser. Quem pediu vira um cartão "Tem gente segurando firme agora" na tela inicial dos outros. Um toque manda uma luz, sempre pra quem recebeu menos.
+- O pedido guarda só a conta e a hora, e some em 24 horas. Não guarda substância nem motivo.
+- Sem o SQL, sem internet ou sem conta, as telas funcionam como antes. Na demonstração os números são de exemplo e a tela diz isso.
+
+Antes de lançar: rodar `sql/rede-junto-setup.sql` e citar os dois recursos na Política de Privacidade.

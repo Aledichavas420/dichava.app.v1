@@ -857,4 +857,23 @@ input[type=checkbox]{accent-color:var(--v);width:22px;height:22px;flex:none}
 .rk-novo{display:flex;align-items:center;gap:12px;background:var(--sup);border-radius:24px;padding:14px 16px;margin:16px 0 18px;flex-wrap:wrap}.rk-novo>div{display:flex;align-items:center;gap:14px;flex:1 1 200px}.rk-novo .rk-av{width:58px;height:58px}.rk-novo b{font:800 20px/1.12 var(--t);color:var(--tx)}.rk-novo button{display:inline-flex;align-items:center;gap:7px;border:0;background:none;color:var(--ve);font:700 16px var(--t);min-height:44px;padding:0 2px}.rk-novo button .ic{width:19px;height:19px}
 .rk-dl{margin:0 0 20px;display:grid;gap:3px}.rk-dl dt{font:700 17px/1.2 var(--t);color:var(--tx)}.rk-dl dd{margin:0 0 10px;color:var(--txs);line-height:1.4}
 .rk-sim,.rk-nao{display:block;width:100%;min-height:54px;border:0;border-radius:27px;font:700 17px var(--t);text-align:center}.rk-sim{background:#2A1540;color:#fff}.dkm .rk-sim{background:#FFC93C;color:#2A1540}.rk-nao{background:var(--sup);color:var(--tx);margin-top:8px}
-#mrkjogo h2{font-size:28px;margin:14px 0 8px}#rk-res{color:var(--tx);font-size:17px;line-height:1.42}.rk-obs{margin:14px 0 4px;font-size:15px;line-height:1.4;color:var(--txs)}
+#mrkjogo h2,#mforca h2{font-size:28px;margin:14px 0 8px}#rk-res{color:var(--tx);font-size:17px;line-height:1.42}.rk-obs{margin:14px 0 4px;font-size:15px;line-height:1.4;color:var(--txs)}
+
+/* respirar junto: cada pessoa é uma luz na borda, e respira com o círculo */
+.respci{position:relative;width:min(290px,70vw,33vh);height:min(290px,70vw,33vh);grid-template:100%/100%}.respci .respin{width:62%;height:62%}.roda{position:absolute;inset:0}.roda i{position:absolute;left:0;right:0;top:50%;height:0;transform:rotate(var(--a));animation:vagalume 3.2s ease-in-out var(--d) infinite}.roda i:nth-child(3n){left:6%;right:6%}.roda i:nth-child(3n+1){left:2.5%;right:2.5%}
+.roda i::before{content:"";position:absolute;left:100%;top:50%;width:13px;height:13px;margin:-6.5px;border-radius:50%;background:#FFE08A;box-shadow:0 0 0 6px rgba(255,224,138,.22)}
+@keyframes vagalume{0%,100%{opacity:1}50%{opacity:.45}}
+.roda-t{min-height:24px;margin:min(5.4vh,44px) 0 -10px;color:#E4DBFB;font-size:calc(16px*var(--fz));font-weight:600;text-align:center;line-height:1.35;max-width:300px}.roda-t::first-letter{text-transform:uppercase}
+/* mandar força */
+#h-forca:not(:empty){margin-top:22px}
+.fc{position:relative;overflow:hidden;isolation:isolate;background:#2C1B58;color:#fff;border-radius:26px;padding:20px 20px 22px;display:flex;flex-direction:column;align-items:flex-start;min-height:212px}.fc>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.fc b{font:800 calc(23px*var(--fz))/1.08 var(--t);max-width:9.5em;letter-spacing:-.01em}.fc p{font-size:calc(15.500px*var(--fz));line-height:1.38;margin:8px 0 14px;max-width:13.5em;color:#E4DBFB}
+.fc-b{margin-top:auto;min-height:48px;padding:0 24px;border:0;border-radius:24px;background:#FFC93C;color:#2A1540;font:700 17px var(--t)}.fc-l{margin-top:auto;border:0;background:none;color:#fff;font:700 15.500px var(--t);text-decoration:underline;text-underline-offset:3px;padding:0;min-height:44px}.fc-x{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;color:#C9BBF5;display:grid;place-items:center;font-size:12px}.fc em{font-style:normal;font-size:14px;color:#C9BBF5;margin-top:8px}
+.vg{animation:flutua 4.5s ease-in-out var(--d) infinite}.vg.nova{animation:chega 1.4s ease-out both,flutua 4.5s ease-in-out 1.4s infinite}
+@keyframes flutua{0%,100%{transform:translate(0,0);opacity:1}30%{transform:translate(5px,-6px);opacity:.75}65%{transform:translate(-4px,4px)}}
+@keyframes chega{from{transform:translate(70px,-90px);opacity:0}to{transform:none;opacity:1}}
+.voa{position:absolute;width:15px;height:15px;margin:-8px;border-radius:50%;background:#FFE08A;box-shadow:0 0 0 8px rgba(255,224,138,.28);animation:voa 1.5s cubic-bezier(.3,0,.5,1) forwards}
+@keyframes voa{0%{transform:none}35%{transform:translate(34px,-46px)}70%{transform:translate(96px,-70px)}100%{transform:translate(190px,-230px);opacity:.2}}
+.fc-in{color:var(--tx);font-size:17px;line-height:1.42;margin:0 0 18px}
+@media(max-height:700px){.respf{margin-top:20px}.respc{font-size:40px}.resph{padding-top:0}}
+@media(prefers-reduced-motion:reduce){.roda i,.vg,.vg.nova{animation:none!important}.voa{display:none}}
