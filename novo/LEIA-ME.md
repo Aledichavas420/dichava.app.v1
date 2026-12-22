@@ -30,6 +30,15 @@ Os dados ainda guardam emoji (contas antigas dependem disso). Quem transforma em
 - `js/telas.js`: desenho das telas; `js/demo.js`: dados fictícios
 - Ver sem código: `/novo/portal/?demo=1`
 
+## Admin (`novo/admin/`)
+
+- `js/motor.js`: dados, conta, 2 etapas e ações, cópia do admin atual (mesmas funções do Supabase)
+- `js/telas.js`: desenho das telas. Troca só as funções que desenham; as ações continuam no motor
+- `index.html`: estrutura e formulários em gaveta (os campos mantêm os ids que o motor lê)
+- Menu: Hoje, Pessoas, Rede, Publicar, Acompanhar
+- As mensagens prontas não citam mais o lançamento de agosto. A receita do mês não conta quem está em teste
+- Não existe modo demonstração aqui de propósito: o admin só abre com login e 2 etapas
+
 ## Landing (`novo/landing/`)
 
 - `index.html`, `css/landing.css`, `js/landing.js` (mistura, carta, modo discreto, instalação)
