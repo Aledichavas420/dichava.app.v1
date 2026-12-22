@@ -1,6 +1,6 @@
 // dichava.app — service worker do PAINEL profissional (escopo /clinica/)
 // Cuida das notificações push do profissional (novo agendamento, mensagem, etc.)
-const CACHE = 'dichava-clinica-novo-v3';
+const CACHE = 'dichava-clinica-novo-v4';
 
 self.addEventListener('install', () => self.skipWaiting());
 const META = 'dichava-pro-meta';
