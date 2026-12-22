@@ -143,6 +143,76 @@ viewPacientes = function () {
 /* a busca redesenha a lista: devolve o cursor ao campo */
 debouncedPac = function () { clearTimeout(_pacT); _pacT = setTimeout(() => { if (route !== 'pacientes') return; const e = document.activeElement, eu = e && e.id === 'busca-pac', p = eu ? e.selectionStart : 0; render(); if (eu) { const n = $('#busca-pac'); if (n) { n.focus(); try { n.setSelectionRange(p, p); } catch (x) { } } } }, 200); };
 
+/* ─── FICHA DO PACIENTE ─── */
+const FREQ = { semanal: 'Semanal', quinzenal: 'Quinzenal', mensal: 'Mensal', avulsa: 'Avulsa' };
+const lista2 = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1];
+openPaciente = function (id) {
+  const p = pac(id); if (!p) return;
+  const t = todayISO(), ags = DB.agendamentos.filter(a => a.pacienteId === id).sort((a, b) => (b.data + b.hora).localeCompare(a.data + a.hora)), n = prontsDoPac(id).length, id_ = idade(p.nascimento), ina = (p.status || 'ativo') === 'inativo', c = corDe(p.nome);
+  const px = ags.filter(a => a.data >= t && (a.status === 'agendado' || a.status === 'confirmado')).pop(), at = ags.filter(a => a.status === 'atendido'), fa = ags.filter(a => a.status === 'faltou').length, dv = at.filter(a => !a.pago && meuReg(a)).reduce((s, a) => s + +a.valor, 0);
+  const tel = (p.telefone || '').replace(/\D/g, ''), wa = tel.length >= 10 ? (tel.length <= 11 ? '55' + tel : tel) : '';
+  const cont = `${wa ? `<a href="https://wa.me/${wa}" target="_blank" rel="noopener">${ic('whatsapp-logo')}WhatsApp</a>` : ''}${tel ? `<a href="tel:${tel}">${ic('phone')}Ligar</a>` : ''}${p.email ? `<a href="mailto:${esc(p.email)}">${ic('envelope-simple')}E-mail</a>` : ''}`;
+  const vl = p.valorSessao != null && p.valorSessao !== '' ? brl(+p.valorSessao) + (p.cobranca === 'mensalidade' ? `, mensalidade no dia ${+p.vencimentoDia || 5}` : p.cobranca === 'pacote' ? ', pacote' : ' por sessão') : '';
+  const D = [['Telefone', p.telefone, 'phone'], ['E-mail', p.email, 'envelope-simple'], ['Nascimento', p.nascimento && fmtDate(p.nascimento), 'calendar-blank'], ['Frequência', p.frequencia && (FREQ[p.frequencia] || p.frequencia), 'arrows-clockwise'], ['Valor', vl, 'currency-circle-dollar'], ['Pagamento', p.formaPagamento && (PAG[p.formaPagamento] || p.formaPagamento), 'wallet'], ['CPF', p.cpf, 'identification-card'], ['Endereço', p.endereco, 'map-pin']];
+  const tem = D.filter(d => d[1]), falta = D.filter(d => !d[1]).map(d => d[0] === 'CPF' ? 'CPF' : d[0].toLowerCase()), tags = (p.tags || []).filter(x => x.toLowerCase() !== 'ativo');
+  const ac = (i, l, f, k = '') => `<button class="fa-b${k}" onclick="${f}">${ic(i)}<span>${l}</span></button>`;
+  openModal(`<div class="modal wide fichap"><div class="fp-top" style="background:${c[0]};color:${c[1]}"><button aria-label="Fechar" class="icon-btn" onclick="closeModal()">${ic('x-b')}</button>
+      <span class="fp-av">${initials(p.nome)}</span><h3>${esc(p.nome)}</h3><p>${[id_ != null ? id_ + ' anos' : '', ina ? 'fora de acompanhamento' : 'em acompanhamento', ...tags.map(esc)].filter(Boolean).join(' · ')}</p>${cont ? `<div class="fp-ct">${cont}</div>` : ''}</div>
+    <div class="modal-body">
+      ${px ? `<button class="fp-px" onclick="closeModal();openAgendamento('${px.id}')"><span class="fp-dt"><b>${px.data.slice(8)}</b>${mesNome(px.data.slice(0, 7)).slice(0, 3).toLowerCase()}</span><span class="tx"><small>Próxima sessão</small><b>${px.data === t ? 'Hoje' : dSem(px.data)[0].toUpperCase() + dSem(px.data).slice(1)}, ${px.hora}</b><small>${esc(px.tipo)}</small></span>${chipSt(px.status)}</button>`
+      : `<button class="fp-px sem" onclick="closeModal();formAgendamento(null,todayISO(),'${id}')"><span class="tx"><b>Sem próxima sessão</b><small>Toque para marcar</small></span>${ic('plus-b')}</button>`}
+      <div class="fa">${ac('calendar-check', 'Agendar', `closeModal();formAgendamento(null,todayISO(),'${id}')`)}${ac('note-pencil', 'Escrever registro', `closeModal();formProntuario('${id}')`)}${ac('notebook', `Prontuário${n ? ` (${n})` : ''}`, `closeModal();prontSelPaciente='${id}';go('prontuarios')`)}${ac('pencil-simple', 'Editar cadastro', `closeModal();formPaciente('${id}')`)}</div>
+      ${ags.length ? `<div class="fp-n"><div><b>${at.length}</b><small>${at.length === 1 ? 'sessão feita' : 'sessões feitas'}</small></div><div><b>${fa}</b><small>${fa === 1 ? 'falta' : 'faltas'}</small></div><div class="${dv ? 'dv' : ''}"><b>${dv ? brl(dv) : 'Em dia'}</b><small>${dv ? 'a receber' : 'pagamentos'}</small></div></div>` : ''}
+      ${p.obs ? `<div class="fp-obs">${ic('lightbulb')}<p>${esc(p.obs)}</p></div>` : ''}
+      ${p.emergNome || p.emergTel ? `<div class="fp-em">${ic('lifebuoy')}<span class="tx"><small>Emergência${p.emergParen ? `, ${esc(p.emergParen)}` : ''}</small><b>${esc(p.emergNome || 'Sem nome')}</b></span>${p.emergTel ? `<a class="btn sm" href="tel:${esc(p.emergTel.replace(/[^0-9+]/g, ''))}">${esc(p.emergTel)}</a>` : ''}</div>` : ''}
+      <h4>Dados</h4><dl class="fp-d">${tem.map(d => `<div>${ic(d[2])}<dt>${d[0]}</dt><dd>${esc(d[1])}</dd></div>`).join('')}</dl>
+      ${falta.length ? `<button class="fp-f" onclick="closeModal();formPaciente('${id}',1)"><span>Ainda sem ${lista2(falta)}.</span><b>Completar</b></button>` : ''}
+      ${portalSecHTML(p)}
+      <h4>Histórico</h4>${ags.length ? `<div class="fp-h">${ags.map(x => `<button class="lin" onclick="closeModal();openAgendamento('${x.id}')"><span class="h"><i>${x.hora}</i>${fmtDate(x.data).slice(0, 5)}</span><span class="tx"><b>${esc(x.tipo)}</b><small>${+x.valor ? brl(x.valor) + (x.status === 'atendido' ? (x.pago ? ', pago' : ', em aberto') : '') : fmtDate(x.data).slice(6)}</small></span>${chipSt(x.status)}</button>`).join('')}</div>` : '<p class="nada">Nenhuma consulta ainda.</p>'}
+      <button class="lk fp-in" onclick="togglePacStatus('${id}')">${ina ? 'Reativar paciente' : 'Marcar como inativo'}</button>
+    </div></div>`);
+  if (p.portal && p.portal.ativo) portalCarregarPend(id);
+};
+{ const antes = portalSecHTML; portalSecHTML = function (p) {
+  if (p.portal && p.portal.ativo) return `<section class="fp-pt on">${antes(p)}</section>`;
+  const em = p.email && p.email.trim();
+  return `<section class="fp-pt"><div><h4>Área do paciente</h4><p>${em ? `${esc(primeiro(p.nome))} confirma sessões, pede documentos e prepara o que quer levar. Entra com um código e o e-mail.` : 'Cadastre o e-mail para liberar o acesso.'}</p>${em ? `<button class="btn sm" id="pt-ativar" onclick="portalAtivar('${p.id}')">Liberar acesso</button>` : `<button class="btn sm" onclick="closeModal();formPaciente('${p.id}')">Cadastrar e-mail</button>`}</div><svg viewBox="0 0 120 130" aria-hidden="true"><rect x="26" y="8" width="72" height="134" rx="15" fill="#2A1540"/><rect x="33" y="18" width="58" height="120" rx="8" fill="#fff"/><path d="M33 26a8 8 0 0 1 8-8h42a8 8 0 0 1 8 8v24H33Z" fill="#FFC93C"/><rect x="40" y="42" width="44" height="32" rx="7" fill="#fff" stroke="#2A1540" stroke-width="3"/><path d="M52 58l7 7 13-14" fill="none" stroke="#1F8A46" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="40" y="84" width="20" height="26" rx="6" fill="#A6E0B1"/><rect x="64" y="84" width="20" height="26" rx="6" fill="#FFC2D9"/></svg></section>`;
+}; }
+
+/* ─── CADASTRO: o essencial aberto, o resto em blocos ─── */
+const opc = (id, l, v, ex = '') => `<div class="opc" data-p="${id}">${l.map(([k, n]) => `<button type="button" class="${k === v ? 'on' : ''}" aria-pressed="${k === v}" onclick="opcSel(this,'${k}')">${n}</button>`).join('')}</div><select id="${id}" class="hide" ${ex}>${l.map(([k, n]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${n}</option>`).join('')}</select>`;
+function opcSel(b, k) { const d = b.parentElement, s = $('#' + d.dataset.p); s.value = k; [...d.children].forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); s.dispatchEvent(new Event('change')); resumos(); }
+function resumos() {
+  const g = i => { const e = $('#' + i); return e ? e.value.trim() : ''; }, tx = i => { const e = $('#' + i); return e && e.value ? e.selectedOptions[0].text : ''; };
+  const R = { at: [tx('f-freq'), g('f-valorsess') ? brl(+g('f-valorsess')) : '', tx('f-formapg')], em: [g('f-emnome'), g('f-empar')], dc: [g('f-cpf'), g('f-end')], ob: [g('f-tags'), g('f-obs')] };
+  for (const k in R) { const e = $('#rs-' + k); if (e) { const v = R[k].filter(x => x && x !== '-').join(', '); e.textContent = v || 'opcional'; e.classList.toggle('tem', !!v); } }
+  const n = g('f-nome'), a = $('#fc-av'); if (a) { const c = corDe(n); a.textContent = n ? initials(n) : ''; a.style.background = n ? c[0] : ''; a.style.color = n ? c[1] : ''; if (!n) a.innerHTML = ic('user'); }
+}
+formPaciente = function (id, tudo) {
+  const p = id ? pac(id) : { nome: '', tags: [] }, op = tudo || innerWidth > 860 ? 'open' : '', cb = p.cobranca === 'pacote' || p.cobranca === 'mensalidade' ? p.cobranca : 'avulso';
+  const F = (i, l, v, x = '') => `<div class="field"><label for="${i}">${l}</label><input id="${i}" value="${esc(v || '')}" ${x}></div>`;
+  const B = (k, i, t, h) => `<details class="blc" ${op}><summary>${ic(i)}<span><b>${t}</b><small id="rs-${k}"></small></span>${ic('caret-down-b')}</summary><div>${h}</div></details>`;
+  openModal(`<div class="modal fcad"><div class="modal-head"><span class="avatar" id="fc-av"></span><h3>${id ? 'Editar cadastro' : 'Novo paciente'}</h3><button aria-label="Fechar" class="icon-btn" onclick="closeModal()">${ic('x-b')}</button></div>
+    <div class="modal-body">
+      ${F('f-nome', 'Nome completo', p.nome, 'placeholder="Como a pessoa quer ser chamada" required')}
+      <div class="row2">${F('f-tel', 'Telefone', p.telefone, 'type="tel" inputmode="tel" placeholder="(00) 00000-0000"')}${F('f-nasc', 'Nascimento', p.nascimento, 'type="date"')}</div>
+      ${F('f-email', 'E-mail', p.email, 'type="email" inputmode="email" placeholder="Libera a área do paciente"')}
+      <div class="field"><label>Situação</label>${opc('f-status', [['ativo', 'Em acompanhamento'], ['inativo', 'Inativo']], (p.status || 'ativo') === 'inativo' ? 'inativo' : 'ativo')}</div>
+      ${B('at', 'calendar-check', 'Atendimento e valores', `<div class="field"><label>Frequência</label>${opc('f-freq', [['semanal', 'Semanal'], ['quinzenal', 'Quinzenal'], ['mensal', 'Mensal'], ['avulsa', 'Avulsa'], ['', 'A definir']], p.frequencia || '')}</div>
+        <div class="field"><label>Cobrança</label>${opc('f-cobranca', [['avulso', 'Por sessão'], ['pacote', 'Pacote'], ['mensalidade', 'Mensalidade']], cb, 'onchange="_cobToggle()"')}</div>
+        <div class="row2"><div class="field"><label id="lbl-valorsess" for="f-valorsess">Valor (R$)</label><input id="f-valorsess" type="number" inputmode="decimal" step="0.01" min="0" value="${p.valorSessao != null && p.valorSessao !== '' ? esc(p.valorSessao) : ''}" placeholder="180"></div>
+        <div class="field"><label for="f-formapg">Forma de pagamento</label><select id="f-formapg">${Object.entries(PAG).map(([k, v]) => `<option value="${k}" ${k === (p.formaPagamento || '') ? 'selected' : ''}>${k ? v : 'A definir'}</option>`).join('')}</select></div></div>
+        <div class="field" id="wrap-venc" style="display:none"><label>Vencimento</label>${opc('f-venc', [['5', 'Dia 5'], ['10', 'Dia 10'], ['20', 'Dia 20']], ['5', '10', '20'].includes(String(p.vencimentoDia)) ? String(p.vencimentoDia) : '5')}</div>
+        <p class="dica">Valor e forma já entram sozinhos ao agendar. Semanal e quinzenal sugerem a série de sessões.</p>`)}
+      ${B('em', 'lifebuoy', 'Contato de emergência', `${F('f-emnome', 'Nome', p.emergNome, 'placeholder="Quem avisar"')}<div class="row2">${F('f-emtel', 'Telefone', p.emergTel, 'type="tel" inputmode="tel" placeholder="(00) 00000-0000"')}${F('f-empar', 'Vínculo', p.emergParen, 'placeholder="Mãe, amigo, cônjuge"')}</div>`)}
+      ${B('dc', 'identification-card', 'Documento e endereço', F('f-cpf', 'CPF', p.cpf, 'inputmode="numeric" placeholder="Usado nos recibos"') + F('f-end', 'Endereço', p.endereco))}
+      ${B('ob', 'note-pencil', 'Observações e etiquetas', `<div class="field"><label for="f-obs">Observações</label><textarea id="f-obs" placeholder="Alergias, condições, combinados">${esc(p.obs || '')}</textarea></div>${F('f-tags', 'Etiquetas, separadas por vírgula', (p.tags || []).join(', '), 'placeholder="casal, retorno"')}`)}
+      ${id ? `<button class="lk exc" onclick="delPaciente('${id}')">${ic('trash')}Mover para a lixeira</button>` : ''}
+    </div><div class="modal-foot"><button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn" onclick="savePaciente('${id || ''}')">Salvar</button></div></div>`);
+  $('.fcad').addEventListener('input', resumos); $('#f-formapg').addEventListener('change', resumos); _cobToggle(); resumos();
+  if (!id) setTimeout(() => { const e = $('#f-nome'); if (e) e.focus(); }, 50);
+};
+
 /* ─── PRONTUÁRIOS ─── */
 { const antes = viewProntuarios; viewProntuarios = function () {
   if (prontSelPaciente && pac(prontSelPaciente)) return antes();
@@ -204,7 +274,7 @@ $('#theme-btn').addEventListener('click', temaIc); { const a = initTheme; initTh
 
 /* ─── dados fictícios da demonstração, com alguns meses de história ─── */
 { const antes = seed; seed = function () {
-  const D = antes(), t = todayISO(), P = D.pacientes, g = (n, nasc, tel, st, tags) => { const p = { id: uid(), nome: n, nascimento: nasc, telefone: tel, email: '', cpf: '', endereco: '', tags: tags || [], obs: '', status: st || 'ativo', criadoEm: now() }; P.push(p); return p.id; };
+  const D = antes(), t = todayISO(), P = D.pacientes; Object.assign(P[0], { frequencia: 'semanal', valorSessao: 180, formaPagamento: 'pix', emergNome: 'Helena Souza', emergTel: '(11) 95555-0102', emergParen: 'irmã' }); const g = (n, nasc, tel, st, tags) => { const p = { id: uid(), nome: n, nascimento: nasc, telefone: tel, email: '', cpf: '', endereco: '', tags: tags || [], obs: '', status: st || 'ativo', criadoEm: now() }; P.push(p); return p.id; };
   const mm = t.slice(5, 7), a = P[0].id, b = P[1].id, r = g('Rafael Nogueira', `1991-${mm}-24`, '(11) 95555-0140'), l = g('Lívia Campos', '1985-08-30', '(11) 95555-0177', 'ativo', ['casal']), m = g('Mateus Prado', '1979-01-17', '(21) 95555-0121'); g('Teresa Amaral', '1968-05-09', '(11) 95555-0163', 'inativo');
   const ag = (p, d, h, st, tp, v, pg) => D.agendamentos.push({ id: uid(), pacienteId: p, data: addDaysISO(t, d), hora: h, duracao: 50, tipo: tp || 'Consulta', status: st, valor: v || 180, formaPagamento: pg ? 'pix' : '', pago: !!pg, obs: '', criadoEm: now() });
   ag(r, 0, '17:00', 'confirmado'); [[a, 7, '09:00'], [b, 1, '10:00'], [l, 1, '14:00', 'Terapia de casal', 260], [m, 2, '16:00'], [r, 3, '11:00'], [l, 8, '14:00', 'Terapia de casal', 260]].forEach(x => ag(x[0], x[1], x[2], x[1] < 3 ? 'confirmado' : 'agendado', x[3], x[4]));
