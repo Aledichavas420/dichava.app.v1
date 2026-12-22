@@ -251,7 +251,7 @@ if(self!==top&&!(function(){try{return top.location.origin===location.origin&&/[
     <span class="resp-o"><i></i><i></i><i></i></span>
     <span class="resp-t"><b>A vontade é uma onda.</b><small>Respire com ela por dois minutos</small></span>
   </button>
-  <div class="tit"><h2>Jogos</h2></div>
+  <div class="tit"><h2>Jogos</h2><button class="tit-a rk-ir" onclick="RANK.abre()" data-ic="trophy">Ranking</button></div>
   <div class="seg jg-abas" id="jg-abas" role="tablist"><button data-g="acalmar" role="tab" onclick="JG.aba('acalmar')">Acalmar</button><button data-g="pensar" role="tab" onclick="JG.aba('pensar')">Pensar</button><button data-g="agitar" role="tab" onclick="JG.aba('agitar')">Agitar</button></div>
   <div class="jogos" data-g="acalmar">
     <button class="jogo" style="background:#EFD9A7;color:#2A1540" onclick="abrirJogo('areia')"><svg viewBox="0 0 180 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><g fill="none" stroke="#CBA867" stroke-width="5" stroke-linecap="round"><path d="M-6 44C40 24 80 62 186 34M-6 60C40 40 80 78 186 50M-6 76C30 60 60 82 74 86M-6 92C24 78 48 92 66 100M-6 108C24 96 44 106 62 114M-6 124C20 114 40 120 62 128"/><ellipse cx="124" cy="104" rx="56" ry="42"/><ellipse cx="124" cy="104" rx="42" ry="31"/></g><path d="M96 106c0-16 14-23 30-23s27 9 27 22-12 18-29 18-28-5-28-17z" fill="#8D84A6"/><path d="M106 98q6-8 18-8" stroke="#CFC8DB" stroke-width="5" stroke-linecap="round" fill="none"/></svg><b>Jardim de areia</b><small>Desenhe com o ancinho</small></button>
@@ -466,6 +466,7 @@ if(self!==top&&!(function(){try{return top.location.origin===location.origin&&/[
       <div class="gv-over" id="gv-over">
         <h3 id="gv-over-t">Fim de jogo</h3>
         <p id="gv-over-p">A vontade já não está igual a quando você começou. Respira.</p>
+        <button class="gv-rank" id="gv-rank" onclick="RANK.abre(JG.tipo)" hidden></button>
         <button class="gv-btn" onclick="restartJogo()">Jogar de novo</button>
         <button class="gv-btn ghost" onclick="fecharJogo()">Voltar</button>
       </div>
@@ -486,6 +487,20 @@ if(self!==top&&!(function(){try{return top.location.origin===location.origin&&/[
     </div>
   </div>
 </div>
+
+<!-- RANKING DOS JOGOS -->
+<div class="V" id="vrank">
+  <div class="gv-top"><button class="gv-exit" onclick="RANK.volta()" data-ic="arrow-left-b">Voltar</button><div class="gv-title">Ranking</div></div>
+  <div class="rk-jogos" id="rk-jogos"></div>
+  <div class="seg rk-per" id="rk-per"><button data-s="0" onclick="RANK.periodo(false)">Esta semana</button><button data-s="1" onclick="RANK.periodo(true)">De sempre</button></div>
+  <div class="rk-corpo" id="rk-corpo" aria-live="polite"></div>
+  <div class="rk-pe" id="rk-pe"></div>
+</div>
+<div class="ov" id="mrkjogo" onclick="if(event.target===this)closeMod('mrkjogo')"><div class="sheet"><div class="sp"><h2>Quer entrar no ranking?</h2><p id="rk-res"></p>
+  <div class="rk-novo"><div id="rk-novo"></div><button onclick="RANK.sortear()" data-ic="shuffle">Sortear outro</button></div>
+  <dl class="rk-dl"><dt>Aparece</dt><dd>Esse apelido e seus melhores resultados nos jogos.</dd><dt>Nunca aparece</dt><dd>Nome, e-mail, registros, substâncias e o que você escreve.</dd></dl>
+  <button class="rk-sim" onclick="RANK.aceitar(this)">Participar</button><button class="rk-nao" onclick="RANK.recusar()">Agora não</button>
+  <p class="rk-obs">Dá pra sair quando quiser, na tela do ranking. Seus resultados são apagados.</p></div></div></div>
 
 <!-- JOGO DA MEMÓRIA -->
 <div class="V" id="vmemoria">
@@ -1522,6 +1537,7 @@ if(self!==top&&!(function(){try{return top.location.origin===location.origin&&/[
 <script src="js/cartas.js"></script>
 <script src="js/jogos.js"></script>
 <script src="js/jogos-novos.js"></script>
+<script src="js/ranking.js"></script>
 <script src="js/dichavaldo.js"></script>
 <script src="js/inicio.js"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3b58cc2b102843daaecbda3d0b7fffaf"}'></script>

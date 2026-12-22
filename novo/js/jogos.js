@@ -5,7 +5,7 @@ const JG = (() => {
   const K = '#2A1540', TAU = Math.PI * 2, el = i => document.getElementById(i);
   const cv = el('game-cv'), x = cv.getContext('2d'), tela = el('gv-tela');
   const calmo = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const guarda = (k, v) => ls('dr_jg_' + k + '_' + uid(), v), le = k => ls('dr_jg_' + k + '_' + uid());
+  const chave = k => 'dr_jg_' + k + '_' + (k === 'areia' ? uid().slice(0, 8) + '_local' : uid()), guarda = (k, v) => ls(chave(k), v), le = k => ls(chave(k));   // a imagem da areia é grande: sem o id completo na chave, não entra na cópia da conta
   const sorte = (a, b) => a + Math.random() * (b - a), um = l => l[Math.random() * l.length | 0], entre = (v, a, b) => Math.max(a, Math.min(b, v));
   let W = 380, H = 500, g = null, raf = 0, tipo = '', faisca = [];
 
@@ -56,7 +56,7 @@ const JG = (() => {
 
   function comeca() {
     cancelAnimationFrame(raf); if (g && g.fim) g.fim(); g = null; faisca = []; const j = JOGOS[tipo];
-    el('gv-over').classList.remove('on'); el('gv-svg').hidden = true; cv.style.display = ''; botoes(null); dica(''); placar(0); mede(); const h = H; j.inicia(); mede();
+    el('gv-over').classList.remove('on'); el('gv-rank').hidden = true; el('gv-svg').hidden = true; cv.style.display = ''; botoes(null); dica(''); placar(0); mede(); const h = H; j.inicia(); mede();
     if (Math.abs(H - h) > 1) { if (g && g.fim) g.fim(); g = null; j.inicia(); }   // os botões mudaram a altura do palco: começa já na medida certa
   }
   abrirJogo = function (t) {
@@ -68,10 +68,12 @@ const JG = (() => {
   };
   restartJogo = () => comeca();
   fecharJogo = function () { cancelAnimationFrame(raf); if (g && g.fim) g.fim(); g = null; tipo = ''; _tet = null; el('gv-pad').classList.remove('on'); el('gv-over').classList.remove('on'); botoes(null); showV('vapp'); };
+  const avisaFim = (jogo, pontos) => document.dispatchEvent(new CustomEvent('jogo:fim', { detail: { jogo, pontos } }));
   const RESPIRO = ['A vontade já não está igual a quando você começou. Respira.', 'Sua cabeça descansou um pouco. Bebe uma água?', 'Uns minutos a menos de fissura. Isso conta.'];
   fimJogo = function (n) {
     const b = gBest(tipo), rec = n > b; if (rec) { gSetBest(tipo, n); el('gv-best').textContent = n; try { confete(); } catch (e) { } }
     vib(20); fecha(rec ? 'Novo recorde: ' + n : n + ' ' + JOGOS[tipo].conta, um(RESPIRO)); if (g) { const d = g.desenha; g = null; cancelAnimationFrame(raf); d(); }
+    avisaFim(tipo, n);
   };
 
   /* ═══ Flappy Marola ═══ */
@@ -181,5 +183,5 @@ const JG = (() => {
   const aba = n => { document.querySelectorAll('#jg-abas button').forEach(b => { const on = b.dataset.g === n; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); }); document.querySelectorAll('#p-jogos .jogos[data-g]').forEach(j => j.hidden = j.dataset.g !== n); try { localStorage.setItem('dr_jg_aba', n); } catch (e) { } };
   try { aba(localStorage.getItem('dr_jg_aba') || 'acalmar'); } catch (e) { aba('acalmar'); }
 
-  return { K, TAU, x, cv, tela, el, novo, roda, comeca, mede, dica, placar, botoes, fecha, estoura, guarda, le, sorte, um, entre, calmo, aba, RESPIRO, bola, oval, caixa, risco, letra, morro, nuvem, fundo, folha, pinta, get W() { return W; }, get H() { return H; }, get tipo() { return tipo; }, get jogo() { return g; } };
+  return { FIG, figura, K, TAU, x, cv, tela, el, novo, roda, comeca, mede, dica, placar, botoes, fecha, estoura, avisaFim, guarda, le, sorte, um, entre, calmo, aba, RESPIRO, bola, oval, caixa, risco, letra, morro, nuvem, fundo, folha, pinta, get W() { return W; }, get H() { return H; }, get tipo() { return tipo; }, get jogo() { return g; } };
 })();

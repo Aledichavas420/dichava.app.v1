@@ -74,6 +74,17 @@ Ao lançar: o fluxo `.github/workflows/blog-static.yml` precisa incluir `blog/in
 
 - A estante fica logo abaixo da respiração, em três abas: Acalmar, Pensar e Agitar.
 - `jogos.js` é a base (palco, toque, desenho, fim de jogo) e refaz os cinco que já existiam: Flappy Marola, bolhas, blocos, ping-pong e memória. Mesmos recordes de antes.
-- `jogos-novos.js` traz os novos: Jardim de areia, Caixinha de música, Colorir, Cada tinta no seu pote e Pedra sobre pedra. O que a pessoa cria fica só no aparelho (`dr_jg_*`).
+- `jogos-novos.js` traz os novos: Jardim de areia, Caixinha de música, Colorir, Cada tinta no seu pote e Pedra sobre pedra. O que a pessoa cria fica em `dr_jg_*` e entra na cópia da conta, menos o jardim de areia, que é uma imagem grande e fica só no aparelho.
 - Pra criar outro: `JG.novo('id', { nome, conta, inicia() { JG.roda({ passo, desenha, baixo, move, solta }) } })` e um botão com `abrirJogo('id')`.
 - Consertos em relação ao app atual: a velocidade não muda mais com a tela do celular (em telas de 120 Hz os jogos corriam em dobro) e a dica não some depois de jogar o Flappy.
+
+### Ranking (`js/ranking.js`, `sql/jogos-ranking-setup.sql`)
+
+- Vale para Pedras, Flappy, Bolhas, Ping-pong, Blocos e Tintas. Os jogos de acalmar não têm placar, de propósito, e a memória fica de fora.
+- No primeiro resultado o app pergunta. "Agora não" vale pra sempre; só volta se a pessoa abrir o ranking e tocar em Participar.
+- O apelido é sorteado (figura + jeito + número). Não existe campo de texto, então não há o que moderar. O banco guarda só três números, e nenhuma função devolve id, nome ou e-mail.
+- Duas listas: da semana (vira na segunda, horário de Brasília) e de sempre. Sair do ranking ou excluir a conta apaga os resultados.
+- Sem internet, o melhor resultado espera e sobe junto do próximo.
+- Limite conhecido: a pontuação é feita no aparelho. Há um teto por jogo contra números absurdos, mas alguém com conhecimento técnico consegue forjar. Por isso, não dar prêmio com base nele.
+
+Antes de lançar: rodar `sql/jogos-ranking-setup.sql` no Supabase e citar o ranking na Política de Privacidade.
