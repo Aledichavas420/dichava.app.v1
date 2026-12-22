@@ -6,6 +6,7 @@ Reconstrução visual do app do paciente. O app em produção (`/index.html` na 
 - `css/app.css`: todo o visual (cores e tipografia no topo, modo escuro logo abaixo)
 - `css/base.css`: estrutura herdada de telas internas, em camada baixa
 - `js/visual.js`: ícones, rostos de humor, cena da tela inicial, capas, tutorial e imagens de compartilhar
+- `js/cartas.js`: cartas ilustradas de substância (Vai misturar) e de reflexão (tarô)
 - `js/motor.js`: dados, conta, regras e conteúdo. Mesmas chaves `dr_*` e mesmas tabelas do app atual
 - `js/dichavaldo.js`: conversa com o Dichavaldo
 - `js/icones.js`: Phosphor Icons (MIT)

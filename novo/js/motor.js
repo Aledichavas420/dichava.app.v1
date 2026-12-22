@@ -1686,7 +1686,7 @@ function renderInstall(){
   if(localStorage.getItem('dr_install_dismiss_'+uid())){c.innerHTML='';return;}
   const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
   if(!window._deferredPrompt&&!isIOS){c.innerHTML='';return;}
-  c.innerHTML=`<div class="installc"><div class="installc-ic">📲</div><div class="installc-b"><div class="installc-t">Tenha o dichava na tela inicial</div><div class="installc-d">${isIOS?'Toque em Compartilhar → "Adicionar à Tela de Início"':'Acesso rápido e notificações, como um app'}</div></div>${isIOS?'':'<button class="installc-go" onclick="instalarApp()">Instalar</button>'}<button aria-label="Fechar" title="Fechar" class="installc-x" onclick="fecharInstall()">✕</button></div>`;
+  c.innerHTML=`<div class="installc"><div class="installc-ic">📲</div><div class="installc-b"><div class="installc-t">Tenha o dichava na tela inicial</div><div class="installc-d">${isIOS?'Toque em Compartilhar e depois em "Adicionar à Tela de Início"':'Acesso rápido e notificações, como um app'}</div></div>${isIOS?'':'<button class="installc-go" onclick="instalarApp()">Instalar</button>'}<button aria-label="Fechar" title="Fechar" class="installc-x" onclick="fecharInstall()">✕</button></div>`;
 }
 async function instalarApp(){
   const p=window._deferredPrompt;if(!p)return;p.prompt();try{await p.userChoice;}catch(e){}window._deferredPrompt=null;renderInstall();

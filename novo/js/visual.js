@@ -421,7 +421,6 @@ setAvatares = function () { _av0(); document.querySelectorAll('.av-meu').forEach
 
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.snd[data-snd]').forEach(s => { const a = s.querySelector('.capa'); if (a) a.innerHTML = capaSom(s.dataset.snd); });
-  const tb = document.getElementById('tarot-broto'); if (tb) tb.innerHTML = brotoSVG();
   const pb = document.getElementById('plns-broto'); if (pb) pb.innerHTML = brotoSVG();
   const mic = document.getElementById('micbtn'); if (mic) mic.innerHTML = ic('microphone');
   limpaArvore(document.body);
