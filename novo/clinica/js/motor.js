@@ -2871,8 +2871,6 @@ async function carregarPerfil(){
     if(!p){ v.innerHTML='<div class="card" style="padding:22px;max-width:560px"><b>Você ainda não tem um perfil público.</b><p style="color:var(--txs);font-size:15px;margin-top:8px">Crie seu perfil profissional no <b>app dichava</b> (área do profissional) para aparecer na rede e receber pacientes.</p></div>'; return; }
     const mod=(p.modalidade||'').includes('online')&&(p.modalidade||'').includes('presencial')?'Online e presencial':(p.modalidade||'').includes('online')?'Online':'Presencial';
     const st={pendente:'Em análise',aprovado:'Aprovado',rejeitado:'Reprovado',reaprovar:'Em análise (edição)'}[p.status]||p.status||'-';
-    // mesma regra da view profissionais_pub: Profissional, Clínica ou quem já estava antes da mudança
-    const foraDir=p.diretorio_legado===false&&!['profissional','clinica'].includes(p.plano);
     v.innerHTML=`<div class="card" style="padding:22px;max-width:620px">
       <div class="cell-user" style="margin-bottom:14px"><div class="avatar" style="width:54px;height:54px;font-size:19px">${initials(p.nome)}</div><div><b style="font-size:17px">${esc(p.nome)}</b><div style="color:var(--txs);font-size:15px">${esc(p.tipo_prof||'')}${p.reg?' · '+esc(p.reg):''}</div><span class="chip ${p.status==='aprovado'?'v':(p.status==='rejeitado'?'e':'a')}" style="margin-top:4px">${st}</span></div></div>
       ${p.bio?`<div class="pro-field"><div class="lbl">Bio</div><div class="val">${esc(p.bio)}</div></div>`:''}
@@ -2885,10 +2883,7 @@ async function carregarPerfil(){
       </div>
       <button class="btn" style="margin-top:16px" onclick="editarPerfilPanel()"><i data-ic="pencil-simple"></i>Editar perfil público</button>
       <p style="font-size:14px;color:var(--txm);margin-top:10px">Alterações no perfil público passam por <b>nova aprovação</b> da equipe. A <b>disponibilidade de agendamento</b> você define em <b>Configurações</b>.</p>
-      ${foraDir?`<div style="margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--cin)">
-        <div style="font-weight:700;font-size:15.5px">Seu plano não inclui o diretório</div>
-        <div style="font-size:14px;color:var(--txs);margin-top:3px">No Essencial, o painel é para o seu uso e o perfil não aparece na rede. O diretório faz parte dos planos <b>Profissional</b> e <b>Clínica</b>.</div>
-      </div>`:`<div style="margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--cin)">
+      <div style="margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--cin)">
         <div style="display:flex;align-items:center;gap:12px">
           <div style="flex:1">
             <div style="font-weight:700;font-size:15.5px">${p.oculto_diretorio?'<i data-ic="eye-slash"></i>Perfil oculto no diretório':'<i data-ic="eye"></i>Perfil visível no diretório'}</div>
@@ -2896,7 +2891,7 @@ async function carregarPerfil(){
           </div>
           <button class="btn ${p.oculto_diretorio?'':'ghost'} sm" style="white-space:nowrap" onclick="toggleOcultoDiretorio(${p.oculto_diretorio?'true':'false'})">${p.oculto_diretorio?'Mostrar no diretório':'Ocultar do diretório'}</button>
         </div>
-      </div>`}
+      </div>
     </div>
     <div class="card jornada-card" style="padding:22px;max-width:620px;margin-top:16px">
       <div class="sec-title" style="margin-top:0">Como o paciente te vê</div>
@@ -2951,7 +2946,6 @@ async function carregarPerfil(){
         <div class="bb-preview"><div class="bb-phone"><iframe id="bio-frame" src="/bio/?preview=1" title="Prévia"></iframe></div><div style="font-size:13px;color:var(--txm);text-align:center;margin-top:8px">Prévia ao vivo</div></div>
       </div>
     </div>`:`<div class="card" style="padding:18px;max-width:620px;margin-top:16px"><p style="font-size:15px;color:var(--txs)">Configure sua clínica no servidor pra ter um <b>link na bio</b>.</p></div>`}`;
-    if(foraDir){ const j=v.querySelector('.jornada-card'); if(j) j.remove(); }
     _bioProf=p; _bioCfg=(p.bio_config&&typeof p.bio_config==='object')?p.bio_config:{}; _bioLinks=Array.isArray(p.bio_links)?p.bio_links.slice():[];
     if(!_bioCfg.fundo&&p.capa)_bioCfg.fundo={tipo:'preset',v:p.capa};
     bbInit();
