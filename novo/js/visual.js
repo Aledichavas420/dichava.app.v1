@@ -391,6 +391,20 @@ goPg = function (id, btn) {
   const sc = document.querySelector('#' + id + ' .sc'); if (sc) sc.scrollTop = 0;
   corDaBarra();
 };
+/* aba que ainda não abriu fica no lugar, com cadeado, e conta como libera */
+const _gates0 = aplicarGatesFuncoes;
+aplicarGatesFuncoes = function () {
+  _gates0();
+  document.querySelectorAll('#bnav .ni').forEach(b => { const f = b.style.display === 'none'; b.classList.toggle('tranc', f); b.style.display = ''; });
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('#bnav .ni.tranc'); if (!b) return;
+  e.stopPropagation(); e.preventDefault(); const f = FEATURES.find(x => x.pg === b.dataset.p);
+  toast(`${b.querySelector('span').textContent} abre com ${f.gate.reg} registros ou ${f.gate.dias} dias de app.`, 3600);
+}, true);
+/* o lembrete não atropela o passeio de boas-vindas nem a primeira visita */
+const _notif0 = notif;
+notif = function (i, t, s) { if (document.querySelector('#vtutorial.on,.ov.on') || !ls('dr_tut_' + uid())) return; _notif0(i, t, s); };
 const _showV0 = showV;
 showV = function (id) { _showV0(id); const v = document.querySelector('.V.on'); document.getElementById('shell').dataset.v = v ? v.id : ''; corDaBarra(); };
 function corDaBarra() {

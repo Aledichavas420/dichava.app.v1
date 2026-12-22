@@ -92,7 +92,7 @@
     var go=D.getElementById('az-go'), no=D.getElementById('az-no'); if(!go) return;
     go.addEventListener('click',function(){ fechar(); abrirDichavaldo(); });
     no.addEventListener('click',fechar);
-    var iv=setInterval(function(){ if(seen()||done){clearInterval(iv);return;} if(naHome()){ abrir(); clearInterval(iv); } }, 800);
+    var calmo=0; /* espera uns 6s sem nenhuma outra janela aberta */ var iv=setInterval(function(){ if(seen()||done){clearInterval(iv);return;} calmo=naHome()?calmo+1:0; if(calmo>=8){ abrir(); clearInterval(iv); } }, 800);
   }
   if(D.readyState==='loading') D.addEventListener('DOMContentLoaded',init); else init();
 })();
