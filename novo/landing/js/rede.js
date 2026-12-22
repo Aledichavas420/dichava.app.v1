@@ -10,7 +10,7 @@ async function nlSub(ev){
   btn.disabled=true; var old=btn.textContent; btn.textContent='Enviando…';
   try{
     if(!_NLSB) throw new Error('sem conexão');
-    var r=await _NLSB.rpc('newsletter_add',{p_email:email,p_consent:true,p_origem:'landing'});
+    var r=await _NLSB.rpc('newsletter_add',{p_email:email,p_consent:true,p_origem:window.NL_ORIGEM||'landing'});
     if(r.error) throw r.error;
     msg.className='sim'; msg.textContent='Pronto, você está na lista.';
     document.getElementById('nlform').reset();

@@ -58,3 +58,14 @@ Ao trocar as pastas atuais por estas, conferir os caminhos `../js`, `../img` e `
 - `icones/` e `manifest-1/2/3.webmanifest`: um conjunto para cada escolha
 - Modo discreto: nome "Diário", abertura e ícone neutros (`manifest-discreto.webmanifest`)
 - O celular só troca o ícone de quem já instalou se a pessoa adicionar de novo à tela inicial
+
+## Blog (`blog/`)
+
+- `index.html` é a lista (busca, temas, quem escreve, avisos) e também abre um texto por `?p=slug`, como o atual. Lê as mesmas tabelas: `blog_posts`, `blog_banners`, `profissionais_pub`.
+- `js/capas.js` tem uma cena desenhada por tema. Vira cartaz do tema e capa de quem não tem foto (ou se a foto falhar).
+- `js/modelo.js` é o desenho das páginas. O navegador e o gerador usam o mesmo arquivo, então não há dois visuais pra manter.
+- `tools/gen-blog.mjs` cria `blog/p/<slug>/`, escreve a lista dentro do `index.html` e atualiza o `sitemap.xml`. Pra testar sem banco: `node tools/gen-blog.mjs --dados textos.json --saida pasta/`.
+- Endereços novos: `?tema=rd`, `?autor=Nome`, `?q=palavra`.
+- Mudou em relação ao atual: os sete textos de exemplo saíram (se o banco falhar, aparece "Tentar de novo", não texto inventado); o carrossel de avisos não roda sozinho; as páginas prontas passam a contar visita; a newsletter do rodapé marca origem `blog`.
+
+Ao lançar: o fluxo `.github/workflows/blog-static.yml` precisa incluir `blog/index.html` no `git add`, porque agora a lista também é gerada.
