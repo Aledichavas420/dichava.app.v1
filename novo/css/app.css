@@ -817,3 +817,25 @@ input[type=checkbox]{accent-color:var(--v);width:22px;height:22px;flex:none}
 /* login com a paisagem do app */
 .auth{padding:0 0 40px;overflow-y:auto}.auth-c{height:calc(214px + var(--st));background:#FFC93C;overflow:hidden}.auth-c svg{width:100%;height:100%;display:block}.auth>.volta{position:absolute;left:16px;top:calc(var(--st) + 14px);background:#fff;color:#2A1540}.auth>.marca,.auth>.acard{margin-inline:var(--g)}.auth .marca{margin-block:24px 20px;font-size:42px}
 #micone h2,#icone-op{padding-inline:var(--g)}#micone h2{margin-bottom:6px}
+
+/* jogos: estante em abas, palco que ocupa a altura toda e botões embaixo */
+.jg-abas{margin:0 var(--g) 14px}.jogos[hidden]{display:none}.jogo.larga{grid-column:1/-1}.jogo.larga svg{left:auto;width:min(70%,260px)}
+#vgame .gv-stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:4px var(--g) calc(14px + var(--sb))}
+#vgame .gv-stage>*{width:100%;max-width:480px;margin-inline:auto}
+#vgame .gv-hud{margin-bottom:12px}.gv-hud[hidden]{display:none}
+.gv-tela{position:relative;flex:1;min-height:0;border-radius:26px;overflow:hidden}
+#game-cv{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;border-radius:0;touch-action:none;-webkit-user-select:none;user-select:none}
+#gv-svg{position:absolute;inset:0;display:grid;place-items:center}#gv-svg[hidden]{display:none}#gv-svg svg{width:100%;height:100%;border-radius:26px}#gv-svg [data-r]{cursor:pointer;transition:fill .18s}
+#vgame .gv-hint{min-height:46px;margin:12px auto 0;text-align:left;max-width:480px}
+.gv-tools{display:flex;gap:8px;margin-top:10px!important;overflow-x:auto;scrollbar-width:none;flex:none;flex-wrap:wrap}.gv-tools[hidden]{display:none}
+.gv-tools button{min-height:46px;padding:0 16px;border-radius:23px;border:0;background:#2C1F54;color:#fff;font-family:var(--t);font-weight:700;font-size:16px;display:inline-flex;align-items:center;gap:8px;flex:none}.gv-tools button .ic{width:18px;height:18px}
+.gv-tools button[aria-pressed=true]{background:#fff;color:#2A1540}.gv-tools button.forte{background:#FFC93C;color:#2A1540}.gv-tools button:disabled{opacity:.4}
+.gv-tools .cores{display:flex;gap:9px;overflow-x:auto;scrollbar-width:none;width:calc(100% + 2*var(--g));margin:0 calc(-1*var(--g));padding:5px var(--g);flex:none}.gv-tools button.cor{width:46px;height:46px;min-height:46px;padding:0;border-radius:50%}.gv-tools button.cor[aria-pressed=true]{box-shadow:0 0 0 3px #1B1038,0 0 0 6px #fff}
+#vgame .gv-pad.on{margin:10px auto 6px;max-width:360px}
+.gv-over{border-radius:0;z-index:5}
+.mem-front svg{width:78%;height:78%}.mem-card.done .mem-front{background:none;opacity:1}.mem-card.done{opacity:.5;transition:opacity .3s .3s}.mem-back::after{content:"";width:34%;height:34%;border-radius:50%;background:#7A5CC9}.mem-card:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
+#mem-grid{max-width:440px;gap:10px}
+@media(max-height:700px){#vgame .gv-hud{margin-bottom:8px}.gv-score span{font-size:28px}.gv-tools button{min-height:44px;padding:0 13px;font-size:15px}}
+#p-jogos .jg-abas button.on,.dkm #p-jogos .jg-abas button.on{background:#fff;color:#2A1540}
+#vmemoria .mem-stage{padding-bottom:calc(18px + var(--sb))}#mem-grid{flex:1;min-height:0;max-height:640px;grid-auto-rows:minmax(0,1fr)}#mem-grid .mem-card{aspect-ratio:auto;height:100%}.mem-front svg{max-width:96px;max-height:96px}.mem-back::after{width:34px;height:34px}
+.gv-over p{text-align:left;padding:0}

@@ -69,3 +69,11 @@ Ao trocar as pastas atuais por estas, conferir os caminhos `../js`, `../img` e `
 - Mudou em relação ao atual: os sete textos de exemplo saíram (se o banco falhar, aparece "Tentar de novo", não texto inventado); o carrossel de avisos não roda sozinho; as páginas prontas passam a contar visita; a newsletter do rodapé marca origem `blog`.
 
 Ao lançar: o fluxo `.github/workflows/blog-static.yml` precisa incluir `blog/index.html` no `git add`, porque agora a lista também é gerada.
+
+## Jogos da Pausa (`js/jogos.js`, `js/jogos-novos.js`)
+
+- A estante fica logo abaixo da respiração, em três abas: Acalmar, Pensar e Agitar.
+- `jogos.js` é a base (palco, toque, desenho, fim de jogo) e refaz os cinco que já existiam: Flappy Marola, bolhas, blocos, ping-pong e memória. Mesmos recordes de antes.
+- `jogos-novos.js` traz os novos: Jardim de areia, Caixinha de música, Colorir, Cada tinta no seu pote e Pedra sobre pedra. O que a pessoa cria fica só no aparelho (`dr_jg_*`).
+- Pra criar outro: `JG.novo('id', { nome, conta, inicia() { JG.roda({ passo, desenha, baixo, move, solta }) } })` e um botão com `abrirJogo('id')`.
+- Consertos em relação ao app atual: a velocidade não muda mais com a tela do celular (em telas de 120 Hz os jogos corriam em dobro) e a dica não some depois de jogar o Flappy.

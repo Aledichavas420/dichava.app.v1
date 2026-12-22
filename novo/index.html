@@ -251,6 +251,25 @@ if(self!==top&&!(function(){try{return top.location.origin===location.origin&&/[
     <span class="resp-o"><i></i><i></i><i></i></span>
     <span class="resp-t"><b>A vontade é uma onda.</b><small>Respire com ela por dois minutos</small></span>
   </button>
+  <div class="tit"><h2>Jogos</h2></div>
+  <div class="seg jg-abas" id="jg-abas" role="tablist"><button data-g="acalmar" role="tab" onclick="JG.aba('acalmar')">Acalmar</button><button data-g="pensar" role="tab" onclick="JG.aba('pensar')">Pensar</button><button data-g="agitar" role="tab" onclick="JG.aba('agitar')">Agitar</button></div>
+  <div class="jogos" data-g="acalmar">
+    <button class="jogo" style="background:#EFD9A7;color:#2A1540" onclick="abrirJogo('areia')"><svg viewBox="0 0 180 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><g fill="none" stroke="#CBA867" stroke-width="5" stroke-linecap="round"><path d="M-6 44C40 24 80 62 186 34M-6 60C40 40 80 78 186 50M-6 76C30 60 60 82 74 86M-6 92C24 78 48 92 66 100M-6 108C24 96 44 106 62 114M-6 124C20 114 40 120 62 128"/><ellipse cx="124" cy="104" rx="56" ry="42"/><ellipse cx="124" cy="104" rx="42" ry="31"/></g><path d="M96 106c0-16 14-23 30-23s27 9 27 22-12 18-29 18-28-5-28-17z" fill="#8D84A6"/><path d="M106 98q6-8 18-8" stroke="#CFC8DB" stroke-width="5" stroke-linecap="round" fill="none"/></svg><b>Jardim de areia</b><small>Desenhe com o ancinho</small></button>
+    <button class="jogo" style="background:#3A2A78;color:#fff" onclick="abrirJogo('caixinha')"><svg viewBox="0 0 180 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><circle cx="24" cy="40" r="5" fill="#5B48A6"/><circle cx="24" cy="70" r="5" fill="#5B48A6"/><circle cx="24" cy="100" r="12" fill="#8ED69B"/><circle cx="24" cy="130" r="5" fill="#5B48A6"/><circle cx="57" cy="40" r="5" fill="#5B48A6"/><circle cx="57" cy="70" r="12" fill="#FFC93C"/><circle cx="57" cy="100" r="5" fill="#5B48A6"/><circle cx="57" cy="130" r="5" fill="#5B48A6"/><circle cx="90" cy="40" r="5" fill="#5B48A6"/><circle cx="90" cy="70" r="5" fill="#5B48A6"/><circle cx="90" cy="100" r="5" fill="#5B48A6"/><circle cx="90" cy="130" r="12" fill="#8FC8FF"/><circle cx="123" cy="40" r="12" fill="#FFB8D2"/><circle cx="123" cy="70" r="5" fill="#5B48A6"/><circle cx="123" cy="100" r="12" fill="#8ED69B"/><circle cx="123" cy="130" r="5" fill="#5B48A6"/><circle cx="156" cy="40" r="5" fill="#5B48A6"/><circle cx="156" cy="70" r="12" fill="#FFC93C"/><circle cx="156" cy="100" r="5" fill="#5B48A6"/><circle cx="156" cy="130" r="5" fill="#5B48A6"/></svg><b>Caixinha de música</b><small>Monte sua melodia</small></button>
+    <button class="jogo" style="background:#FFB8D2;color:#2A1540" onclick="abrirJogo('colorir')"><svg viewBox="0 0 180 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><g transform="translate(116 82)" stroke="#2A1540" stroke-width="4" stroke-linejoin="round"><path transform="rotate(0)" d="M0-16C-20-30-17-54 0-66 17-54 20-30 0-16z" fill="#FFC93C"/><path transform="rotate(45)" d="M0-16C-20-30-17-54 0-66 17-54 20-30 0-16z" fill="#EE5A2A"/><path transform="rotate(90)" d="M0-16C-20-30-17-54 0-66 17-54 20-30 0-16z" fill="#8ED69B"/><path transform="rotate(135)" d="M0-16C-20-30-17-54 0-66 17-54 20-30 0-16z" fill="#fff"/><path transform="rotate(180)" d="M0-16C-20-30-17-54 0-66 17-54 20-30 0-16z" fill="#C4A1FA"/><path transform="rotate(225)" d="M0-16C-20-30-17-54 0-66 17-54 20-30 0-16z" fill="#fff"/><path transform="rotate(270)" d="M0-16C-20-30-17-54 0-66 17-54 20-30 0-16z" fill="#8FC8FF"/><path transform="rotate(315)" d="M0-16C-20-30-17-54 0-66 17-54 20-30 0-16z" fill="#fff"/><circle r="16" fill="#fff"/></g></svg><b>Colorir</b><small>Quatro desenhos</small></button>
+    <button class="jogo" style="background:#2F9B55;color:#fff" onclick="iniciarOnda()"><svg viewBox="0 0 180 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M0 130V96C24 62 58 52 86 60C108 67 110 88 96 94C84 98 76 88 82 80C62 82 54 104 70 114C96 128 150 110 180 96V130Z" fill="#BFF0C9"/><circle cx="146" cy="34" r="13" fill="#FFE08A"/></svg><b>Surfar a onda</b><small>20 minutos, junto</small></button>
+  </div>
+  <div class="jogos" data-g="pensar" hidden>
+    <button class="jogo larga" style="background:#8FC8FF;color:#2A1540" onclick="abrirJogo('tintas')"><svg viewBox="0 0 180 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><g transform="translate(20 38)"><path d="M3 0h30v8q3 2 3 8v66q0 8-8 8H8q-8 0-8-8V16q0-6 3-8z" fill="#EDE6FA"/><path d="M0 73h36v9q0 8-8 8H8q-8 0-8-8z" fill="#EE5A2A"/><path d="M0 57h36v17H0z" fill="#FFC93C"/><path d="M0 40h36v17H0z" fill="#EE5A2A"/></g><g transform="translate(72 38)"><path d="M3 0h30v8q3 2 3 8v66q0 8-8 8H8q-8 0-8-8V16q0-6 3-8z" fill="#EDE6FA"/><path d="M0 73h36v9q0 8-8 8H8q-8 0-8-8z" fill="#5A41A8"/><path d="M0 57h36v17H0z" fill="#5A41A8"/><path d="M0 40h36v17H0z" fill="#FFC93C"/><path d="M0 23h36v17H0z" fill="#5A41A8"/></g><g transform="translate(124 38)"><path d="M3 0h30v8q3 2 3 8v66q0 8-8 8H8q-8 0-8-8V16q0-6 3-8z" fill="#EDE6FA"/><path d="M0 73h36v9q0 8-8 8H8q-8 0-8-8z" fill="#2F9B55"/><path d="M0 57h36v17H0z" fill="#2F9B55"/></g><path d="M-10 128h210v8H-10z" fill="#A9744A"/></svg><b>Cada tinta no seu pote</b><small>Separe as cores, sem pressa</small></button>
+    <button class="jogo" style="background:#EE5A2A;color:#fff" onclick="abrirJogo('tetris')"><svg viewBox="0 0 180 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M60 98h32v-32h32v64H60Z" fill="#FFC93C"/><path d="M124 34h32v96h-32Z" fill="#fff"/><path d="M28 98h32v32H28Z" fill="#7A2408"/></svg><b>Blocos</b><small>Complete linhas</small></button>
+    <button class="jogo" style="background:#D6437F;color:#fff" onclick="abrirMemoria()"><svg viewBox="0 0 180 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><g transform="rotate(-9 70 100)"><rect x="42" y="64" width="50" height="68" rx="9" fill="#FFB8D2"/></g><g transform="rotate(8 126 96)"><rect x="100" y="56" width="50" height="68" rx="9" fill="#fff"/><path d="M125 106c-16-10-18-22-9-26q6-1 9 6q3-7 9-6c9 4 7 16-9 26Z" fill="#D6437F"/></g></svg><b>Jogo da memória</b><small>Ache os pares</small></button>
+  </div>
+  <div class="jogos" data-g="agitar" hidden>
+    <button class="jogo" style="background:#FFB59E;color:#2A1540" onclick="abrirJogo('pedras')"><svg viewBox="0 0 180 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><circle cx="42" cy="58" r="20" fill="#FFE7A6"/><path d="M0 116q90-16 180 0v20H0z" fill="#3F8FE0"/><path d="M66 112c0-12 18-17 48-17s46 6 46 16-20 13-48 13-46-2-46-12z" fill="#8D84A6"/><path d="M78 84c0-11 14-15 36-15s34 6 34 14-14 13-36 13-34-3-34-12z" fill="#C98F7A"/><path d="M92 59c0-9 9-12 23-12s24 4 24 11-10 11-24 11-23-3-23-10z" fill="#7C9A92"/><path d="M100 36c0-7 6-9 15-9s16 3 16 8-7 9-16 9-15-3-15-8z" fill="#fff"/></svg><b>Pedra sobre pedra</b><small>Do rio às estrelas</small></button>
+    <button data-sub="jogos" class="jogo" style="background:#FFC93C;color:#2A1540" onclick="abrirJogo('flap')"><svg viewBox="0 0 180 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><rect x="120" y="0" width="26" height="44" fill="#2F9B55"/><rect x="120" y="98" width="26" height="40" fill="#2F9B55"/><g transform="translate(66 58)"><ellipse rx="25" ry="19" fill="#fff"/><path d="M-7-18v36M7-18v36" stroke="#2A1540" stroke-width="8"/><ellipse cx="-3" cy="-21" rx="12" ry="9" fill="#BFE3FF" transform="rotate(-20)"/><circle cx="17" cy="-3" r="3" fill="#2A1540"/></g></svg><b>Flappy Marola</b><small>Toque pra voar</small></button>
+    <button class="jogo" style="background:#6DB7FF;color:#10243F" onclick="abrirJogo('pop')"><svg viewBox="0 0 180 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><g fill="#fff" fill-opacity=".6"><circle cx="54" cy="100" r="24"/><circle cx="112" cy="72" r="34"/><circle cx="160" cy="112" r="20"/></g><g fill="#fff"><circle cx="46" cy="91" r="6"/><circle cx="100" cy="58" r="8"/><circle cx="154" cy="104" r="5"/></g></svg><b>Estoura bolhas</b><small>Cuidado com os ouriços</small></button>
+    <button class="jogo" style="background:#3A2A78;color:#fff" onclick="abrirJogo('pong')"><svg viewBox="0 0 180 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><rect x="26" y="74" width="9" height="42" fill="#fff"/><rect x="150" y="44" width="9" height="42" fill="#fff"/><rect x="98" y="78" width="12" height="12" fill="#FFC93C"/><path d="M90 40v90" stroke="#8D79D6" stroke-width="4" stroke-dasharray="9 9"/></svg><b>Ping-pong retrô</b><small>Anos 90 puro</small></button>
+  </div>
   <div id="zen-skills" hidden></div>
   <div id="zen-sons">
   <div class="tit"><h2>Sons da natureza</h2></div>
@@ -268,13 +287,6 @@ if(self!==top&&!(function(){try{return top.location.origin===location.origin&&/[
     <button class="snd-time on" data-min="10" onclick="setSomTempo(10,this)">10 min</button>
     <button class="snd-time" data-min="20" onclick="setSomTempo(20,this)">20 min</button>
     <button class="snd-time" data-min="0" onclick="setSomTempo(0,this)" aria-label="Sem parar">Direto</button>
-  </div>
-  </div>
-  <div data-sub="jogos">
-  <div class="tit"><h2>Jogos pra distrair</h2></div>
-  <div class="jogos">
-    <button class="jogo" style="background:#FFC93C;color:#2A1540" onclick="abrirJogo('flap')"><svg viewBox="0 0 180 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><rect x="120" y="0" width="26" height="44" fill="#2F9B55"/><rect x="120" y="98" width="26" height="40" fill="#2F9B55"/><g transform="translate(66 58)"><ellipse rx="25" ry="19" fill="#fff"/><path d="M-7-18v36M7-18v36" stroke="#2A1540" stroke-width="8"/><ellipse cx="-3" cy="-21" rx="12" ry="9" fill="#BFE3FF" transform="rotate(-20)"/><circle cx="17" cy="-3" r="3" fill="#2A1540"/></g></svg><b>Flappy Marola</b><small>Toque pra voar</small></button>
-    <button class="jogo" style="background:#2F9B55;color:#fff" onclick="iniciarOnda()"><svg viewBox="0 0 180 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M0 130V96C24 62 58 52 86 60C108 67 110 88 96 94C84 98 76 88 82 80C62 82 54 104 70 114C96 128 150 110 180 96V130Z" fill="#BFF0C9"/><circle cx="146" cy="34" r="13" fill="#FFE08A"/></svg><b>Surfar a onda</b><small>20 minutos, junto</small></button>
   </div>
   </div>
   <div id="zen-freq">
@@ -297,13 +309,6 @@ if(self!==top&&!(function(){try{return top.location.origin===location.origin&&/[
     <button class="snd" data-snd="serenidade" onclick="toggleSom('serenidade',this)"><span class="capa"></span><span class="playing"><i></i><i></i><i></i></span><h5>Serenidade</h5><p>Calma profunda</p></button>
     <button class="snd" data-snd="ceuazul" onclick="toggleSom('ceuazul',this)"><span class="capa"></span><span class="playing"><i></i><i></i><i></i></span><h5>Céu azul</h5><p>Leveza</p></button>
   </div>
-  </div>
-  <div class="tit"><h2>Mais jogos</h2><span class="premtag">Premium</span></div>
-  <div class="jogos" id="zen-jogos-extra">
-    <button class="jogo" style="background:#EE5A2A;color:#fff" onclick="abrirJogo('tetris')"><svg viewBox="0 0 180 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M60 98h32v-32h32v64H60Z" fill="#FFC93C"/><path d="M124 34h32v96h-32Z" fill="#fff"/><path d="M28 98h32v32H28Z" fill="#7A2408"/></svg><b>Blocos</b><small>Complete linhas</small></button>
-    <button class="jogo" style="background:#3A2A78;color:#fff" onclick="abrirJogo('pong')"><svg viewBox="0 0 180 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><rect x="26" y="74" width="9" height="42" fill="#fff"/><rect x="150" y="44" width="9" height="42" fill="#fff"/><rect x="98" y="78" width="12" height="12" fill="#FFC93C"/><path d="M90 40v90" stroke="#8D79D6" stroke-width="4" stroke-dasharray="9 9"/></svg><b>Ping-pong retrô</b><small>Anos 90 puro</small></button>
-    <button class="jogo" style="background:#6DB7FF;color:#10243F" onclick="abrirJogo('pop')"><svg viewBox="0 0 180 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><g fill="#fff" fill-opacity=".6"><circle cx="54" cy="100" r="24"/><circle cx="112" cy="72" r="34"/><circle cx="160" cy="112" r="20"/></g><g fill="#fff"><circle cx="46" cy="91" r="6"/><circle cx="100" cy="58" r="8"/><circle cx="154" cy="104" r="5"/></g></svg><b>Estoura bolhas</b><small>Foco no agora</small></button>
-    <button class="jogo" style="background:#D6437F;color:#fff" onclick="abrirMemoria()"><svg viewBox="0 0 180 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><g transform="rotate(-9 70 100)"><rect x="42" y="64" width="50" height="68" rx="9" fill="#FFB8D2"/></g><g transform="rotate(8 126 96)"><rect x="100" y="56" width="50" height="68" rx="9" fill="#fff"/><path d="M125 106c-16-10-18-22-9-26q6-1 9 6q3-7 9-6c9 4 7 16-9 26Z" fill="#D6437F"/></g></svg><b>Jogo da memória</b><small>Ache os pares</small></button>
   </div>
   <button class="tbc" onclick="premDo(abrirTbreak)"><svg viewBox="0 0 354 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 150V116C80 84 150 122 220 108S320 76 354 88V150Z" fill="#1F6B3E"/><g transform="translate(284 108)"><path d="M0 0C-4-26-2-46 0-70" stroke="#0E3D23" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M0-30C-30-30-40-50-40-66C-14-66 0-52 0-30Z" fill="#8ED69B"/><path d="M0-46C26-46 38-66 38-82C12-82 0-68 0-46Z" fill="#fff"/></g></svg><b>Pausa de Tolerância</b><small>Um t-break guiado, dia a dia, com check-in e análise no fim</small></button>
   <p class="nota">Se a vontade continuar muito forte, o <button onclick="showV('vcrise')">modo crise</button> tem mais apoio.</p>
@@ -455,9 +460,9 @@ if(self!==top&&!(function(){try{return top.location.origin===location.origin&&/[
 <div class="V" id="vgame">
   <div class="gv-top"><button class="gv-exit" onclick="fecharJogo()" data-ic="x-b">Sair</button><div class="gv-title" id="gv-title">Jogo</div></div>
   <div class="gv-stage">
-    <div class="gv-hud"><div class="gv-score"><span id="gv-score">0</span><small id="gv-score-l">pontos</small></div><div class="gv-score"><span id="gv-best">0</span><small>recorde</small></div></div>
-    <div style="position:relative;width:100%;max-width:380px">
-      <canvas id="game-cv" width="380" height="500"></canvas>
+    <div class="gv-hud" id="gv-hud"><div class="gv-score"><span id="gv-score">0</span><small id="gv-score-l">pontos</small></div><div class="gv-score"><span id="gv-best">0</span><small>recorde</small></div></div>
+    <div class="gv-tela" id="gv-tela">
+      <canvas id="game-cv"></canvas><div id="gv-svg" hidden></div>
       <div class="gv-over" id="gv-over">
         <h3 id="gv-over-t">Fim de jogo</h3>
         <p id="gv-over-p">A vontade já não está igual a quando você começou. Respira.</p>
@@ -465,7 +470,8 @@ if(self!==top&&!(function(){try{return top.location.origin===location.origin&&/[
         <button class="gv-btn ghost" onclick="fecharJogo()">Voltar</button>
       </div>
     </div>
-    <div class="gv-hint" id="gv-hint">Toque para começar</div>
+    <div class="gv-hint" id="gv-hint" aria-live="polite"></div>
+    <div class="gv-tools" id="gv-tools" hidden></div>
     <div class="gv-pad" id="gv-pad">
       <div class="snes-dpad">
         <button class="dpad-cell dpad-hit dpad-left" id="pad-l" aria-label="Mover para esquerda"><i class="tri tri-l"></i></button>
@@ -1514,6 +1520,8 @@ if(self!==top&&!(function(){try{return top.location.origin===location.origin&&/[
 <script src="js/motor.js"></script>
 <script src="js/visual.js"></script>
 <script src="js/cartas.js"></script>
+<script src="js/jogos.js"></script>
+<script src="js/jogos-novos.js"></script>
 <script src="js/dichavaldo.js"></script>
 <script src="js/inicio.js"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3b58cc2b102843daaecbda3d0b7fffaf"}'></script>

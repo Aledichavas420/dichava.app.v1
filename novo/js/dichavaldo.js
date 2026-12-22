@@ -48,7 +48,7 @@
   function pzOpen(){ var s=q('pz-sheet'); s.classList.add('pz-on'); s.setAttribute('aria-hidden','false'); pzVisibility(); if(!started){started=true;greet();} setTimeout(function(){try{box.focus();}catch(_){} pzFitKb();},320); }
   function pzClose(){ var s=q('pz-sheet'); s.classList.remove('pz-on'); s.setAttribute('aria-hidden','true'); pzResetKb(); pzVisibility(); }
   // flutuante: mesmas telas do app atual, e nunca por cima de crise, login, tutorial ou respiração
-  var PZHIDE={va:1,vo:1,vtutorial:1,vlock:1,vresp:1,vcrise:1,vonda:1,vgrd:1};
+  var PZHIDE={va:1,vo:1,vtutorial:1,vlock:1,vresp:1,vcrise:1,vonda:1,vgrd:1,vgame:1,vmemoria:1};
   function pzVisibility(){ var f=q('pz-fab'), ok=false, v=null; if(!f)return;
     try{ var sp=q('splash'); v=D.querySelector('.V.on'); ok=!!(v&&!PZHIDE[v.id]&&!(sp&&!sp.classList.contains('hide'))&&!q('pz-sheet').classList.contains('pz-on')); }catch(e){}
     f.classList.toggle('on',ok); f.classList.toggle('baixo',!!(v&&v.id!=='vapp')); var b=q('demo-banner-app'); f.classList.toggle('alto',!!(b&&b.offsetHeight&&v&&v.id==='vapp')); }
