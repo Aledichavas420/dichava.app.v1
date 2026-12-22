@@ -22,19 +22,20 @@ if(self!==top){try{top.location=self.location;}catch(e){document.documentElement
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="../css/abertura.css">
-<link rel="icon" type="image/png" sizes="192x192" href="../icones/painel-192.png">
-<link rel="apple-touch-icon" href="../icones/painel-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../icones/painel-2-192.png">
+<link rel="apple-touch-icon" href="../icones/painel-2-180.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Painel">
 <link rel="manifest" href="./manifest.webmanifest">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/icone.js" data-quem="painel" data-base="../icones/"></script>
 </head>
 <body>
 <!-- SPLASH DE ABERTURA (painel profissional) -->
 <div id="psplash" aria-hidden="true" tabindex="-1" style="--ab:#2A1540"></div>
 <script src="../js/abertura.js"></script>
-<script>document.getElementById('psplash').innerHTML=abertura((new URLSearchParams(location.search).get('abertura')||'B').toUpperCase(),'painel','../img/dichavaldo.svg');</script>
+<script>document.getElementById('psplash').innerHTML=abertura(proximaAbertura('painel'),'painel','../img/dichavaldo.svg');</script>
 <!-- LOGIN GATE (mesmo login do app) -->
 <div id="gate">
   <div class="gate-arte" id="gate-arte"></div>

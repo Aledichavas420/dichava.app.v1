@@ -73,6 +73,9 @@ viewFerramentas = function (v) {
   ['registro', 'plano'].forEach(k => { FERR[k].loaded = false; $('#f-' + k).addEventListener('toggle', function () { if (this.open) carregarFerramenta(k); }); });
 };
 
+/* ─── configurações: escolha do ícone ─── */
+{ const antes = viewConfig; viewConfig = function () { return antes().replace('<div class="sec-h">Portal</div>', `<div class="sec-h">Ícone na tela inicial</div><div class="card">${ICONE.html()}</div><div class="sec-h">Portal</div>`); }; }
+
 /* ─── tutorial: cena em vez de ícone ─── */
 const TU = ['', 'pagar', 'documentos', 'plano', 'notas', ''];
 { const antes = tutRender; tutRender = function () {

@@ -6,8 +6,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="theme-color" content="#2A1540">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" type="image/png" sizes="192x192" href="../icones/paciente-192.png">
-<link rel="apple-touch-icon" href="../icones/paciente-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../icones/paciente-2-192.png">
+<link rel="apple-touch-icon" href="../icones/paciente-2-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Meu espaço">
@@ -17,11 +17,12 @@
 <link rel="preload" href="../fontes/bagel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="../css/abertura.css">
+<script src="../js/icone.js" data-quem="paciente" data-base="../icones/"></script>
 </head>
 <body>
 <div id="abre" aria-hidden="true" style="--ab:#C9B3FB"></div>
 <script src="../js/abertura.js"></script>
-<script>(function(){var a=document.getElementById('abre');a.innerHTML=abertura((new URLSearchParams(location.search).get('abertura')||'B').toUpperCase(),'paciente','../img/dichavaldo.svg');setTimeout(function(){a.classList.add('hide');setTimeout(function(){a.remove();},450);},1900);})();</script>
+<script>(function(){var a=document.getElementById('abre');a.innerHTML=abertura(proximaAbertura('paciente'),'paciente','../img/dichavaldo.svg');setTimeout(function(){a.classList.add('hide');setTimeout(function(){a.remove();},450);},1900);})();</script>
 <div id="app"><div class="center"><span class="spin dark"></span></div></div>
 <div class="toast" id="toast" role="status"></div>
 

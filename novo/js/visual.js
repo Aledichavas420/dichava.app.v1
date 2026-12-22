@@ -427,3 +427,5 @@ document.addEventListener('DOMContentLoaded', () => {
   _obsTxt.observe(document.body, { childList: true, subtree: true });
   setInterval(montaCena, 60000);
 });
+
+function abrirIcone() { document.getElementById('icone-op').innerHTML = ICONE.html(); openMod('micone'); }

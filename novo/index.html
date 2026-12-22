@@ -14,8 +14,8 @@ if(self!==top){try{top.location=self.location;}catch(e){document.documentElement
 <meta name="apple-mobile-web-app-title" content="dichava">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFC93C">
-<link rel="apple-touch-icon" href="icones/app-180.png">
-<link rel="icon" href="icones/app-180.png">
+<link rel="apple-touch-icon" href="icones/app-2-180.png">
+<link rel="icon" href="icones/app-2-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fontes/gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <title>dichava.app</title>
@@ -25,11 +25,12 @@ if(self!==top){try{top.location=self.location;}catch(e){document.documentElement
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/abertura.css">
 <script src="js/teclado.js"></script>
+<script src="js/icone.js" data-quem="app" data-base="icones/"></script>
 </head>
 <body>
 <div id="splash" aria-hidden="true"></div>
 <script src="js/abertura.js"></script>
-<script>document.getElementById('splash').innerHTML=abertura((new URLSearchParams(location.search).get('abertura')||'B').toUpperCase(),'app','img/dichavaldo.svg');</script>
+<script>document.getElementById('splash').innerHTML=abertura(proximaAbertura('app'),'app','img/dichavaldo.svg');</script>
 <div id="shell" data-pg="p-home">
 
 <!-- ENTRADA -->
@@ -391,7 +392,8 @@ if(self!==top){try{top.location=self.location;}catch(e){document.documentElement
   <div class="tit"><h2>Aparência</h2></div><div class="lista">
     <label class="lin"><span class="lin-ic" data-ic="moon"></span><span class="lin-tx"><b>Modo escuro</b><small>Mais conforto à noite</small></span><span class="tog"><input type="checkbox" id="tog-dark" onchange="salvCfg();applyTheme()"><span class="tsl"></span></span></label>
     <div class="lin col"><span class="lin-ic" data-ic="text-aa"></span><span class="lin-tx"><b>Tamanho do texto</b></span><div id="fz-seg" class="seg"><button type="button" class="fzb on" data-lv="0" onclick="setFontScale(0)">Padrão</button><button type="button" class="fzb" data-lv="1" onclick="setFontScale(1)">Grande</button><button type="button" class="fzb" data-lv="2" onclick="setFontScale(2)">Maior</button></div></div>
-    <label class="lin"><span class="lin-ic" data-ic="eyeglasses"></span><span class="lin-tx"><b>Modo discreto</b><small>O app aparece só como "Diário"</small></span><span class="tog"><input type="checkbox" id="tog-disc" onchange="salvCfg();applyTheme()"><span class="tsl"></span></span></label>
+    <button class="lin" onclick="abrirIcone()"><span class="lin-ic" data-ic="image"></span><span class="lin-tx"><b>Ícone na tela inicial</b><small>Escolha entre três</small></span><i data-ic="caret-right-b"></i></button>
+    <label class="lin"><span class="lin-ic" data-ic="eyeglasses"></span><span class="lin-tx"><b>Modo discreto</b><small>Vira "Diário", com abertura e ícone neutros</small></span><span class="tog"><input type="checkbox" id="tog-disc" onchange="salvCfg();applyTheme();ICONE.aplica()"><span class="tsl"></span></span></label>
     <label class="lin"><span class="lin-ic" data-ic="speaker-high"></span><span class="lin-tx"><b>Sons de interação</b><small>Cliques e conquistas</small></span><span class="tog"><input type="checkbox" id="tog-sfx" onchange="setSfxCfg(this.checked)"><span class="tsl"></span></span></label>
     <label class="lin"><span class="lin-ic" data-ic="squares-four"></span><span class="lin-tx"><b>Mostrar todas as ferramentas</b><small>Sem esperar os desbloqueios</small></span><span class="tog"><input type="checkbox" id="tog-showall" onchange="toggleMostrarTudo(this)"><span class="tsl"></span></span></label>
     <button class="lin" onclick="preverDesbloqueios()"><span class="lin-ic" data-ic="film-strip"></span><span class="lin-tx"><b>Rever telas das ferramentas</b><small>A apresentação de cada função liberada</small></span><i data-ic="caret-right-b"></i></button>
@@ -571,6 +573,7 @@ if(self!==top){try{top.location=self.location;}catch(e){document.documentElement
 </div>
 
 <!-- AGENDAR HORÁRIO (confirmar slot) -->
+<div class="ov" id="micone" onclick="if(event.target===this)closeMod('micone')"><div class="sheet"><div class="sp"></div><h2>Ícone na tela inicial</h2><p class="nota" style="margin:0 0 16px">O discreto não mostra o Dichavaldo. Na hora de adicionar, você também pode mudar o nome que aparece embaixo.</p><div id="icone-op"></div></div></div>
 <div class="ov" id="magendar" onclick="if(event.target===this)closeMod('magendar')"><div class="sheet"><div class="sp">
   <div class="mh"></div>
   <div id="agendar-body"></div>

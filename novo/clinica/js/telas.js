@@ -255,6 +255,12 @@ Object.assign(REDEIC, { rede: ic('handshake'), interv: ic('users-three'), rodas:
 { const IG = { agenda: 'calendar-blank', pacientes: 'users-three', prontuarios: 'notebook', caixa: 'wallet', projecao: 'target', documentos: 'file-text', contratos: 'scroll', mensagens: 'chats-circle', escalas: 'chart-bar', portal: 'device-mobile', perfil: 'user-circle', divulgacao: 'megaphone', rede: 'handshake', backup: 'cloud-check', config: 'gear-six' }, C = ['#A9E4EA', '#A6E0B1', '#D9CBFB', '#FFDF85', '#FFC2B0', '#BFE0FF', '#FFC2D9'];
   GUIA_TOOLS.forEach((t, i) => { if (IG[t.id]) { t.cor = C[i % C.length]; t.ic = `<g transform="scale(.09375)" fill="#2A1540" stroke="none">${IC[IG[t.id]]}</g>`; } }); }
 
+/* ─── CONFIGURAÇÕES: escolha do ícone ─── */
+{ const antes = viewConfig; viewConfig = function () {
+  const h = antes(), i = h.lastIndexOf('<div class="card"', h.indexOf('>Notificações</div>'));
+  return h.slice(0, i) + `<div class="card"><div class="sec-title">Ícone na tela inicial</div><p style="color:var(--txs);margin-bottom:14px">A letra é a mais discreta. Toque para escolher.</p>${ICONE.html()}</div>` + h.slice(i);
+}; }
+
 /* ─── MENU MAIS (celular) ─── */
 abrirMaisMenu = function () {
   const g = [[['prontuarios', 'Prontuários'], ['caixa', 'Caixa'], ['projecao', 'Projeção'], ['documentos', 'Documentos'], ['contratos', 'Contratos']], [['perfil', 'Meu perfil'], ['divulgacao', 'Divulgação'], ...(REDE_VISIVEL ? [['rede', 'Rede']] : []), ['guia', 'Guia do app'], ['config', 'Configurações']]];

@@ -13,11 +13,20 @@
     painel: `<g ${TR}><path d="M6 132V34a12 12 0 0 1 12-12h52l14 16h98a12 12 0 0 1 12 12v82Z" fill="#FFC93C"/><path d="M26 132V56h148v76Z" fill="#fff"/></g><g stroke-width="8" stroke-linecap="round"><path d="M44 78h40" stroke="#1F8A46"/><path d="M44 98h112M100 78h56" stroke="#D9CFE6"/></g>`,
     paciente: `<g ${TR}><path d="M26 20h148a22 22 0 0 1 22 22v44a22 22 0 0 1-22 22h-96l-26 24v-24H26A22 22 0 0 1 4 86V42a22 22 0 0 1 22-22Z" fill="#fff"/></g><path d="M100 92c-26-17-29-39-13-41q9 0 13 11q4-11 13-11c16 2 13 24-13 41Z" fill="#EE5A2A"/>`
   };
+  /* a cada vez que abre, a próxima: A, B, C e de novo; a frase também não repete a anterior */
+  window.proximaAbertura = function (quem) {
+    const p = (new URLSearchParams(location.search).get('abertura') || '').toUpperCase(); if (/^[ABCD]$/.test(p)) return p;
+    if (window.modoDiscreto && modoDiscreto()) return 'D';
+    let n = 0; try { n = (+localStorage.getItem('dichava_abre_' + quem) || 0); localStorage.setItem('dichava_abre_' + quem, n + 1); } catch (e) { n = Math.floor(Math.random() * 3); }
+    return 'BAC'[n % 3];
+  };
+  const frase = quem => { const l = Q[quem].f; let u = -1; try { u = +(localStorage.getItem('dichava_frase_' + quem) ?? -1); } catch (e) { } let n = Math.floor(Math.random() * l.length); if (n === u) n = (n + 1) % l.length; try { localStorage.setItem('dichava_frase_' + quem, n); } catch (e) { } return l[n]; };
   window.ABERTURA = Q;
-  window.abertura = function (op, quem, img, frase) {
-    const q = Q[quem], f = frase || q.f[Math.floor(Math.random() * q.f.length)], b = `<img class="ab-br" src="${img}" alt="">`;
+  window.abertura = function (op, quem, img, fixa) {
+    const q = Q[quem], f = fixa || (op === 'D' ? '' : frase(quem)), b = `<img class="ab-br" src="${img}" alt="">`;
     const logo = `<div class="ab-lg"><b>dichava</b>${q.s ? `<small>${q.s}</small>` : ''}</div>`, fr = `<p class="ab-fr">${f}</p>`;
     const obj = OBJ[quem] ? `<svg class="ab-ob" viewBox="0 0 200 136" aria-hidden="true">${OBJ[quem]}</svg>` : '';
+    if (op === 'D') return '<div class="ab ab-D"><svg viewBox="0 0 120 150" aria-hidden="true"><text x="46" y="132" font-family="Bagel" font-size="150" text-anchor="middle">d</text><path d="M79 44C76 22 88 8 112 5C114 28 101 42 79 44Z" fill="#1F8A46"/></svg></div>';
     let h = '';
     if (op === 'A') h = `<svg class="ab-ceu" viewBox="0 0 390 844" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle class="ab-sol" cx="195" cy="520" r="150" fill="${q.sol}"/><path d="M0 844V560C80 500 170 540 240 556S340 500 390 520V844Z" fill="${q.m1}"/></svg><div class="ab-cena">${b}</div>${obj}<svg class="ab-chao" viewBox="0 0 390 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 300V60C90 10 170 50 240 38S340 0 390 18V300Z" fill="${q.m2}"/></svg><div class="ab-tx">${logo}${fr}</div>`;
     if (op === 'B') h = `<svg class="ab-raio" viewBox="-500 -500 1000 1000" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<path d="M0 0L-62-720H62Z" fill="${q.raio}" transform="rotate(${i * 360 / 14})"/>`).join('')}</svg><div class="ab-tx">${logo}${fr}</div><div class="ab-cena">${b}</div>${obj}`;

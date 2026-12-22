@@ -34,6 +34,8 @@ Ao trocar as pastas atuais por estas, conferir os caminhos `../js`, `../img` e `
 
 ## Abertura e ícones
 
-- `js/abertura.js` e `css/abertura.css`: tela de abertura dos três (app, painel, área do paciente), com cor, objeto e frases de cada um
-- Trocar a versão: `?abertura=A`, `B` (padrão) ou `C` na URL, ou o `'B'` no trecho de abertura de cada `index.html`
-- `icones/`: ícone da tela inicial de cada um
+- `js/abertura.js` e `css/abertura.css`: tela de abertura dos três (app, painel, área do paciente). São três versões (A, B e C) que se revezam a cada vez que abre. Para fixar uma: `?abertura=A`, `B` ou `C` na URL
+- `js/icone.js`: escolha do ícone da tela inicial, em Configurações. Padrão: o d com a folha (`2`). Outras: o Dichavaldo (`1`) e o Dichavaldo de perto (`3`). Fica guardado em `dichava_icone_app`, `dichava_icone_painel` e `dichava_icone_paciente`
+- `icones/` e `manifest-1/2/3.webmanifest`: um conjunto para cada escolha
+- Modo discreto: nome "Diário", abertura e ícone neutros (`manifest-discreto.webmanifest`)
+- O celular só troca o ícone de quem já instalou se a pessoa adicionar de novo à tela inicial
