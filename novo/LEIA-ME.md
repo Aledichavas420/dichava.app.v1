@@ -32,11 +32,13 @@ Os dados ainda guardam emoji (contas antigas dependem disso). Quem transforma em
 
 ## Landing (`novo/landing/`)
 
-- `index.html`, `css/landing.css`, `js/landing.js` (menu, Dichavaldo, mistura, carta, modo discreto, instalação)
+- `index.html`, `css/landing.css`, `js/landing.js` (mistura, carta, modo discreto, instalação)
+- `profissionais.html`, `css/profissionais.css`, `js/profissionais.js` (um dia no painel, ensaio do perfil, planos e dúvidas)
+- `js/base.js`: menu e Dichavaldo, usado pelas duas páginas
 - `js/rede.js`: lista de e-mails e contagem de visita, mesmas chamadas da landing atual
 - `js/dados.js`: cópia da tabela "Vai misturar?" e das cartas do app. Se mudar no app, gerar de novo
 - `telas/`: capturas do app novo em modo demonstração
-- As outras páginas (rede, profissionais, termos, privacidade) ainda são as atuais, por isso os links vão para `/landing/...`
+- As outras páginas (rede, termos, privacidade, segurança, assinatura, base científica, imprensa) ainda são as atuais, por isso os links vão para `/landing/...`
 
 Ao trocar as pastas atuais por estas, conferir os caminhos `../js`, `../img` e `../fontes`.
 

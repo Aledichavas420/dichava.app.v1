@@ -1,34 +1,10 @@
-/* landing do dichava: maioridade, menu, Dichavaldo, mistura, carta, modo discreto e instalação */
-const $ = i => document.getElementById(i), $$ = s => [...document.querySelectorAll(s)];
-const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* landing do dichava: maioridade, mistura, carta, modo discreto e instalação */
+window.FALAS = ['Oi. Eu sou o Dichavaldo.', 'Ei, faz cócegas.', 'Bebeu água hoje?', 'Um dia de cada vez.', 'A vontade é uma onda. Ela passa.', 'Aqui ninguém leva bronca.', 'Vai misturar? Dá uma olhada ali embaixo.'];
 
 /* maioridade: mesma chave da landing atual */
 function ageOk() { try { localStorage.setItem('dr_maior', '1'); } catch (e) { } document.documentElement.classList.add('maior'); $('top').tabIndex = -1; $('top').focus({ preventScroll: true }); }
 function ageNo() { $('idade-b').hidden = true; $('age-no').hidden = false; }
 if (!document.documentElement.classList.contains('maior')) $('idade-b').firstElementChild.focus({ preventScroll: true });
-
-/* menu */
-{
-  const nav = $('nav'), bt = $('nav-m');
-  const fecha = f => $$('.cai.on').forEach(c => { if (c !== f) { c.classList.remove('on'); c.firstElementChild.setAttribute('aria-expanded', false); } });
-  const menu = on => { nav.classList.toggle('on', on); bt.setAttribute('aria-expanded', on); bt.textContent = on ? 'Fechar' : 'Menu'; };
-  bt.onclick = () => menu(!nav.classList.contains('on'));
-  $$('.cai>button').forEach(b => b.onclick = e => { e.stopPropagation(); const c = b.parentNode; fecha(c); b.setAttribute('aria-expanded', c.classList.toggle('on')); });
-  document.addEventListener('click', e => { if (!e.target.closest('.cai')) fecha(); if (e.target.closest('.nav-l a')) { menu(false); fecha(); } });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { fecha(); menu(false); } });
-  const rola = () => { nav.classList.toggle('solta', scrollY > 30); const f = document.querySelector('.fim').getBoundingClientRect(); $('fixo').classList.toggle('on', scrollY > innerHeight && f.top > innerHeight * .8); };
-  addEventListener('scroll', rola, { passive: true }); rola();
-}
-
-/* Dichavaldo olha pra quem mexe na página e fala quando tocam nele */
-{
-  const d = $('dich'), olhos = d.querySelector('.olhos'), F = ['Oi. Eu sou o Dichavaldo.', 'Ei, faz cócegas.', 'Bebeu água hoje?', 'Um dia de cada vez.', 'A vontade é uma onda. Ela passa.', 'Aqui ninguém leva bronca.', 'Vai misturar? Dá uma olhada ali embaixo.'];
-  let n = 0;
-  const olha = (x, y) => { const r = d.getBoundingClientRect(), a = x - r.left - r.width / 2, b = y - r.top - r.height / 2, k = Math.hypot(a, b) || 1, f = Math.min(1, k / 260); olhos.style.transform = `translate(${a / k * 15 * f}px,${-b / k * 11 * f}px)`; };
-  addEventListener('pointermove', e => olha(e.clientX, e.clientY), { passive: true });
-  addEventListener('pointerdown', e => olha(e.clientX, e.clientY), { passive: true });
-  d.onclick = () => { n = (n + 1) % F.length; $('fala').textContent = F[n]; if (!calmo) d.animate([{ transform: 'none' }, { transform: 'scale(1.08,.9)' }, { transform: 'scale(.95,1.07) rotate(-3deg)' }, { transform: 'none' }], { duration: 420, easing: 'ease-out' }); };
-}
 
 /* no computador, a demonstração abre dentro do celular da página */
 {
