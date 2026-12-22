@@ -15,3 +15,19 @@ Reconstrução visual do app do paciente. O app em produção (`/index.html` na 
 Para testar sem conta: `/novo/?demo=1`
 
 Os dados ainda guardam emoji (contas antigas dependem disso). Quem transforma em ícone ou rosto na tela é o `visual.js`.
+
+## Painel da clínica (`novo/clinica/`)
+
+- `index.html`, `css/base.css` (estrutura herdada), `css/app.css` (visual)
+- `js/motor.js`: dados, conta, regras e conteúdo, com as mesmas chaves e tabelas do painel atual
+- `js/telas.js`: desenho das telas (visão geral, agenda em calendário, pacientes, prontuários, caixa, documentos)
+- `js/visual.js`: ícones e ilustrações
+- Ver sem conta: `/novo/clinica/?demo=1`
+
+## Área do paciente (`novo/portal/`)
+
+- `js/motor.js`: login, chamadas `portal_*` e regras, iguais às do portal atual
+- `js/telas.js`: desenho das telas; `js/demo.js`: dados fictícios
+- Ver sem código: `/novo/portal/?demo=1`
+
+Ao trocar as pastas atuais por estas, conferir os caminhos `../js`, `../img` e `../fontes`.

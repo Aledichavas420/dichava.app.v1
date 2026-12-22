@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<script>/* ANTI-CLICKJACKING: se a página for aberta dentro de um <iframe>, quebra pra fora (ou esconde). */
+if(self!==top){try{top.location=self.location;}catch(e){document.documentElement.style.display='none';}}</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<script>/* PORTÃO PRÉ-LANÇAMENTO: profissional sem acesso vai pra landing. Testers entram com ?acesso=dichava-equipe-2026 */
+(function(){var MANUTENCAO=false;if(!MANUTENCAO)return;try{
+  var q=new URLSearchParams(location.search);
+  if(q.get('acesso')==='dichava-equipe-2026'){localStorage.setItem('dr_acesso','1');history.replaceState(null,'',location.pathname);return;}
+  if(localStorage.getItem('dr_acesso')==='1')return;
+}catch(e){}location.replace('/landing/profissionais.html');})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2A1540">
+<title>dichava.app, painel da clínica</title>
+<meta name="description" content="Gestão de clínica: agenda, prontuários e caixa integrados.">
+<link rel="preload" href="../fontes/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fontes/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-pro-192.png">
+<link rel="apple-touch-icon" href="./icon-pro-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Painel dichava">
+<link rel="manifest" href="./manifest.webmanifest">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<!-- SPLASH DE ABERTURA (painel profissional) -->
+<div id="psplash" aria-hidden="true" tabindex="-1">
+  <div class="ps-leaves" id="ps-leaves"></div>
+  <img class="ps-br" src="../img/dichavaldo.svg" alt="">
+  <div class="ps-word">dichava<span>.app</span></div>
+  <div class="ps-label">painel da clínica</div>
+</div>
+<!-- LOGIN GATE (mesmo login do app) -->
+<div id="gate">
+  <div class="gate-arte" id="gate-arte"></div>
+  <div class="gate-card">
+    <div class="gate-word">dichava<span>.app</span></div>
+    <div class="gate-panel-label">painel da clínica</div>
+    <div class="gate-err" id="gate-err"></div>
+    <div id="gate-login">
+      <div class="field"><label>E-mail</label><input id="g-email" type="email" autocomplete="off" placeholder="voce@email.com" onfocus="this.setAttribute('autocomplete','email')"></div>
+      <div class="field"><label>Senha</label><div class="pw-wrap"><input id="g-pw" type="text" autocomplete="off" placeholder="Sua senha" style="-webkit-text-security:disc" onfocus="pwFocus(this,'current-password')"><button type="button" class="pw-eye" aria-label="Mostrar senha" onclick="togPwClin('g-pw',this)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+      <div style="text-align:right;margin:-4px 2px 10px"><a href="#" onclick="event.preventDefault();gateShowReset()" style="font-size:12.5px;color:#4a7856;font-weight:600;text-decoration:none">Esqueci minha senha</a></div>
+      <button class="btn" id="g-btn" onclick="gateLogin()">Entrar</button>
+      <button class="btn ghost" id="g-demo" style="width:100%;justify-content:center;margin-top:10px" onclick="entrarDemo()">Ver demonstração, sem cadastro</button>
+      <div class="gate-note" style="margin-top:8px">Explore o painel completo com dados de exemplo, sem compromisso.</div>
+      <div class="gate-note">Ainda não tem conta? <a href="#" onclick="event.preventDefault();gateShowSignup()">Criar conta profissional</a></div>
+      <div class="gate-note" style="margin-top:10px">É paciente? <a href="#" onclick="event.preventDefault();voltarAoApp()">Voltar ao app dichava</a></div>
+    </div>
+    <div id="gate-reset" class="hide">
+      <div id="reset-form">
+        <div class="gate-info" style="margin-bottom:14px">Digite o e-mail da sua conta. Vamos enviar um link para você criar uma nova senha.</div>
+        <div class="field"><label>E-mail da conta</label><input id="rq-email" type="email" autocomplete="off" placeholder="voce@email.com" onfocus="this.setAttribute('autocomplete','email')"></div>
+        <button class="btn" id="rq-btn" onclick="gateEnviarReset()">Enviar link de redefinição</button>
+      </div>
+      <div id="reset-ok" class="hide" style="text-align:center;padding:6px 2px">
+        <div style="width:56px;height:56px;border-radius:50%;background:#eaf4ec;display:grid;place-items:center;margin:0 auto 14px"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2f7a4d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg></div>
+        <div style="font-size:16px;font-weight:800;color:#1f3d2b">E-mail enviado</div>
+        <p style="font-size:13.5px;color:#5c6b5a;margin-top:8px;line-height:1.5">Enviamos um link de redefinição para <b id="reset-ok-email"></b>. Confira sua caixa de entrada (e o spam). O link abre aqui no painel.</p>
+      </div>
+      <div class="gate-note" style="margin-top:14px"><a href="#" onclick="event.preventDefault();gateShowLogin()">Voltar ao login</a></div>
+    </div>
+    <div id="gate-signup" class="hide">
+      <div style="margin-bottom:12px"><a href="#" onclick="event.preventDefault();gateShowLogin()" style="font-size:13.5px;color:#4a7856;font-weight:700;text-decoration:none">Voltar ao login</a></div>
+      <div class="field"><label>Nome completo</label><input id="s-nome" type="text" autocomplete="name" placeholder="Como você atende (ex: Dra. Ana Lima)"></div>
+      <div class="field"><label>Registro profissional</label><input id="s-reg" type="text" autocomplete="off" placeholder="ex: CRP 06/1234, CRM, CRESS…"></div>
+      <div class="field"><label>WhatsApp / telefone</label><input id="s-tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000"></div>
+      <div class="field"><label>Plano desejado</label><select id="s-plano"></select></div>
+      <div class="field"><label>E-mail</label><input id="s-email" type="email" autocomplete="off" placeholder="voce@email.com" onfocus="this.setAttribute('autocomplete','email')"></div>
+      <div class="field"><label>Senha</label><div class="pw-wrap"><input id="s-pw" type="text" autocomplete="off" placeholder="Crie uma senha segura" style="-webkit-text-security:disc" onfocus="pwFocus(this,'new-password')" oninput="checarSenha(this.value)"><button type="button" class="pw-eye" aria-label="Mostrar senha" onclick="togPwClin('s-pw',this)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+        <div class="pw-req" id="s-pw-req">
+          <div class="pw-ri" data-r="len"><span class="pw-rk"></span> Pelo menos 8 caracteres</div>
+          <div class="pw-ri" data-r="up"><span class="pw-rk"></span> Uma letra maiúscula</div>
+          <div class="pw-ri" data-r="low"><span class="pw-rk"></span> Uma letra minúscula</div>
+          <div class="pw-ri" data-r="num"><span class="pw-rk"></span> Um número</div>
+          <div class="pw-ri" data-r="sym"><span class="pw-rk"></span> Um símbolo (ex: !@#$)</div>
+        </div>
+      </div>
+      <button class="btn" id="s-btn" onclick="gateSignup()">Criar conta profissional</button>
+      <div class="gate-note">Ao criar, seu perfil público passa por uma <b>aprovação</b> antes de aparecer na rede. Você já pode usar o painel na hora.<br>Já tem conta? <a href="#" onclick="event.preventDefault();gateShowLogin()">Entrar</a></div>
+    </div>
+    <div id="gate-notpro" class="hide">
+      <div class="gate-info">Este e-mail está cadastrado como <b>paciente</b> no dichava.app. Esta área é exclusiva para contas <b>profissionais</b>.</div>
+      <div class="gate-info" style="background:#fff6e8;color:#8a5a00;margin-top:10px">Cada e-mail vale para uma conta só. Para atender como profissional, <b>crie uma conta com outro e-mail</b>. Seu app de paciente continua funcionando normalmente.</div>
+      <a class="btn" style="width:100%;justify-content:center;margin-top:14px;text-decoration:none;display:flex" href="#" onclick="event.preventDefault();sairECriarPro()">Criar conta profissional (outro e-mail)</a>
+      <a class="btn ghost" style="width:100%;justify-content:center;margin-top:10px;text-decoration:none;display:flex" href="/">Voltar ao app de paciente</a>
+      <button class="btn ghost" style="width:100%;justify-content:center;margin-top:10px" onclick="gateLogout()">Sair</button>
+    </div>
+    <div id="gate-pending" class="hide">
+      <div class="gate-info" id="gate-pending-tx">Que bom ter você aqui. Seu acesso está <b>em análise</b>: assim que confirmarmos seu cadastro e pagamento, o painel completo abre pra você. Costuma ser rápido.</div>
+      <div id="gate-plano-info" class="gate-info" style="background:var(--vf,#14261c);margin-top:10px;display:none"></div>
+      <a class="btn" style="width:100%;justify-content:center;margin-top:14px;text-decoration:none;display:flex" href="/assinar/" target="_blank" rel="noopener">Ver planos e assinar</a>
+      <button class="btn ghost" id="gate-comp-btn" style="width:100%;justify-content:center;margin-top:10px" onclick="$('#gate-comp-file').click()">Já paguei, enviar comprovante</button>
+      <input id="gate-comp-file" type="file" accept="image/*" style="display:none" onchange="enviarComprovante(this.files[0])">
+      <div id="gate-comp-ok" style="display:none;color:var(--ve);font-size:13px;margin-top:8px;text-align:center">Comprovante enviado! Vamos conferir e liberar.</div>
+      <a class="btn ghost" id="gate-pending-wa" style="width:100%;justify-content:center;margin-top:10px;text-decoration:none;display:flex" href="https://wa.me/5527998715972?text=Ol%C3%A1!%20Fiz%20meu%20cadastro%20no%20painel%20dichava%20e%20quero%20liberar%20meu%20acesso." target="_blank" rel="noopener">Falar no WhatsApp</a>
+      <button class="btn ghost" style="width:100%;justify-content:center;margin-top:10px" onclick="gateLogout()">Sair</button>
+    </div>
+    <div id="gate-confirm" class="hide">
+      
+      <div class="gate-info" style="text-align:center">Conta criada! Enviamos um <b>link de confirmação</b> para <b id="gate-confirm-email">seu e-mail</b>. Abra o link pra ativar seu acesso ao painel.</div>
+      <div class="gate-info" style="background:#fff6e8;color:#8a5a00;margin-top:10px">Não achou? Verifique a caixa de <b>spam / lixo eletrônico</b>. Pode levar alguns minutos.</div>
+      <button class="btn ghost" id="gate-resend-btn" style="width:100%;justify-content:center;margin-top:14px" onclick="reenviarConfirmacao()">Reenviar e-mail de confirmação</button>
+      <div class="gate-note" style="margin-top:12px">Já confirmou? <a href="#" onclick="event.preventDefault();gateShowLogin()">Entrar</a></div>
+    </div>
+    <div class="gate-abraco">Feito pela Rede Dichava</div>
+  </div>
+</div>
+
+<!-- TUTORIAL primeiro acesso -->
+<div id="tut">
+  <div class="tut-card">
+    <div class="tut-hero"><div class="ti" id="tut-ic"></div></div>
+    <div class="tut-body">
+      <h3 id="tut-t">Bem-vindo(a) ao seu Painel</h3>
+      <p id="tut-x">Organize sua prática clínica num só lugar: agenda, pacientes, prontuários e caixa, tudo integrado.</p>
+      <div class="tut-dots" id="tut-dots"></div>
+    </div>
+    <div class="tut-foot">
+      <button class="btn ghost" id="tut-skip" onclick="tutFim()">Pular</button>
+      <button class="btn" id="tut-next" onclick="tutNext()">Próximo</button>
+    </div>
+  </div>
+</div>
+
+<!-- CRIAR / ENTRAR EM CLÍNICA -->
+<div id="clinicgate">
+  <div class="gate-card">
+    
+    <h2>Sua clínica</h2>
+    <div class="gsub">Crie uma clínica ou entre na de um colega com o código.</div>
+    <div class="cl-tabs">
+      <button class="cl-tab on" id="cl-tab-criar" onclick="clTab('criar')">Criar clínica</button>
+      <button class="cl-tab" id="cl-tab-entrar" onclick="clTab('entrar')">Entrar com código</button>
+    </div>
+    <div id="cl-pane-criar">
+      <div class="field"><label>Nome da clínica ou do seu consultório</label><input id="cl-nome" placeholder="Ex.: Clínica Bem-Estar / Consultório Alex" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" readonly onfocus="this.removeAttribute('readonly')"></div>
+      <button class="btn" id="cl-criar" style="width:100%;justify-content:center;padding:13px" onclick="criarClinica()">Criar clínica</button>
+      <div class="gate-note">Você vira o(a) <b>responsável</b> e recebe um código pra convidar sua equipe.</div>
+    </div>
+    <div id="cl-pane-entrar" style="display:none">
+      <div class="field"><label>Código da clínica</label><input id="cl-codigo" placeholder="Ex.: 7KQ2M9" maxlength="8" style="text-transform:uppercase;letter-spacing:2px;font-weight:700"></div>
+      <button class="btn" id="cl-entrar" style="width:100%;justify-content:center;padding:13px" onclick="entrarClinica()">Entrar na clínica</button>
+      <div class="gate-note">Peça o código pra quem administra a clínica.</div>
+    </div>
+  </div>
+</div>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand"><b>dichava</b><small>painel da clínica</small></div>
+    <nav class="ng"><a class="nav-item" data-nav="dash"><span class="ic" data-ic="squares-four"></span><span class="nt">Visão geral</span></a><a class="nav-item" data-nav="agenda"><span class="ic" data-ic="calendar-blank"></span><span class="nt">Agenda</span><span class="badge" id="badge-agenda"></span></a><a class="nav-item" data-nav="pacientes"><span class="ic" data-ic="users-three"></span><span class="nt">Pacientes</span></a><a class="nav-item" data-nav="prontuarios"><span class="ic" data-ic="notebook"></span><span class="nt">Prontuários</span></a><a class="nav-item" data-nav="mensagens"><span class="ic" data-ic="chats-circle"></span><span class="nt">Mensagens</span><span class="badge" id="badge-msgs"></span></a></nav>
+    <nav class="ng"><a class="nav-item" data-nav="caixa"><span class="ic" data-ic="wallet"></span><span class="nt">Caixa</span></a><a class="nav-item" data-nav="projecao"><span class="ic" data-ic="target"></span><span class="nt">Projeção</span></a><a class="nav-item" data-nav="documentos"><span class="ic" data-ic="file-text"></span><span class="nt">Documentos</span></a><a class="nav-item" data-nav="contratos"><span class="ic" data-ic="scroll"></span><span class="nt">Contratos</span></a></nav>
+    <nav class="ng"><a class="nav-item" data-nav="perfil"><span class="ic" data-ic="user-circle"></span><span class="nt">Meu perfil</span></a><a class="nav-item" data-nav="divulgacao"><span class="ic" data-ic="megaphone"></span><span class="nt">Divulgação</span></a><a class="nav-item" data-nav="rede" id="nav-rede" style="display:none"><span class="ic" data-ic="handshake"></span><span class="nt">Rede</span></a><a class="nav-item" data-nav="guia"><span class="ic" data-ic="book-open"></span><span class="nt">Guia do app</span></a><a class="nav-item" data-nav="config"><span class="ic" data-ic="gear-six"></span><span class="nt">Configurações</span></a></nav>
+    <div class="side-foot">
+      <span class="avatar" id="side-av"></span>
+      <div class="who"><b id="side-prof">Profissional</b><span id="side-clin">Minha Clínica</span></div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+            <div style="min-width:0;flex:1">
+        <h1 id="pg-title">Visão geral</h1>
+        <div class="sub" id="pg-sub"></div>
+      </div>
+            <span id="save-dot"></span>
+      <a id="assinar-top" href="/assinar/" target="_blank" rel="noopener" title="Assinar um plano" style="display:none">Assinar</a>
+      <button aria-label="Alternar tema" class="icon-btn" id="theme-btn" title="Tema" data-ic="moon"></button>
+      <button class="btn" id="quick-add" data-ic="plus-b"><span>Novo</span></button>
+    </div>
+    <div id="trial-banner" style="display:none"></div>
+    <div id="renov-banner" style="display:none"></div>
+    <div id="evento-banner" style="display:none;margin:12px 16px 0"></div>
+    <div id="atalho-hint"></div>
+    <div class="content" id="view"></div>
+  </div>
+</div>
+
+<!-- MOBILE NAV -->
+<nav class="mobnav">
+  <a data-nav="dash"><span class="ic" data-ic="house"></span>Início</a>
+  <a data-nav="agenda"><span class="ic" data-ic="calendar-blank"></span>Agenda</a>
+  <a data-nav="pacientes"><span class="ic" data-ic="users-three"></span>Pacientes</a>
+  <a data-nav="mensagens"><span class="ic" data-ic="chats-circle"></span>Mensagens<span class="badge" id="badge-msgs-m"></span></a>
+  <a onclick="abrirMaisMenu()"><span class="ic" data-ic="dots-three-b"></span>Mais</a>
+</nav>
+
+<div class="overlay" id="overlay"></div>
+<div class="toast" id="toast"></div>
+<script src="../js/icones.js"></script>
+<script src="js/visual.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/telas.js"></script>
+</body>
+</html>
