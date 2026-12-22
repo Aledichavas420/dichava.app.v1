@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<script>/* não abre dentro de iframe de terceiros */
+if(self!==top){try{top.location=self.location;}catch(e){document.documentElement.style.display='none';}}
+/* quem indicou (?ref=CODE) fica guardado até a conta ser criada */
+(function(){try{var q=new URLSearchParams(location.search);var r=q.get('ref');if(r){r=r.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);if(r&&!localStorage.getItem('dr_ref_by'))localStorage.setItem('dr_ref_by',r);q.delete('ref');var qs=q.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash);}}catch(e){}})();</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://*.supabase.co; media-src 'self' blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cloudflareinsights.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="dichava">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFC93C">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<link rel="icon" href="../icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fontes/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<title>dichava.app</title>
+<meta name="description" content="Redução de danos, sem julgamento. Diário de uso, modo crise, respiração e ferramentas de cuidado, no seu tempo.">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/app.css">
+<script src="js/teclado.js"></script>
+</head>
+<body>
+<div id="splash"><img id="splash-bee" alt=""><div class="marca">dichava<em>.app</em></div><p id="splash-phrase"></p></div>
+<div id="shell" data-pg="p-home">
+
+<!-- ENTRADA -->
+<div class="V on" id="va">
+<div id="aw-welcome" class="ent">
+  <div class="ent-cena">
+    <svg viewBox="0 0 390 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle cx="318" cy="236" r="40" fill="#fff" fill-opacity=".92"/>
+      <path d="M0 330C70 270 150 300 210 312S330 262 390 292V520H0Z" fill="#F4A41F"/>
+      <path d="M0 404C90 352 170 392 240 380S340 338 390 356V520H0Z" fill="#2F9B55"/>
+    </svg>
+    <div class="ent-txt"><div class="marca alogo">dichava<em>.app</em></div><h1>Cuidar de si, sem julgamento.</h1></div>
+    <div class="ent-broto" id="aw-broto"></div>
+  </div>
+  <div class="ent-pe">
+    <button class="btn bv bfull" onclick="iniciarJornada()">Começar</button>
+    <button class="btn bout bfull" onclick="mostrarLogin()">Já tenho conta</button>
+    <div class="ent-l"><button onclick="entrarDemoApp()">Ver sem criar conta</button><button onclick="abrirPainelProf()">Sou profissional de saúde</button></div>
+  </div>
+</div>
+<div id="aw-auth" style="display:none">
+<div class="sc auth">
+  <button class="volta" onclick="mostrarWelcome()" aria-label="Voltar" data-ic="arrow-left-b"></button>
+  <div class="marca alogo">dichava<em>.app</em></div>
+  <div class="acard">
+  <div class="atabs seg"><button class="atab on" onclick="authTab('login',this)">Entrar</button><button class="atab" onclick="authTab('signup',this)">Criar conta</button></div>
+  <div id="alogin">
+    <div class="fld"><label class="lbl" for="li-e">E-mail</label><input class="inp" id="li-e" type="email" placeholder="seu@email.com" autocomplete="email" inputmode="email"><div class="em" id="li-ee">E-mail inválido.</div></div>
+    <div class="fld"><label class="lbl" for="li-pw">Senha</label><div class="pwwrap"><input class="inp" id="li-pw" type="password" autocomplete="current-password"><button aria-label="Mostrar ou ocultar senha" type="button" class="pweye" data-icon="pw-eye" onclick="togPw('li-pw',this)"></button></div><div class="em" id="li-pwe">E-mail ou senha incorretos.</div></div>
+    <button class="btn bv bfull bdk" id="btn-login" onclick="doLogin()">Entrar</button>
+    <button type="button" class="alink" onclick="esqueciSenha()">Esqueci a senha</button>
+  </div>
+  <div id="asignup" style="display:none">
+    <div class="fld"><label class="lbl" for="su-n">Como posso te chamar?</label><input class="inp" id="su-n" type="text" placeholder="Seu primeiro nome" autocomplete="given-name"><div class="em" id="su-ne">Informe seu nome.</div></div>
+    <div class="fld"><label class="lbl" for="su-e">E-mail</label><input class="inp" id="su-e" type="email" placeholder="seu@email.com" autocomplete="email" inputmode="email"><div class="em" id="su-ee">E-mail inválido.</div></div>
+    <div class="fld"><label class="lbl" for="su-pw">Senha</label><div class="pwwrap"><input class="inp" id="su-pw" type="password" autocomplete="new-password"><button aria-label="Mostrar ou ocultar senha" type="button" class="pweye" data-icon="pw-eye" onclick="togPw('su-pw',this)"></button></div><div class="pwhint">8 caracteres ou mais, com maiúscula, minúscula, número e símbolo.</div><div class="em" id="su-pwe">Senha muito fraca.</div></div>
+    <div class="fld"><label class="lbl" for="su-pw2">Confirmar senha</label><div class="pwwrap"><input class="inp" id="su-pw2" type="password" autocomplete="new-password"><button aria-label="Mostrar ou ocultar senha" type="button" class="pweye" data-icon="pw-eye" onclick="togPw('su-pw2',this)"></button></div><div class="em" id="su-pw2e">As senhas não conferem.</div></div>
+    <button class="btn bv bfull" id="btn-signup" onclick="doSignup()">Criar conta</button>
+    <button type="button" class="alink" onclick="abrirPainelProf()">É profissional de saúde? Acesse o painel</button>
+  </div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- PRIMEIROS PASSOS -->
+<div class="V" id="vo">
+<div class="obw">
+  <div class="ob-prog"><div class="ob-prog-fill" id="ob-prog-fill"></div></div>
+  <div class="ob-mentor">
+    <div class="ob-broto" id="ob-broto"></div>
+    <div class="obh ob-bubble"><div class="obt" id="ob-ti"></div><div class="obu" id="ob-su"></div></div>
+  </div>
+  <div class="ob-scene" id="ob-scene"></div>
+  <div class="obb" id="ob-body"></div>
+</div>
+<div class="obf"><button class="btn bv bfull" id="ob-btn" onclick="obNext()">Continuar</button></div>
+</div>
+
+<!-- APP -->
+<div class="V" id="vapp">
+<div id="vpages">
+<!-- HOJE -->
+<div class="pg" id="p-home" style="display:flex">
+<div class="sc scpad">
+  <section class="hoje">
+    <div class="cena" id="cena"></div>
+    <header class="topo">
+      <button class="av av-meu" id="hh-av" onclick="goPg('p-cfg')" aria-label="Configurações e perfil"></button>
+      <span class="oi"><span id="h-sd">Bom dia,</span> <span id="h-n"></span></span>
+      <button class="bola" id="h-chat" onclick="abrirConversasUser()" style="display:none" aria-label="Minhas conversas"><i data-ic="chats-circle"></i><span class="hchat-badge" id="h-chat-badge" style="display:none"></span></button>
+      <button class="sos" onclick="showV('vcrise')"><i data-ic="lifebuoy"></i>Ajuda agora</button>
+    </header>
+    <button class="placar" onclick="abrirInfoHero()" aria-label="O que este número significa">
+      <span class="num" id="hs-st">0</span>
+      <span class="uni" id="hs-unit">dias de cuidado</span>
+      <span class="msg" id="hero-msg"></span>
+    </button>
+    <div class="xp-flash" id="xp-flash"></div>
+  </section>
+  <div class="folha">
+    <div class="cks" id="ck-strip">
+      <h2 class="ckst" id="termo-q">Como você chega hoje?</h2>
+      <div class="ckse" id="termo-opts">
+        <button class="cke" onclick="termoVote(this,'tranquilo')" data-cara="tranquilo"><span>Tranquilo</span></button>
+        <button class="cke" onclick="termoVote(this,'bem')" data-cara="bem"><span>Bem</span></button>
+        <button class="cke" onclick="termoVote(this,'triste')" data-cara="triste"><span>Triste</span></button>
+        <button class="cke" onclick="termoVote(this,'ansioso')" data-cara="ansioso"><span>Ansioso</span></button>
+        <button class="cke" onclick="termoVote(this,'intenso')" data-cara="intenso"><span>Intenso</span></button>
+      </div>
+      <div id="termo-voted" style="display:none"></div>
+      <button class="termo-tog" id="termo-tog" onclick="termoToggle()" aria-expanded="false"><span>Como a rede está chegando</span><i data-ic="caret-right-b"></i></button>
+      <div class="termo-agg" id="termo-agg" style="display:none"></div>
+    </div>
+    <div id="h-alts"></div>
+    <div id="h-missao"></div>
+    <div id="h-quick"></div>
+    <div id="h-passa"></div>
+    <div id="h-news"></div>
+    <div id="h-install"></div>
+
+    <div class="cartazes">
+      <button class="cartaz c-res" onclick="openMod('mfiss')">
+        <svg viewBox="0 0 180 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 210V150C22 96 66 74 104 86C132 95 140 122 122 136C108 147 92 134 100 122C78 116 58 142 66 166C76 194 140 190 180 172V210Z" fill="#1F5FB8"/><path d="M0 210V184C40 160 80 196 120 190S170 176 180 180V210Z" fill="#0F3E82"/><circle cx="146" cy="60" r="14" fill="#fff"/></svg>
+        <b>Quis usar e segurou?</b><small>Registre aqui</small>
+      </button>
+      <button class="cartaz c-mix" onclick="openCombo()">
+        <svg viewBox="0 0 180 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="62" cy="152" r="50" fill="#EE5A2A"/><circle cx="122" cy="152" r="50" fill="#fff"/><path d="M92 112a50 50 0 0 1 0 80a50 50 0 0 1 0-80Z" fill="#2A1540"/></svg>
+        <b>Vai misturar?</b><small>Veja as interações</small>
+      </button>
+    </div>
+
+    <div class="tit"><h2>Sua semana</h2><button class="tit-a" onclick="goPg('p-agenda')">Ver registros</button></div>
+    <div class="semana">
+      <div class="sem" id="h-wds"></div>
+      <div class="trio"><div><b id="hs-sw">0</b><small>nesta semana</small></div><div><b id="hs-mes">0</b><small>neste mês</small></div><div><b id="hs-mt">0%</b><small>das metas</small></div></div>
+    </div>
+    <div id="h-tempo"></div>
+
+    <div class="lista">
+      <button class="lin" id="hero-rank" onclick="abrirRank()"></button>
+      <div class="lin" id="finbox" role="button" tabindex="0" onclick="abrirFin(event)">
+        <span class="lin-ic" data-ic="wallet"></span>
+        <span class="lin-tx"><b>Finanças <span class="premlock">Premium</span></b><small><span id="fin-gasto">R$ ••••</span> gastos, <span id="fin-eco">R$ ••••</span> economizados</small></span>
+        <button class="fineye" id="fin-eye" onclick="togFin(event)" aria-label="Mostrar ou ocultar valores"></button>
+      </div>
+    </div>
+
+    <div class="tit"><h2>Pra quando precisar</h2></div>
+    <div class="lista">
+      <button class="lin" onclick="openFAQ()"><span class="lin-ic" data-ic="question"></span><span class="lin-tx"><b>Tire suas dúvidas</b><small>Uso, efeitos e riscos</small></span><i data-ic="caret-right-b"></i></button>
+      <button class="lin" onclick="abrirProfs()"><span class="lin-ic" data-ic="stethoscope"></span><span class="lin-tx"><b>Profissionais disponíveis</b><small>Psicologia e psiquiatria com redução de danos</small></span><i data-ic="caret-right-b"></i></button>
+      <button class="lin" data-gate="jogos" onclick="goPg('p-jogos')"><span class="lin-ic" data-ic="moon-stars"></span><span class="lin-tx"><b>Pausa pra mente</b><small>Sons, respiração e jogos</small></span><i data-ic="caret-right-b"></i></button>
+      <button class="lin" data-gate="tbreak" onclick="premDo(abrirTbreak)"><span class="lin-ic" data-ic="plant"></span><span class="lin-tx"><b>Pausa de Tolerância</b><small>Um t-break guiado, dia a dia</small></span><i data-ic="caret-right-b"></i></button>
+      <button class="lin" onclick="abrirCartas()"><span class="lin-ic" data-ic="envelope-simple"></span><span class="lin-tx"><b>Cartas para mim</b><small>Escreva pro seu eu do futuro</small></span><i data-ic="caret-right-b"></i></button>
+      <button class="lin" onclick="abrirArts()"><span class="lin-ic" data-ic="books"></span><span class="lin-tx"><b>Biblioteca</b><small id="libcard-count">Substâncias, direitos, mitos e mais</small></span><i data-ic="caret-right-b"></i></button>
+    </div>
+    <button class="meta-l" onclick="reabrirOb()">Seu objetivo: <b id="h-mt"></b></button>
+    <button class="prem-l hero-prem" id="hero-prem" onclick="abrirPremium()"><i data-ic="crown-simple"></i><span id="hero-prem-lb">Premium</span></button>
+    <div id="h-resumo"></div>
+  </div>
+</div>
+</div>
+
+<!-- REGISTROS -->
+<div class="pg" id="p-agenda" style="display:none">
+<div class="sc scpad">
+  <header class="cab"><h1>Registros</h1><button class="bola" onclick="abrirNovo()" aria-label="Novo registro" data-ic="plus-b"></button><button class="bola dv" onclick="abrirDichavaldo()" aria-label="Conversar com o Dichavaldo"><img src="../guia-assets/dichavaldo.svg" alt=""></button></header>
+  <div class="seg"><button class="ni on" data-p="p-agenda" onclick="goPg('p-agenda')">Diário de uso</button><button class="ni" data-p="p-prog" onclick="goPg('p-prog')">Progresso</button></div>
+  <div class="calb">
+    <div class="calnr"><div class="calm" id="cal-mes"></div><button aria-label="Mês anterior" class="calnb" onclick="calNav(-1)" data-ic="caret-left-b"></button><button aria-label="Próximo mês" class="calnb" onclick="calNav(1)" data-ic="caret-right-b"></button></div>
+    <div class="caldls"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
+    <div class="calg" id="calg"></div>
+    <div class="cal-leg"><span><i class="l1"></i>algum uso</span><span><i class="l2"></i>uso intenso</span></div>
+  </div>
+  <div id="ddet" style="display:none"></div>
+  <div class="tit"><h2>Humor da semana</h2><button class="shi" onclick="infoHumor()" aria-label="Sobre o humor da semana" data-ic="info"></button></div>
+  <div class="humor-week" id="humor-week"></div>
+  <div class="tit"><h2>Uso por semana</h2><button class="shi" onclick="infoAtividade()" aria-label="Sobre a atividade semanal" data-ic="info"></button></div>
+  <div class="barras" id="graf"></div>
+  <div class="tit"><h2>Usos</h2><span id="hist-count">0 registros</span></div>
+  <div id="hist-l" class="hist"></div>
+  <button class="hist-clear" onclick="if(confirm('Apagar todos os registros?'))limparRegs()">Limpar histórico</button>
+  <div class="tit"><h2>Compras <span class="premtag">Premium</span></h2><span id="compras-count">0 compras</span></div>
+  <div id="compras-l" class="hist"></div>
+  <div class="tit"><h2>Resistências</h2><button class="tit-a" onclick="openMod('mfiss')">Registrar</button></div>
+  <div id="fiss-l" class="hist"></div>
+</div>
+</div>
+
+<!-- PROGRESSO -->
+<div class="pg" id="p-prog" style="display:none">
+<div class="sc scpad">
+  <header class="cab"><h1>Progresso</h1><button class="bola dv" onclick="abrirDichavaldo()" aria-label="Conversar com o Dichavaldo"><img src="../guia-assets/dichavaldo.svg" alt=""></button></header>
+  <div class="seg"><button class="ni" data-p="p-agenda" onclick="goPg('p-agenda')">Diário de uso</button><button class="ni on" data-p="p-prog" onclick="goPg('p-prog')">Progresso</button></div>
+  <div class="tit"><h2>Minhas metas</h2><button class="shi" onclick="infoMetas()" aria-label="Sobre as metas" data-ic="info"></button><button class="tit-a" onclick="openMetasMod()">Editar</button></div>
+  <div id="metas-l"></div>
+  <div class="insbox" data-sub="insights">
+    <div class="tit"><h2>Seus padrões <span class="premtag">Premium</span></h2><button class="shi" onclick="infoInsights()" aria-label="Sobre os insights" data-ic="info"></button></div>
+    <div id="insights-l"></div>
+  </div>
+  <div class="tit"><h2>Conquistas</h2><button class="shi" onclick="infoConquistas()" aria-label="Sobre as conquistas" data-ic="info"></button></div>
+  <div class="cqr" id="cqr"></div>
+  <div class="lista"><button class="lin" onclick="premDo(abrirRelatorios)"><span class="lin-ic" data-ic="chart-bar"></span><span class="lin-tx"><b>Relatórios <span class="premlock">Premium</span></b><small>Tendências, comparações, mapa de calor e PDF</small></span><i data-ic="caret-right-b"></i></button></div>
+</div>
+</div>
+
+<!-- PAUSA -->
+<div class="pg pausa" id="p-jogos" style="display:none">
+<div class="sc scpad">
+  <header class="cab"><h1>Pausa</h1><button class="bola dv" onclick="abrirDichavaldo()" aria-label="Conversar com o Dichavaldo"><img src="../guia-assets/dichavaldo.svg" alt=""></button></header>
+  <button class="respira" onclick="showV('vresp')">
+    <span class="resp-o"><i></i><i></i><i></i></span>
+    <span class="resp-t"><b>A vontade é uma onda.</b><small>Respire com ela por dois minutos</small></span>
+  </button>
+  <div id="zen-skills" hidden></div>
+  <div id="zen-sons">
+  <div class="tit"><h2>Sons da natureza</h2></div>
+  <div class="snd-row">
+    <button class="snd" data-snd="rain" onclick="toggleSom('rain',this)"><span class="capa"></span><span class="playing"><i></i><i></i><i></i></span><h5>Chuva</h5><p>Calma e constante</p></button>
+    <button class="snd" data-snd="ocean" onclick="toggleSom('ocean',this)"><span class="capa"></span><span class="playing"><i></i><i></i><i></i></span><h5>Oceano</h5><p>Ondas lentas</p></button>
+    <button class="snd" data-snd="forest" onclick="toggleSom('forest',this)"><span class="capa"></span><span class="playing"><i></i><i></i><i></i></span><h5>Floresta</h5><p>Pássaros e mata</p></button>
+    <button class="snd" data-snd="night" onclick="toggleSom('night',this)"><span class="capa"></span><span class="playing"><i></i><i></i><i></i></span><h5>Noite</h5><p>Grilos ao longe</p></button>
+    <button class="snd" data-snd="stream" onclick="toggleSom('stream',this)"><span class="capa"></span><span class="playing"><i></i><i></i><i></i></span><h5>Riacho</h5><p>Água corrente</p></button>
+    <button class="snd" data-snd="wind" onclick="toggleSom('wind',this)"><span class="capa"></span><span class="playing"><i></i><i></i><i></i></span><h5>Vento</h5><p>Brisa nas folhas</p></button>
+    <button class="snd" data-snd="f528r" onclick="toggleSom('f528r',this)"><span class="capa"></span><span class="playing"><i></i><i></i><i></i></span><h5>Bem-estar</h5><p>528 Hz, amostra grátis</p></button>
+  </div>
+  <div class="snd-times" id="snd-times"><span>Tocar por</span>
+    <button class="snd-time" data-min="5" onclick="setSomTempo(5,this)">5 min</button>
+    <button class="snd-time on" data-min="10" onclick="setSomTempo(10,this)">10 min</button>
+    <button class="snd-time" data-min="20" onclick="setSomTempo(20,this)">20 min</button>
+    <button class="snd-time" data-min="0" onclick="setSomTempo(0,this)" aria-label="Sem parar">Direto</button>
+  </div>
+  </div>
+  <div data-sub="jogos">
+  <div class="tit"><h2>Jogos pra distrair</h2></div>
+  <div class="jogos">
+    <button class="jogo" style="background:#FFC93C;color:#2A1540" onclick="abrirJogo('flap')"><svg viewBox="0 0 180 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><rect x="120" y="0" width="26" height="44" fill="#2F9B55"/><rect x="120" y="98" width="26" height="40" fill="#2F9B55"/><g transform="translate(66 58)"><ellipse rx="25" ry="19" fill="#fff"/><path d="M-7-18v36M7-18v36" stroke="#2A1540" stroke-width="8"/><ellipse cx="-3" cy="-21" rx="12" ry="9" fill="#BFE3FF" transform="rotate(-20)"/><circle cx="17" cy="-3" r="3" fill="#2A1540"/></g></svg><b>Flappy Marola</b><small>Toque pra voar</small></button>
+    <button class="jogo" style="background:#2F9B55;color:#fff" onclick="iniciarOnda()"><svg viewBox="0 0 180 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M0 130V96C24 62 58 52 86 60C108 67 110 88 96 94C84 98 76 88 82 80C62 82 54 104 70 114C96 128 150 110 180 96V130Z" fill="#BFF0C9"/><circle cx="146" cy="34" r="13" fill="#FFE08A"/></svg><b>Surfar a onda</b><small>20 minutos, junto</small></button>
+  </div>
+  </div>
+  <div id="zen-freq">
+  <div class="tit"><h2>Ambientes pra relaxar</h2></div>
+  <div class="snd-row">
+    <button class="snd" data-snd="aguas" onclick="toggleSom('aguas',this)"><span class="capa"></span><span class="playing"><i></i><i></i><i></i></span><h5>Águas serenas</h5><p>Fluxo suave</p></button>
+    <button class="snd" data-snd="luz" onclick="toggleSom('luz',this)"><span class="capa"></span><span class="playing"><i></i><i></i><i></i></span><h5>Luz que cura</h5><p>Aconchego</p></button>
+    <button class="snd" data-snd="yoga" onclick="toggleSom('yoga',this)"><span class="capa"></span><span class="playing"><i></i><i></i><i></i></span><h5>Yoga e meditação</h5><p>Respire fundo</p></button>
+  </div>
+  <div class="tit"><h2>Frequências e ruídos</h2></div>
+  <div class="snd-row">
+    <button class="snd" data-snd="cura" onclick="toggleSom('cura',this)"><span class="capa"></span><span class="playing"><i></i><i></i><i></i></span><h5>Frequências de cura</h5><p>174, 396 e 528 Hz</p></button>
+    <button class="snd" data-snd="branco" onclick="toggleSom('branco',this)"><span class="capa"></span><span class="playing"><i></i><i></i><i></i></span><h5>Ruído branco</h5><p>Bloqueia distrações</p></button>
+    <button class="snd" data-snd="marrom" onclick="toggleSom('marrom',this)"><span class="capa"></span><span class="playing"><i></i><i></i><i></i></span><h5>Ruído marrom</h5><p>Grave e aconchegante</p></button>
+  </div>
+  <div class="tit"><h2>Binaurais</h2><span>melhor com fones</span></div>
+  <div class="snd-row">
+    <button class="snd" data-snd="sono" onclick="toggleSom('sono',this)"><span class="capa"></span><span class="playing"><i></i><i></i><i></i></span><h5>Sono profundo</h5><p>4 Hz, pra dormir</p></button>
+    <button class="snd" data-snd="deriva" onclick="toggleSom('deriva',this)"><span class="capa"></span><span class="playing"><i></i><i></i><i></i></span><h5>À deriva</h5><p>Ondas binaurais</p></button>
+    <button class="snd" data-snd="serenidade" onclick="toggleSom('serenidade',this)"><span class="capa"></span><span class="playing"><i></i><i></i><i></i></span><h5>Serenidade</h5><p>Calma profunda</p></button>
+    <button class="snd" data-snd="ceuazul" onclick="toggleSom('ceuazul',this)"><span class="capa"></span><span class="playing"><i></i><i></i><i></i></span><h5>Céu azul</h5><p>Leveza</p></button>
+  </div>
+  </div>
+  <div class="tit"><h2>Mais jogos</h2><span class="premtag">Premium</span></div>
+  <div class="jogos" id="zen-jogos-extra">
+    <button class="jogo" style="background:#EE5A2A;color:#fff" onclick="abrirJogo('tetris')"><svg viewBox="0 0 180 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M60 98h32v-32h32v64H60Z" fill="#FFC93C"/><path d="M124 34h32v96h-32Z" fill="#fff"/><path d="M28 98h32v32H28Z" fill="#7A2408"/></svg><b>Blocos</b><small>Complete linhas</small></button>
+    <button class="jogo" style="background:#3A2A78;color:#fff" onclick="abrirJogo('pong')"><svg viewBox="0 0 180 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><rect x="26" y="74" width="9" height="42" fill="#fff"/><rect x="150" y="44" width="9" height="42" fill="#fff"/><rect x="98" y="78" width="12" height="12" fill="#FFC93C"/><path d="M90 40v90" stroke="#8D79D6" stroke-width="4" stroke-dasharray="9 9"/></svg><b>Ping-pong retrô</b><small>Anos 90 puro</small></button>
+    <button class="jogo" style="background:#6DB7FF;color:#10243F" onclick="abrirJogo('pop')"><svg viewBox="0 0 180 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><g fill="#fff" fill-opacity=".6"><circle cx="54" cy="100" r="24"/><circle cx="112" cy="72" r="34"/><circle cx="160" cy="112" r="20"/></g><g fill="#fff"><circle cx="46" cy="91" r="6"/><circle cx="100" cy="58" r="8"/><circle cx="154" cy="104" r="5"/></g></svg><b>Estoura bolhas</b><small>Foco no agora</small></button>
+    <button class="jogo" style="background:#D6437F;color:#fff" onclick="abrirMemoria()"><svg viewBox="0 0 180 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><g transform="rotate(-9 70 100)"><rect x="42" y="64" width="50" height="68" rx="9" fill="#FFB8D2"/></g><g transform="rotate(8 126 96)"><rect x="100" y="56" width="50" height="68" rx="9" fill="#fff"/><path d="M125 106c-16-10-18-22-9-26q6-1 9 6q3-7 9-6c9 4 7 16-9 26Z" fill="#D6437F"/></g></svg><b>Jogo da memória</b><small>Ache os pares</small></button>
+  </div>
+  <button class="tbc" onclick="premDo(abrirTbreak)"><svg viewBox="0 0 354 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 150V116C80 84 150 122 220 108S320 76 354 88V150Z" fill="#1F6B3E"/><g transform="translate(284 108)"><path d="M0 0C-4-26-2-46 0-70" stroke="#0E3D23" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M0-30C-30-30-40-50-40-66C-14-66 0-52 0-30Z" fill="#8ED69B"/><path d="M0-46C26-46 38-66 38-82C12-82 0-68 0-46Z" fill="#fff"/></g></svg><b>Pausa de Tolerância</b><small>Um t-break guiado, dia a dia, com check-in e análise no fim</small></button>
+  <p class="nota">Se a vontade continuar muito forte, o <button onclick="showV('vcrise')">modo crise</button> tem mais apoio.</p>
+</div>
+<div class="sndbar" id="sndbar"><span class="sb-ic" id="sb-ic"></span><span class="sb-info"><b class="sb-t" id="sb-t"></b><small class="sb-timer" id="sb-timer"></small></span><button aria-label="Parar som" class="sb-stop" onclick="pararSom()" data-icon="zen-stop"></button></div>
+</div>
+
+<!-- DIÁRIO -->
+<div class="pg diario" id="p-ref" style="display:none">
+<div class="sc scpad">
+  <section class="dia-topo">
+  <header class="cab"><h1>Diário</h1><button class="bola dv" onclick="abrirDichavaldo()" aria-label="Conversar com o Dichavaldo"><img src="../guia-assets/dichavaldo.svg" alt=""></button></header>
+  <div class="cmp" id="composer" onclick="focaCmp()">
+    <span id="cmpav" hidden></span>
+    <textarea class="cmpta" id="cmpta" rows="3" placeholder="O que está na sua cabeça hoje?" onfocus="expCmp()" oninput="autoR(this)"></textarea>
+    <div class="cmp-pe"><span class="db-s" id="diario-stat"></span><button aria-label="Ditar por voz" class="micbtn" id="micbtn" onclick="event.stopPropagation();togMic()" title="Falar em vez de digitar"></button></div>
+    <div id="cmpex" style="display:none">
+      <div class="emg" id="cmpemg"><button class="emb" onclick="selECmp(this,'😌','tranquilo')"><span class="eme">😌</span><span class="eml">tranquilo</span></button><button class="emb" onclick="selECmp(this,'😊','bem')"><span class="eme">😊</span><span class="eml">bem</span></button><button class="emb" onclick="selECmp(this,'😰','ansioso')"><span class="eme">😰</span><span class="eml">ansioso</span></button><button class="emb" onclick="selECmp(this,'😔','triste')"><span class="eme">😔</span><span class="eml">triste</span></button><button class="emb" onclick="selECmp(this,'😵','intenso')"><span class="eme">😵</span><span class="eml">intenso</span></button></div>
+      <div class="cmpact"><button class="btn bout bsm" onclick="event.stopPropagation();fechaCmp()">Cancelar</button><button class="btn bv bsm" onclick="event.stopPropagation();salvRef()">Guardar</button></div>
+    </div>
+  </div>
+  </section>
+  <div class="tit"><h2>Jeitos de refletir</h2><button class="shi" onclick="openMod('mrefinfo')" aria-label="Como funcionam" data-ic="info"></button></div>
+  <div class="lista reftools">
+    <button class="lin" onclick="abrirConversa()"><span class="lin-ic" data-ic="chats-circle"></span><span class="lin-tx"><b>Conversa guiada</b><small>Perguntas gentis do Dichavaldo</small></span><i data-ic="caret-right-b"></i></button>
+    <button class="lin" data-sub="roda" onclick="abrirRodaEmo()"><span class="lin-ic" data-ic="smiley"></span><span class="lin-tx"><b>Roda das emoções</b><small>Dê nome ao que sente</small></span><i data-ic="caret-right-b"></i></button>
+    <button class="lin" data-sub="trilha" onclick="abrirTrilhaEsc()"><span class="lin-ic" data-ic="footprints"></span><span class="lin-tx"><b>Trilha de escrita</b><small>Sete dias por tema</small></span><i data-ic="caret-right-b"></i></button>
+    <button class="lin" data-sub="cofre" onclick="abrirCofre()"><span class="lin-ic" data-ic="vault"></span><span class="lin-tx"><b>Cofre de vitórias</b><small id="viz-count">Guarde conquistas</small></span><i data-ic="caret-right-b"></i></button>
+  </div>
+  <div class="tit"><h2>Carta de reflexão</h2><span>toque ou agite</span></div>
+  <div class="rcard-wrap">
+    <div class="tarot" id="rcard" onclick="if(!this.classList.contains('flip')){ativarShake();virarCarta();}">
+      <div class="tarot-in">
+        <div class="tarot-face tarot-back"><svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="420" fill="#2A1C57"/><circle cx="150" cy="196" r="150" fill="#3B2A78"/><circle cx="150" cy="196" r="110" fill="#5A41A8"/><circle cx="150" cy="196" r="70" fill="#FFC93C"/><path d="M60 420C70 330 110 262 150 262S230 330 240 420Z" fill="#160E33"/></svg><div class="tarot-broto" id="tarot-broto"></div><b>Tire uma carta</b></div>
+        <div class="tarot-face tarot-front" id="tarot-front">
+          <div class="tarot-sym" id="tarot-sym"></div>
+          <div class="tarot-q" id="rcard-q"></div>
+          <div class="tarot-qsub" id="rcard-qsub"></div>
+          <div class="tarot-banner" id="tarot-banner"></div>
+        </div>
+      </div>
+    </div>
+    <div class="tarot-acts" id="rcard-acts" style="display:none">
+      <button class="btn bv" onclick="responderCarta()">Responder</button>
+      <button class="bola" onclick="virarCarta(true)" aria-label="Tirar outra carta" data-ic="shuffle"></button>
+      <button class="bola" onclick="compartilharCarta()" aria-label="Compartilhar carta" data-ic="share-network"></button>
+    </div>
+  </div>
+  <div class="tit"><h2>Suas anotações</h2></div>
+  <div id="ref-feed"></div>
+  <div class="tit"><h2>Da biblioteca</h2><button class="tit-a" onclick="abrirArts()">Ver tudo</button></div>
+  <div id="arts-l" class="hshelf"></div>
+</div>
+</div>
+
+<!-- VOCÊ -->
+<div class="pg" id="p-cfg" style="display:none">
+<div class="sc scpad">
+  <header class="cab"><button class="volta" onclick="goPg('p-home')" aria-label="Voltar pra tela inicial" data-ic="arrow-left-b"></button><h1>Configurações</h1></header>
+  <button class="pfc" onclick="abrirPerfil()"><span class="av av-meu"></span><span id="pfav" hidden></span><span class="lin-tx"><b id="pfn"></b><small id="pfe"></small><small id="pfm"></small><span class="probadge" id="pf-badge" style="display:none">Profissional verificado</span></span><i data-ic="caret-right-b"></i></button>
+  <div class="lista" id="admin-sec" style="display:none">
+    <button class="lin" onclick="abrirAdmin()"><span class="lin-ic" data-ic="shield-check"></span><span class="lin-tx"><b>Admin, profissionais <span class="admin-badge" id="admin-pend"></span></b><small>Aprovar ou reprovar cadastros da rede</small></span><i data-ic="caret-right-b"></i></button>
+  </div>
+  <button class="prembanner" id="prem-banner" onclick="abrirPremium()"><span class="pbic"></span><span><b class="pbt">Seja dichava premium</b><small class="pbd">Relatórios, temas, backup e mais</small></span></button>
+  <div class="lista">
+    <button class="lin" onclick="premDo(abrirRelatorios)"><span class="lin-ic" data-ic="chart-bar"></span><span class="lin-tx"><b>Relatórios <span class="premlock">Premium</span></b><small>Tendências, comparações, mapa de calor e PDF</small></span><i data-ic="caret-right-b"></i></button>
+    <button class="lin" onclick="abrirIndica('config')" id="indica-banner"><span class="lin-ic" data-ic="gift"></span><span class="lin-tx"><b>Indique o dichava</b><small>Leve esse cuidado pra mais alguém</small></span><i data-ic="caret-right-b"></i></button>
+    <button class="lin" onclick="abrirTutorial()"><span class="lin-ic" data-ic="graduation-cap"></span><span class="lin-tx"><b>Tutorial</b><small>Um passeio rápido pelas ferramentas</small></span><i data-ic="caret-right-b"></i></button>
+  </div>
+  <div id="pro-area" style="display:none"><div class="tit"><h2>Área do profissional</h2></div><div class="lista">
+    <button class="lin" onclick="abrirPainelProf()"><span class="lin-ic" data-ic="stethoscope"></span><span class="lin-tx"><b>Abrir painel da clínica</b><small>Agenda, pacientes, prontuários e perfil</small></span><i data-ic="caret-right-b"></i></button>
+    <button class="lin" onclick="abrirProfs()"><span class="lin-ic" data-ic="users-three"></span><span class="lin-tx"><b>Ver a rede de profissionais</b><small id="pro-reg-show"></small></span><i data-ic="caret-right-b"></i></button>
+  </div></div>
+  <div class="tit"><h2>Cuidado</h2></div><div class="lista">
+    <button class="lin" onclick="openPlanoMod()"><span class="lin-ic" data-ic="shield-check"></span><span class="lin-tx"><b>Plano de segurança</b><small id="plano-prev">Não configurado ainda</small></span><i data-ic="caret-right-b"></i></button>
+    <button class="lin" onclick="reabrirOb()"><span class="lin-ic" data-ic="target"></span><span class="lin-tx"><b>Meu objetivo</b><small id="cfg-obj"></small></span><i data-ic="caret-right-b"></i></button>
+    <button class="lin" onclick="openMetasMod()"><span class="lin-ic" data-ic="flag"></span><span class="lin-tx"><b>Gerenciar metas</b><small>Adicione, remova ou conclua</small></span><i data-ic="caret-right-b"></i></button>
+  </div>
+  <div class="tit"><h2>Avisos</h2></div><div class="lista">
+    <label class="lin"><span class="lin-ic" data-ic="bell"></span><span class="lin-tx"><b>Lembretes diários</b><small>Convite para registrar</small></span><span class="tog"><input type="checkbox" id="tog-n" onchange="salvCfg()"><span class="tsl"></span></span></label>
+    <div class="lin" role="button" tabindex="0" onclick="togglePush()"><span class="lin-ic" data-ic="device-mobile"></span><span class="lin-tx"><b>Notificações de cuidado</b><small id="push-status">Mesmo com o app fechado</small></span><label class="tog" onclick="event.preventDefault()"><input type="checkbox" id="tog-push"><span class="tsl"></span></label></div>
+    <div class="lim"><span>Avisar quando passar de</span><label><input class="aliminp" type="number" id="lim-d" min="1" max="20" value="3" onchange="salvCfg()"> por dia</label><label><input class="aliminp" type="number" id="lim-s" min="1" max="50" value="12" onchange="salvCfg()"> por semana</label></div>
+    <label class="lin"><span class="lin-ic" data-ic="chat-circle-dots"></span><span class="lin-tx"><b>Provocações reflexivas</b><small>Perguntas do seu momento</small></span><span class="tog"><input type="checkbox" id="tog-d" onchange="salvCfg()"><span class="tsl"></span></span></label>
+    <label class="lin"><span class="lin-ic" data-ic="sun"></span><span class="lin-tx"><b>Check-in de humor</b><small>Na tela inicial, todo dia</small></span><span class="tog"><input type="checkbox" id="tog-ck" checked onchange="salvCfg()"><span class="tsl"></span></span></label>
+  </div>
+  <div class="tit"><h2>Aparência</h2></div><div class="lista">
+    <label class="lin"><span class="lin-ic" data-ic="moon"></span><span class="lin-tx"><b>Modo escuro</b><small>Mais conforto à noite</small></span><span class="tog"><input type="checkbox" id="tog-dark" onchange="salvCfg();applyTheme()"><span class="tsl"></span></span></label>
+    <div class="lin col"><span class="lin-ic" data-ic="text-aa"></span><span class="lin-tx"><b>Tamanho do texto</b></span><div id="fz-seg" class="seg"><button type="button" class="fzb on" data-lv="0" onclick="setFontScale(0)">Padrão</button><button type="button" class="fzb" data-lv="1" onclick="setFontScale(1)">Grande</button><button type="button" class="fzb" data-lv="2" onclick="setFontScale(2)">Maior</button></div></div>
+    <label class="lin"><span class="lin-ic" data-ic="eyeglasses"></span><span class="lin-tx"><b>Modo discreto</b><small>O app aparece só como "Diário"</small></span><span class="tog"><input type="checkbox" id="tog-disc" onchange="salvCfg();applyTheme()"><span class="tsl"></span></span></label>
+    <label class="lin"><span class="lin-ic" data-ic="speaker-high"></span><span class="lin-tx"><b>Sons de interação</b><small>Cliques e conquistas</small></span><span class="tog"><input type="checkbox" id="tog-sfx" onchange="setSfxCfg(this.checked)"><span class="tsl"></span></span></label>
+    <label class="lin"><span class="lin-ic" data-ic="squares-four"></span><span class="lin-tx"><b>Mostrar todas as ferramentas</b><small>Sem esperar os desbloqueios</small></span><span class="tog"><input type="checkbox" id="tog-showall" onchange="toggleMostrarTudo(this)"><span class="tsl"></span></span></label>
+    <button class="lin" onclick="preverDesbloqueios()"><span class="lin-ic" data-ic="film-strip"></span><span class="lin-tx"><b>Rever telas das ferramentas</b><small>A apresentação de cada função liberada</small></span><i data-ic="caret-right-b"></i></button>
+  </div>
+  <div class="tit"><h2>Segurança e dados</h2></div><div class="lista">
+    <button class="lin" onclick="cfgPin()"><span class="lin-ic" data-ic="lock-key"></span><span class="lin-tx"><b>PIN de bloqueio</b><small id="pin-status">Desativado</small></span><i data-ic="caret-right-b"></i></button>
+    <button class="lin" onclick="abrirTrocarSenha()"><span class="lin-ic" data-ic="key"></span><span class="lin-tx"><b>Alterar senha</b></span><i data-ic="caret-right-b"></i></button>
+    <button class="lin" onclick="exportar()"><span class="lin-ic" data-ic="file-text"></span><span class="lin-tx"><b>Exportar meus dados</b><small>Histórico em texto</small></span><i data-ic="caret-right-b"></i></button>
+    <button class="lin" onclick="backupJSON()"><span class="lin-ic" data-ic="download-simple"></span><span class="lin-tx"><b>Backup completo</b><small>Um arquivo que dá pra restaurar</small></span><i data-ic="caret-right-b"></i></button>
+    <button class="lin" onclick="document.getElementById('restore-inp').click()"><span class="lin-ic" data-ic="upload-simple"></span><span class="lin-tx"><b>Restaurar backup</b><small>Importar o arquivo</small></span><i data-ic="caret-right-b"></i></button>
+  </div><input type="file" id="restore-inp" accept=".json" style="display:none" onchange="restoreJSON(this)">
+  <div class="tit"><h2>Transparência</h2></div><div class="lista">
+    <button class="lin" onclick="mostrarTermo()"><span class="lin-ic" data-ic="file-text"></span><span class="lin-tx"><b>Termo de consentimento</b><small>O que você autorizou</small></span><i data-ic="caret-right-b"></i></button>
+    <button class="lin" onclick="openDoc('termos')"><span class="lin-ic" data-ic="scroll"></span><span class="lin-tx"><b>Termos de uso</b></span><i data-ic="caret-right-b"></i></button>
+    <button class="lin" onclick="openDoc('privacidade')"><span class="lin-ic" data-ic="lock-key"></span><span class="lin-tx"><b>Política de privacidade</b><small>Seus dados e a LGPD</small></span><i data-ic="caret-right-b"></i></button>
+    <button class="lin" onclick="openDoc('assinatura')" id="row-termos-assinatura"><span class="lin-ic" data-ic="crown-simple"></span><span class="lin-tx"><b>Termos da assinatura</b><small>Cancelamento, reembolso e arrependimento</small></span><i data-ic="caret-right-b"></i></button>
+    <button class="lin" onclick="openDoc('ciencia')"><span class="lin-ic" data-ic="test-tube"></span><span class="lin-tx"><b>Base científica e ética</b><small>O que embasa o app</small></span><i data-ic="caret-right-b"></i></button>
+  </div>
+  <div class="lista">
+    <button class="lin" onclick="atualizarApp()"><span class="lin-ic" data-ic="arrows-clockwise"></span><span class="lin-tx"><b>Buscar atualização</b><small>A versão mais nova, agora</small></span><i data-ic="caret-right-b"></i></button>
+    <button class="lin" onclick="logout()"><span class="lin-ic" data-ic="sign-out"></span><span class="lin-tx"><b>Sair da conta</b></span><i data-ic="caret-right-b"></i></button>
+    <button class="lin dan" onclick="abrirResetar()"><span class="lin-ic" data-ic="trash"></span><span class="lin-tx"><b>Apagar meus dados</b><small>Registros, metas e histórico. A conta continua.</small></span><i data-ic="caret-right-b"></i></button>
+  </div>
+  <p class="nota">Este app é um recurso complementar. Ele apoia, mas não substitui, o acompanhamento com um profissional de saúde.</p>
+</div>
+</div>
+
+</div><!-- /vpages -->
+<div id="demo-banner-app" style="display:none"><span>Você está na demonstração</span><button onclick="sairDemoApp()">Criar conta</button></div>
+<nav id="bnav" class="on">
+  <button class="ni on" data-p="p-home" onclick="goPg('p-home',this)"><i data-ic="house"></i><span>Hoje</span></button>
+  <button class="ni" data-p="p-agenda" onclick="goPg('p-agenda',this)"><i data-ic="calendar-blank"></i><span>Registros</span></button>
+  <button class="mais" onclick="abrirNovo()" aria-label="Novo registro"><i data-ic="plus-b"></i></button>
+  <button class="ni" data-p="p-jogos" onclick="goPg('p-jogos',this)"><i data-ic="moon-stars"></i><span>Pausa</span></button>
+  <button class="ni" data-p="p-ref" onclick="goPg('p-ref',this)"><i data-ic="notebook"></i><span>Diário</span></button>
+</nav>
+</div><!-- /vapp -->
+
+<!-- CRISE -->
+<div class="V" id="vcrise">
+<div class="sc">
+  <header class="cab"><button class="volta" onclick="showV('vapp')" aria-label="Voltar" data-ic="arrow-left-b"></button></header>
+  <h1 class="crt">Respira. Você não está só.</h1>
+  <div class="liga"><a href="tel:192"><b>192</b><span>SAMU</span><small>Emergência médica, overdose</small></a><a href="tel:188"><b>188</b><span>CVV</span><small>Apoio emocional, 24h e grátis</small></a></div>
+  <div class="cr-int"><span>De 1 a 10, quão forte está agora?</span><div class="introw" id="crise-int"></div></div>
+  <div class="lista">
+    <button class="lin" onclick="showV('vresp')"><span class="lin-ic" data-ic="wind"></span><span class="lin-tx"><b>Respiração 4-7-8</b><small>Dois minutos pra acalmar o corpo</small></span><i data-ic="caret-right-b"></i></button>
+    <button class="lin" onclick="iniciarOnda()"><span class="lin-ic" data-ic="waves"></span><span class="lin-tx"><b>Surfar a onda</b><small>20 minutos. A fissura tem pico e fim</small></span><i data-ic="caret-right-b"></i></button>
+    <button class="lin" onclick="showV('vgrd')"><span class="lin-ic" data-ic="hand-palm"></span><span class="lin-tx"><b>Voltar ao presente</b><small>Exercício 5-4-3-2-1 com os sentidos</small></span><i data-ic="caret-right-b"></i></button>
+    <button class="lin" onclick="abrirPlanoCrise()"><span class="lin-ic" data-ic="shield-check"></span><span class="lin-tx"><b>Meu plano de segurança</b><small>O que você preparou pra este momento</small></span><i data-ic="caret-right-b"></i></button>
+    <button class="lin" onclick="abrirProfs()"><span class="lin-ic" data-ic="stethoscope"></span><span class="lin-tx"><b>Profissionais disponíveis</b><small>Alinhados à redução de danos</small></span><i data-ic="caret-right-b"></i></button>
+    <button class="lin" onclick="showV('vapp');setTimeout(()=>openMod('mreg'),50)"><span class="lin-ic" data-ic="note-pencil"></span><span class="lin-tx"><b>Registrar como estou</b><small>Deixar esse momento anotado</small></span><i data-ic="caret-right-b"></i></button>
+  </div>
+  <div class="cr-mal"><h2>Se alguém está mal</h2><ol><li>Mantenha a pessoa consciente e acordada.</li><li>Se estiver inconsciente, deite de lado, na posição lateral de segurança.</li><li>Não deixe sozinha. Ligue 192 se não melhorar.</li><li>Diga o que foi usado. Saúde primeiro, sem medo.</li></ol></div>
+</div>
+</div>
+
+<!-- GAME PLAYER -->
+<div class="V" id="vgame">
+  <div class="gv-top"><button class="gv-exit" onclick="fecharJogo()" data-ic="x-b">Sair</button><div class="gv-title" id="gv-title">Jogo</div></div>
+  <div class="gv-stage">
+    <div class="gv-hud"><div class="gv-score"><span id="gv-score">0</span><small id="gv-score-l">pontos</small></div><div class="gv-score"><span id="gv-best">0</span><small>recorde</small></div></div>
+    <div style="position:relative;width:100%;max-width:380px">
+      <canvas id="game-cv" width="380" height="500"></canvas>
+      <div class="gv-over" id="gv-over">
+        <h3 id="gv-over-t">Fim de jogo</h3>
+        <p id="gv-over-p">A vontade já não está igual a quando você começou. Respira.</p>
+        <button class="gv-btn" onclick="restartJogo()">Jogar de novo</button>
+        <button class="gv-btn ghost" onclick="fecharJogo()">Voltar</button>
+      </div>
+    </div>
+    <div class="gv-hint" id="gv-hint">Toque para começar</div>
+    <div class="gv-pad" id="gv-pad">
+      <div class="snes-dpad">
+        <button class="dpad-cell dpad-hit dpad-left" id="pad-l" aria-label="Mover para esquerda"><i class="tri tri-l"></i></button>
+        <span class="dpad-cell dpad-nub"></span>
+        <button class="dpad-cell dpad-hit dpad-right" id="pad-r" aria-label="Mover para direita"><i class="tri tri-r"></i></button>
+        <button class="dpad-cell dpad-hit dpad-downbtn" id="pad-down" aria-label="Descer"><i class="tri tri-d"></i></button>
+      </div>
+      <div class="snes-actions">
+        <button class="snes-ab snes-a" id="pad-rot"><span>A</span><small>Girar</small></button>
+        <button class="snes-ab snes-b" id="pad-drop"><span>B</span><small>Soltar</small></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JOGO DA MEMÓRIA -->
+<div class="V" id="vmemoria">
+  <div class="gv-top"><button class="gv-exit" onclick="fecharMemoria()" data-ic="x-b">Sair</button><div class="gv-title">Jogo da memória</div></div>
+  <div class="mem-stage">
+    <div class="mem-hud">
+      <div class="mem-stat"><span id="mem-fase">1</span><small>fase</small></div>
+      <div class="mem-stat"><span id="mem-moves">0</span><small>jogadas</small></div>
+      <div class="mem-stat"><span id="mem-pairs">0/0</span><small>pares</small></div>
+    </div>
+    <div class="mem-grid" id="mem-grid"></div>
+    <div class="mem-hint" id="mem-hint">Vire duas cartas e ache os pares 🧠</div>
+    <div class="gv-over" id="mem-over">
+      <h3 id="mem-over-t">Fase completa! 🎉</h3>
+      <p id="mem-over-p">Boa! Sua mente deu uma pausa e um respiro.</p>
+      <button class="gv-btn" id="mem-next" onclick="memProxFase()">Próxima fase →</button>
+      <button class="gv-btn ghost" onclick="fecharMemoria()">Voltar</button>
+    </div>
+  </div>
+</div>
+
+<!-- RELATÓRIOS AVANÇADOS -->
+<div class="V" id="vrelatorios">
+  <div class="ptb"><button aria-label="Voltar" title="Voltar" class="bk" onclick="showV('vapp')">←</button><div class="ptb-tit"><svg viewBox="0 0 24 24" style="width:24px;height:24px;display:inline-block;vertical-align:-5px;margin-right:8px" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 20V11"/><path d="M12 20V4"/><path d="M18 20v-7"/></svg>Relatórios avançados</div></div>
+  <div class="sc" style="padding:14px 0 40px">
+    <div class="rel-periods" id="rel-periods">
+      <button class="relchip on" data-d="30" onclick="relSet(30)">30 dias</button>
+      <button class="relchip" data-d="90" onclick="relSet(90)">90 dias</button>
+      <button class="relchip" data-d="365" onclick="relSet(365)">1 ano</button>
+      <button class="relchip" data-d="9999" onclick="relSet(9999)">Tudo</button>
+    </div>
+    <div id="rel-body"></div>
+    <div style="padding:6px 18px 0"><button class="btn bv bfull" onclick="exportarRelatorioPDF()">Exportar em PDF</button></div>
+    <p class="nota">Bom pra guardar ou levar ao seu terapeuta.</p>
+  </div>
+</div>
+
+<!-- TUTORIAL (primeiro acesso) -->
+<div class="V" id="vtutorial">
+  <div class="tut-bg" id="tut-bg"></div>
+  <div id="tut-stars" hidden></div>
+  <div class="tut-wrap">
+    <button class="tut-skip" id="tut-skip" onclick="fecharTutorial()">Pular</button>
+    <div class="tut-slide" id="tut-slide"></div>
+    <div class="tut-nav">
+      <div class="tut-prog" id="tut-prog"></div>
+      <div class="tut-btns">
+        <button class="btn" id="tut-back" style="flex:0 0 32%;display:none" onclick="tutIr(-1)">Voltar</button>
+        <button class="btn bv" id="tut-next" style="flex:1" onclick="tutIr(1)">Próximo →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REDE DE PROFISSIONAIS -->
+<div class="V" id="vprofs">
+  <div class="ptb"><button aria-label="Voltar" title="Voltar" class="bk" onclick="fecharProfs()">←</button><div class="ptb-tit">Fale com um profissional</div></div>
+  <div class="pf-tabs">
+    <button class="pf-tab on" id="pf-tab-buscar" onclick="pfTab('buscar')">Profissionais</button>
+    <button class="pf-tab" id="pf-tab-convs" onclick="pfTab('convs')">Minhas conversas <span class="tabbadge" id="pf-convs-badge" style="display:none"></span></button>
+  </div>
+  <div class="sc" style="flex:1;overflow-y:auto">
+  <div class="pf-search" id="pf-searchbox">
+    <div class="prof-aviso" id="prof-aviso"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4.5"/><path d="M12 8.2h.01"/></svg><div>Os profissionais da rede atendem por <b>agendamento</b>. Use as mensagens pra conhecer quem combina com você, tirar dúvidas sobre como cada um trabalha e marcar uma conversa. Não é um plantão de urgência: se você estiver em crise, ligue <b>188 (CVV)</b> ou <b>192 (SAMU)</b>.</div><button class="prof-aviso-x" onclick="fecharProfAviso()" aria-label="Fechar aviso">✕</button></div>
+    <input class="pf-inp" id="pf-q" placeholder="Buscar por nome, especialidade ou cidade" oninput="renderProfs()">
+    <div class="pf-filters" id="pf-fmod">
+      <button class="pf-chip on" data-f="mod" data-v="" onclick="setFiltro('mod','',this)">Todos</button>
+      <button class="pf-chip" data-f="mod" data-v="online" onclick="setFiltro('mod','online',this)"><span class="pf-chip-ic" data-icon="pf-online"></span>Online</button>
+      <button class="pf-chip" data-f="mod" data-v="presencial" onclick="setFiltro('mod','presencial',this)"><span class="pf-chip-ic" data-icon="pf-local"></span>Presencial</button>
+    </div>
+    <div class="pf-filters" id="pf-fesp">
+      <button class="pf-chip on" data-f="cat" data-v="" onclick="setFiltro('cat','',this)">Toda área</button>
+      <button class="pf-chip" data-f="cat" data-v="psi" onclick="setFiltro('cat','psi',this)">Psicologia</button>
+      <button class="pf-chip" data-f="cat" data-v="med" onclick="setFiltro('cat','med',this)">Psiquiatria</button>
+      <button class="pf-chip" data-f="cat" data-v="rd" onclick="setFiltro('cat','rd',this)">Redução de danos</button>
+    </div>
+  </div>
+    <div id="pf-buscar-body">
+      <div class="pf-list" id="pf-list"></div>
+      <div class="pf-disc">Esta lista não constitui indicação ou recomendação médica. Cada profissional é responsável por seus dados e atendimento. Em emergências, ligue para o SAMU (192). Apoio emocional 24h: CVV (188).</div>
+    </div>
+    <div id="pf-convs" style="display:none;padding:6px 14px"></div>
+    <div style="height:24px"></div>
+  </div>
+</div>
+
+<!-- PERFIL DO PROFISSIONAL (detalhe) -->
+<div class="V" id="vprofdet">
+  <div class="ptb"><button aria-label="Voltar" title="Voltar" class="bk" onclick="showV('vprofs')">←</button><div class="ptb-tit">Profissional</div></div>
+  <div class="sc" style="flex:1;overflow-y:auto"><div id="profdet-body"></div><div style="height:30px"></div></div>
+</div>
+
+<!-- AGENDAR HORÁRIO (confirmar slot) -->
+<div class="ov" id="magendar" onclick="if(event.target===this)closeMod('magendar')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div id="agendar-body"></div>
+</div></div></div>
+
+<!-- CHAT (usuário ↔ profissional) -->
+<div class="V" id="vchat">
+  <div class="ptb"><button aria-label="Voltar" title="Voltar" class="bk" onclick="voltarChat()">←</button><div class="ptb-tit" id="chat-nome" style="flex:1">Conversa</div><button class="chat-wpp" id="chat-wpp" style="display:none" onclick="chatWhatsApp()">WhatsApp</button></div>
+  <div id="chat-acomp"></div>
+  <div class="chat-scroll" id="chat-scroll"></div>
+  <div class="chat-bar">
+    <textarea id="chat-input" rows="1" placeholder="Escreva uma mensagem…" oninput="chatAutoGrow(this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();enviarMsg();}"></textarea>
+    <button class="chat-send" onclick="enviarMsg()" aria-label="Enviar" data-ic="arrow-up-b"></button>
+  </div>
+</div>
+
+<!-- RAIO-X do paciente (resumo compartilhado) -->
+<div class="ov" id="mraiox" onclick="if(event.target===this)closeMod('mraiox')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div id="raiox-body"></div>
+</div></div></div>
+
+<!-- AVALIAR profissional (paciente → estrelas + comentário) -->
+<div class="ov" id="mavaliar" onclick="if(event.target===this)closeMod('mavaliar')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div style="font-family:Gabarito,sans-serif;font-size:calc(18px*var(--fz,1));font-weight:800;margin-bottom:2px">Avaliar profissional</div>
+  <div style="font-size:calc(14px*var(--fz,1));color:var(--txm);margin-bottom:14px">Toque nas estrelas</div>
+  <div id="av-stars" style="text-align:center;margin-bottom:14px"></div>
+  <textarea class="ft" id="av-coment" rows="4" placeholder="Conte como foi sua experiência (opcional)"></textarea>
+  <button class="btn bv bfull" style="margin-top:12px" onclick="salvarAvaliacao()">Enviar avaliação</button>
+  <div id="av-del"></div>
+</div></div></div>
+
+<!-- ADMIN: aprovação de profissionais -->
+<div class="V" id="vadmin">
+  <div class="ptb"><button aria-label="Voltar" title="Voltar" class="bk" onclick="showV('vapp');goPg('p-cfg')">←</button><div class="ptb-tit">🛡️ Admin · Profissionais</div></div>
+  <div class="adm-tabs">
+    <button class="adm-tab on" data-s="pendente" onclick="admTab('pendente',this)">Pendentes</button>
+    <button class="adm-tab" data-s="reaprovar" onclick="admTab('reaprovar',this)">🔄 Diretório</button>
+    <button class="adm-tab" data-s="aprovado" onclick="admTab('aprovado',this)">Aprovados</button>
+    <button class="adm-tab" data-s="rejeitado" onclick="admTab('rejeitado',this)">Reprovados</button>
+  </div>
+  <div class="sc" style="flex:1;overflow-y:auto;padding:16px 16px 30px">
+    <div id="adm-list"></div>
+  </div>
+</div>
+
+<div class="V" id="vproperfil">
+  <div class="ptb"><div class="ptb-tit">Complete seu perfil profissional</div></div>
+  <div class="sc" style="flex:1;overflow-y:auto;padding:20px 18px">
+    <div id="pp-aviso" style="background:var(--roxof);border-radius:14px;padding:14px;margin-bottom:20px;font-size:calc(14px*var(--fz,1));color:var(--roxo);line-height:1.6">🩺 <strong>Seu perfil será revisado manualmente</strong> antes de aparecer na rede. Você receberá confirmação em até 48h úteis.</div>
+    <div class="fld"><div class="lbl">Foto de perfil <span style="color:var(--txm);font-weight:400">(opcional — aparece na sua ficha pública)</span></div>
+      <div style="display:flex;align-items:center;gap:14px">
+        <div id="pp-foto-prev" style="width:72px;height:72px;border-radius:50%;background:var(--cin);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0"><span data-icon="pf-camera" style="width:30px;height:30px;display:block;opacity:.6"></span></div>
+        <div style="flex:1">
+          <label class="btn bout" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:calc(14px*var(--fz,1));padding:9px 14px"><span data-icon="pf-camera" style="width:17px;height:17px;display:block"></span>Escolher foto<input type="file" accept="image/*" id="pp-foto" onchange="ppFotoSel(this)" style="display:none"></label>
+          <button type="button" id="pp-foto-rm" onclick="ppFotoRm()" style="display:none;margin-left:8px;background:none;border:none;color:var(--txm);font-size:calc(14px*var(--fz,1));cursor:pointer;text-decoration:underline">remover</button>
+        </div>
+      </div>
+    </div>
+    <div class="fld"><div class="lbl">Tema da capa <span style="color:var(--txm);font-weight:400">(cor do topo da sua ficha pública)</span></div>
+      <div id="pp-capa-prev" style="height:56px;border-radius:14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.1)"></div>
+      <div id="pp-capas" style="display:flex;gap:9px;flex-wrap:wrap"></div>
+    </div>
+    <div class="fld"><div class="lbl">Tipo de profissional *</div><select class="inp" id="pp-tipo"><option value="">Selecione...</option><option value="Psicóloga(o)">Psicóloga(o)</option><option value="Psiquiatra">Psiquiatra</option><option value="Médica(o)">Médica(o)</option><option value="Enfermeira(o)">Enfermeira(o)</option><option value="Nutricionista">Nutricionista</option><option value="Fisioterapeuta">Fisioterapeuta</option><option value="Terapeuta ocupacional">Terapeuta ocupacional</option><option value="Terapeuta">Terapeuta</option><option value="Redutora(or) de danos">Redutora(or) de danos</option><option value="Assistente social">Assistente social</option><option value="Outro profissional da saúde">Outro profissional da saúde</option></select><div class="em" id="pp-tipoe"></div></div>
+    <div class="fld"><div class="lbl">Bio profissional * <span style="color:var(--txm);font-weight:400">(como você trabalha com uso de substâncias)</span></div><textarea class="ft" id="pp-bio" rows="4" placeholder="Ex.: Atendo pessoas que usam substâncias sem impor abstinência…"></textarea><div class="em" id="pp-bioe"></div></div>
+    <div class="fld"><div class="lbl">Especialidades <span style="color:var(--txm);font-weight:400">(separadas por vírgula)</span></div><input class="inp" id="pp-esp" type="text" placeholder="Ex.: Redução de danos, Ansiedade, Uso de álcool"></div>
+    <div class="fld"><div class="lbl">Modalidade *</div><select class="inp" id="pp-mod"><option value="">Selecione...</option><option value="online">💻 Online</option><option value="presencial">📍 Presencial</option><option value="online,presencial">💻📍 Online e presencial</option></select><div class="em" id="pp-mode"></div></div>
+    <div class="fld"><div class="lbl">Cidade / região</div><input class="inp" id="pp-cidade" type="text" placeholder="Ex.: São Paulo - SP / Atende todo o Brasil"></div>
+    <div class="fld"><div class="lbl">Valor médio da sessão</div><input class="inp" id="pp-valor" type="text" placeholder="Ex.: R$ 150"></div>
+    <div class="fld"><div class="lbl">Duração da sessão</div><input class="inp" id="pp-dur" type="text" placeholder="Ex.: 50 min"></div>
+    <div class="fld"><div class="lbl">Disponibilidade</div><input class="inp" id="pp-disp" type="text" placeholder="Ex.: Seg, Qua e Sex · tarde e noite"></div>
+    <div class="fld"><div class="lbl">WhatsApp <span style="color:var(--txm);font-weight:400">(opcional — libera "continuar no WhatsApp" no chat)</span></div><input class="inp" id="pp-tel" type="tel" inputmode="tel" placeholder="Ex.: (11) 90000-0000"></div>
+    <div class="fld"><div class="lbl">Instagram ou site <span style="color:var(--txm);font-weight:400">(opcional — vira link clicável na sua ficha)</span></div><input class="inp" id="pp-link" type="text" placeholder="Ex.: @seu.instagram  ou  seusite.com.br"></div>
+    <button class="btn bv bfull" id="pp-btn" onclick="salvarPerfilPro()" style="margin-top:8px">Enviar perfil para aprovação</button>
+    <div style="height:30px"></div>
+  </div>
+</div>
+
+<div class="V" id="vpro-aguarda" style="background:var(--roxof)">
+  <div class="sc" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;text-align:center">
+    <div style="margin-bottom:20px"><span data-icon="pf-clinica" style="width:60px;height:60px;display:inline-block"></span></div>
+    <div style="font-family:Gabarito,sans-serif;font-size:calc(22px*var(--fz,1));font-weight:800;color:var(--roxo);margin-bottom:12px">Perfil em análise</div>
+    <div style="font-size:calc(14px*var(--fz,1));color:var(--roxo);opacity:.8;line-height:1.7;margin-bottom:28px">Recebemos seu cadastro. Nossa equipe revisa cada perfil manualmente para garantir a qualidade da rede.<br><br><strong>Prazo: até 48h úteis.</strong></div>
+    <div style="background:#fff;border-radius:16px;padding:16px 20px;width:100%;text-align:left;margin-bottom:24px">
+      <div style="font-size:calc(14px*var(--fz,1));color:var(--txm);margin-bottom:8px">O que acontece agora</div>
+      <div style="font-size:calc(14px*var(--fz,1));color:var(--tx);line-height:2">📋 Sua solicitação foi recebida<br>Nossa equipe irá verificar seus dados<br>✅ Você receberá acesso após aprovação</div>
+    </div>
+    <button class="btn bout bfull" style="border-color:var(--roxo);color:var(--roxo)" onclick="logout()">Sair da conta</button>
+  </div>
+</div>
+<div class="V" id="vpro-dash">
+  <div class="pro-header">
+    <div class="pro-badge-row"><span data-icon="pf-verificado"></span> Profissional verificado</div>
+    <div class="pro-hname" id="pd-nome">—</div>
+    <div class="pro-hreg" id="pd-reg">—</div>
+    <div class="pro-tabs">
+      <button class="pro-tab on" onclick="proTab('perfil',this)">Meu perfil</button>
+      <button class="pro-tab" onclick="proTab('msgs',this)">Mensagens <span class="tabbadge" id="pd-msgs-badge" style="display:none"></span></button>
+      <button class="pro-tab" onclick="proTab('cfg',this)">Conta</button>
+    </div>
+  </div>
+
+  <!-- PERFIL -->
+  <div class="pro-panel on" id="pd-perfil">
+    <button class="pro-clinica-btn" onclick="abrirClinica()">
+      <div class="pcl-ic" data-icon="pf-clinica"></div>
+      <div class="pcl-tx"><b>Painel da Clínica</b><span>Agenda, pacientes, prontuários e caixa</span></div>
+      <div class="pcl-ar">›</div>
+    </button>
+    <div id="pd-perfil-content"></div>
+  </div>
+
+  <!-- MENSAGENS -->
+  <div class="pro-panel" id="pd-msgs">
+    <div class="msg-empty">
+      <div class="msg-empty-ic" data-icon="pf-chat"></div>
+      <div class="msg-empty-t">Nenhuma mensagem ainda</div>
+      <div class="msg-empty-s">Quando um usuário solicitar contato, a conversa aparecerá aqui.</div>
+    </div>
+  </div>
+
+  <!-- CONTA -->
+  <div class="pro-panel" id="pd-cfg">
+    <div class="pro-card">
+      <div class="pro-card-tit">Minha conta</div>
+      <div class="pro-field"><div class="lbl">Nome</div><div class="val" id="pd-cfg-nome">—</div></div>
+      <div class="pro-field"><div class="lbl">E-mail</div><div class="val" id="pd-cfg-email">—</div></div>
+      <div class="pro-field"><div class="lbl">Registro profissional</div><div class="val" id="pd-cfg-reg">—</div></div>
+    </div>
+    <div class="cfgsec" style="margin:12px 0"><div class="cfgi" onclick="abrir2FAConfig()"><div class="cfgic" data-icon="pf-lock"></div><div class="cfgb"><div class="cfgn">Verificação em 2 etapas (2FA)</div><div class="cfgd" id="pd-2fa-status">Camada extra de segurança no login</div></div><div class="cfgar">›</div></div></div>
+    <button class="btn bout bfull" style="margin-top:8px" onclick="logout()">Sair da conta</button>
+    <div style="height:30px"></div>
+  </div>
+</div>
+
+<!-- RESPIRAÇÃO -->
+<div class="V" id="vresp">
+<div class="ptb"><button aria-label="Voltar" title="Voltar" class="bk" onclick="pararResp(true)">←</button><div class="ptb-tit">Respiração 4-7-8</div></div>
+<div class="resph">
+  <div class="respci" id="respci"><div class="respin" id="respin">Toque</div></div>
+  <div class="respf" id="respf">Quando quiser</div>
+  <div class="respc" id="respc" style="opacity:0">0</div>
+  <div style="margin-top:22px;display:flex;gap:11px">
+    <button class="btn bv" id="resp-btn" onclick="toggleResp()" style="min-width:130px">Começar</button>
+    <button class="btn bout" style="color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.2)" onclick="pararResp(true)">← Voltar</button>
+  </div>
+  <div style="margin-top:18px;font-size:calc(14px*var(--fz,1));color:rgba(255,255,255,.85);text-align:center;line-height:1.6">Inspire 4 · Segure 7 · Expire 8<br>Ativa o sistema nervoso parassimpático</div>
+</div>
+</div>
+
+<!-- GROUNDING -->
+<div class="V" id="vgrd">
+<div class="ptb"><button aria-label="Voltar" title="Voltar" class="bk" onclick="voltarTool()">←</button><div class="ptb-tit">Grounding 5-4-3-2-1</div></div>
+<div class="grds">
+  <div class="grdn" id="grd-n">5</div>
+  <div class="grdi" id="grd-i" data-icon="ref-eye"></div>
+  <div class="grdt" id="grd-t">5 coisas que você VÊ</div>
+  <div class="grdx" id="grd-x">Olhe ao redor. Nomeie 5 coisas que consegue ver agora.</div>
+  <button class="btn bv" style="margin-top:26px;min-width:170px" id="grd-btn" onclick="grdNext()">Próximo →</button>
+</div>
+</div>
+
+<!-- CARTAS PARA MIM (aba dedicada) -->
+<div class="V" id="vcartas">
+    <div class="ptb"><button aria-label="Voltar" title="Voltar" class="bk" onclick="showV('vapp')">←</button><div class="ptb-tit">Cartas para mim</div></div>
+  <div class="sc" style="position:relative;z-index:2;padding-bottom:30px">
+    <div class="cartas-hero">
+      
+      <h2>Uma carta pro seu eu do futuro</h2>
+      <p>Escreva o que está sentindo hoje. Guardamos com carinho e você lê quando chegar a hora.</p>
+      <button class="btn bv bfull cartas-nova" onclick="premDo(()=>openMod('mcarta'))">Escrever uma carta</button>
+    </div>
+    <div class="shr" style="margin-top:8px"><div class="sht">Minhas cartas</div></div>
+    <div id="cartas-l" style="padding:0 4px"></div>
+  </div>
+</div>
+
+<!-- ARTIGO -->
+<!-- LISTA DE ARTIGOS -->
+<div class="V" id="varts">
+<div class="ptb"><button aria-label="Voltar" title="Voltar" class="bk" onclick="showV('vapp')">←</button><div class="ptb-tit">Biblioteca</div></div>
+<div class="sc" style="padding-bottom:30px">
+  <div class="lib-hero">
+    
+    <div class="lib-hero-s">Textos de redução de danos, baseados em evidências e sem julgamento — de fontes como Ministério da Saúde, CFP, Plataforma Brasileira de Política de Drogas e coletivos de RD.</div>
+    <label class="lib-search">
+      <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="arts-search" type="search" placeholder="Buscar na biblioteca…" oninput="libSearch()" autocomplete="off">
+    </label>
+  </div>
+  <div id="lib-home">
+    <div class="lib-sec">Comece por aqui</div>
+    <div id="lib-featured"></div>
+    <div class="lib-sec">Explorar por tema</div>
+    <div id="lib-cats" class="libcat-grid"></div>
+  </div>
+  <div id="lib-list" style="display:none">
+    <button class="lib-back" onclick="libHome()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg> Todos os temas</button>
+    <div id="lib-list-h" class="lib-sec" style="margin-bottom:3px"></div>
+    <div id="varts-count" class="lib-count"></div>
+    <div id="varts-grid" class="lib-grid"></div>
+  </div>
+</div>
+</div>
+
+<div class="V" id="vart">
+<div class="ptb"><button aria-label="Voltar" title="Voltar" class="bk" onclick="showV('varts')">←</button><div class="ptb-tit" id="art-tit-h">Artigo</div></div>
+<div class="sc" style="padding:0 18px calc(32px + var(--sb))"><div id="art-body"></div></div>
+</div>
+
+<!-- PLANOS (paywall) -->
+<div class="V" id="vplanos">
+<div class="ptb"><button aria-label="Voltar" title="Voltar" class="bk" onclick="fecharPlanos()">←</button></div>
+<div class="sc" style="padding:0 20px calc(28px + var(--sb))">
+  
+  <div class="plns-h1">Invista em você</div><div class="plns-broto" id="plns-broto"></div>
+  <div class="plns-benes">
+    <div class="plns-bene"><span class="pbc">✓</span><span>Entender seus padrões é o que costuma mudar a relação com o uso — e o premium te dá esse raio-x.</span></div>
+    <div class="plns-bene"><span class="pbc">✓</span><span>O custo é mínimo perto do que você economiza registrando e resistindo.</span></div>
+    <div class="plns-bene"><span class="pbc">✓</span><span>E ainda mantém o dichava gratuito pra quem precisa. 💚</span></div>
+  </div>
+  <div class="plns-sec">Escolha seu plano</div>
+  <div class="plns-sub">Sem renovação automática — você renova quando quiser. Sem multa, sem fidelidade.</div>
+  <div id="plns-list"></div>
+  <label class="plns-accept" for="plns-chk"><input type="checkbox" id="plns-chk"><span>Li e aceito os <a onclick="event.stopPropagation();openDoc('assinatura','planos')">Termos da Assinatura Premium</a> — incluindo cancelamento, reembolso e o <b>direito de arrependimento de 7 dias</b>.</span></label>
+  <button class="plns-cta" id="plns-cta" onclick="assinarPlano()">Assinar premium</button>
+  
+  <button class="plns-free" onclick="fecharPlanos()">Continuar com a versão gratuita</button>
+  <div class="plns-legal"><a onclick="openDoc('assinatura','planos')">Termos da Assinatura</a> · <a onclick="openDoc('termos','planos')">Termos de Uso</a> · <a onclick="openDoc('privacidade','planos')">Privacidade</a></div>
+</div>
+</div>
+
+<!-- DOCUMENTO (termos, privacidade, base científica) -->
+<div class="V" id="vdoc">
+<div class="ptb"><button aria-label="Voltar" title="Voltar" class="bk" onclick="fecharDoc()">←</button><div class="ptb-tit" id="doc-tit">Documento</div></div>
+<div class="sc" style="padding:0 20px calc(32px + var(--sb))"><div id="doc-body" class="docbody"></div></div>
+</div>
+
+<div id="premsnack" class="premsnack"><span class="premsnack-ic">👑</span><span id="premsnack-t" onclick="premSnackTap()"></span><button class="premsnack-b" onclick="premSnackTap()">Ver</button><button class="premsnack-x" onclick="hidePremSnack()" aria-label="Fechar">✕</button></div>
+
+<!-- GUIA DO T-BREAK (pausa canábica) -->
+<div class="V" id="vtbreak">
+<div class="tb-aurora"><div class="tb-stars-bg"></div></div>
+<div class="ptb"><button aria-label="Voltar" title="Voltar" class="bk" onclick="showV('vapp');goPg('p-jogos')">←</button><div class="ptb-tit">Pausa de Tolerância</div><button class="tb-help-h" onclick="openMod('mtbfaq')" aria-label="Dúvidas da pausa"><span>?</span> Dúvidas</button></div>
+<div class="sc" style="padding-bottom:40px" id="tb-body"></div>
+</div>
+
+<!-- MISSÃO DO DIA (t-break) -->
+<div class="ov" id="mtbdia" onclick="if(event.target===this)closeMod('mtbdia')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div id="mtbdia-c"></div>
+</div></div></div>
+
+<!-- TUTORIAL do T-break -->
+<div class="ov" id="mtbtut" onclick="if(event.target===this)closeMod('mtbtut')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div class="mt c">O que é a pausa canábica</div>
+  <div class="mb c" style="margin-bottom:14px">Também chamada de <b>t-break</b> (tolerance break), é uma pausa planejada do uso pra <b>reequilibrar seu corpo</b> — com menos tolerância, o efeito volta a ser mais forte, e você reencontra sua relação com a substância.</div>
+  <div class="tbtut-row"><span class="tbtut-ic">🗺️</span><div><b>Uma jornada dia a dia</b><small>Um percurso guiado: cada dia libera uma nova fase, no seu tempo.</small></div></div>
+  <div class="tbtut-row"><span class="tbtut-ic">🧰</span><div><b>Ferramentas pra cada fase</b><small>O que esperar, como se cuidar e o que fazer — baseado em evidências.</small></div></div>
+  <div class="tbtut-row"><span class="tbtut-ic">📔</span><div><b>Seu diário da pausa</b><small>Registre humor, vontade e reflexões — tudo guardado só aqui, separado do resto.</small></div></div>
+  <button class="btn bv bfull" style="margin-top:8px" onclick="closeMod('mtbtut')">Bora começar 💚</button>
+  <div class="premnote">Conteúdo inspirado no Guia de Pausa Canábica (Desprô/@dichavando) e na literatura sobre abstinência. Não substitui acompanhamento profissional.</div>
+</div></div></div>
+
+<!-- FAQ / DÚVIDAS DA PAUSA (t-break) -->
+<div class="ov" id="mtbfaq" onclick="if(event.target===this)closeMod('mtbfaq')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div class="mt c">Dúvidas da pausa</div>
+  <div class="mb c" style="margin-bottom:12px">Perguntas comuns de quem está atravessando um t-break. Toque pra abrir.</div>
+  <div class="tbfaq-q"><div class="tbfaq-h" onclick="tbFaqTog(this)"><span>🤔</span><b>É normal sentir vontade forte?</b><span class="tbfaq-cv">▾</span></div><div class="tbfaq-a">Sim. A <b>fissura</b> costuma vir em ondas que sobem, atingem um pico e <b>descem sozinhas</b> em geral em 15–20 min — mesmo que você não faça nada. Ocupar as mãos e a cabeça (respiração, água, caminhada, um som) ajuda a atravessar a onda sem ceder.</div></div>
+  <div class="tbfaq-q"><div class="tbfaq-h" onclick="tbFaqTog(this)"><span>😴</span><b>Por que meu sono e apetite mudaram?</b><span class="tbfaq-cv">▾</span></div><div class="tbfaq-a">Nos primeiros dias é comum ter <b>sono agitado, sonhos vívidos e menos fome</b>. É o corpo reajustando os sistemas que a substância vinha regulando. Costuma <b>melhorar em 1–2 semanas</b>. Rotina de sono, luz de manhã e refeições leves ajudam.</div></div>
+  <div class="tbfaq-q"><div class="tbfaq-h" onclick="tbFaqTog(this)"><span>😤</span><b>Estou mais irritado(a) e ansioso(a). E agora?</b><span class="tbfaq-cv">▾</span></div><div class="tbfaq-a">Irritabilidade, inquietação e ansiedade são os sintomas mais relatados e tendem a <b>ter pico entre o 2º e o 4º dia</b>, aliviando depois. Nomear o que sente (usar o registro do dia), movimento e respiração reduzem a intensidade. Se ficar insuportável, procure apoio.</div></div>
+  <div class="tbfaq-q"><div class="tbfaq-h" onclick="tbFaqTog(this)"><span>⏱️</span><b>Quanto tempo até "passar"?</b><span class="tbfaq-cv">▾</span></div><div class="tbfaq-a">A fase mais aguda costuma durar <b>cerca de uma semana</b>; sono e humor seguem estabilizando ao longo de <b>2 a 4 semanas</b>. Por isso as trilhas de 7, 14 e 31 dias — cada uma alcança um nível de reajuste. Cada corpo tem seu ritmo.</div></div>
+  <div class="tbfaq-q"><div class="tbfaq-h" onclick="tbFaqTog(this)"><span>🔁</span><b>E se eu usar no meio da pausa?</b><span class="tbfaq-cv">▾</span></div><div class="tbfaq-a">Sem culpa — <b>um deslize não apaga seu progresso</b>. Redução de danos não é tudo-ou-nada. Observe o que disparou, anote no diário e siga de onde parou. Perceber o padrão já é parte do trabalho.</div></div>
+  <div class="tbfaq-q"><div class="tbfaq-h" onclick="tbFaqTog(this)"><span>🩺</span><b>Quando procurar ajuda profissional?</b><span class="tbfaq-cv">▾</span></div><div class="tbfaq-a">Se surgir <b>sofrimento intenso, ideias de se machucar, ou o uso estiver fora do seu controle</b>, buscar apoio é cuidado, não fracasso. CAPS-AD (SUS), psicólogo(a) ou o CVV (188, 24h) são portas de entrada. Este guia <b>não substitui</b> acompanhamento profissional.</div></div>
+  <button class="btn bv bfull" style="margin-top:10px" onclick="closeMod('mtbfaq')">Entendi 💚</button>
+  <div class="premnote">Baseado no Guia de Pausa Canábica (Desprô/@dichavando) e na literatura sobre síndrome de abstinência de cannabis (DSM-5; Budney et al.).</div>
+</div></div></div>
+
+<!-- ANÁLISE DA TRAVESSIA (t-break) -->
+<div class="ov" id="mtbanalise" onclick="if(event.target===this)closeMod('mtbanalise')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div class="mt c">Análise da pausa</div>
+  <div id="mtbanalise-c"></div>
+  <button class="btn bv bfull" style="margin-top:12px" onclick="closeMod('mtbanalise')">Fechar</button>
+</div></div></div>
+
+<!-- ONDA -->
+<div class="V" id="vonda">
+<div class="ptb"><button aria-label="Voltar" title="Voltar" class="bk" onclick="pararOnda()">←</button><div class="ptb-tit">Surfar a onda</div></div>
+<div class="ondawrap">
+  <svg class="ondasvg" viewBox="0 0 400 160" preserveAspectRatio="none"><path id="ondapath" d="M0,80 Q50,40 100,80 T200,80 T300,80 T400,80 V160 H0 Z" fill="rgba(76,175,90,.35)"><animate attributeName="d" dur="4s" repeatCount="indefinite" values="M0,80 Q50,40 100,80 T200,80 T300,80 T400,80 V160 H0 Z;M0,80 Q50,120 100,80 T200,80 T300,80 T400,80 V160 H0 Z;M0,80 Q50,40 100,80 T200,80 T300,80 T400,80 V160 H0 Z"/></path></svg>
+  <div class="ondatempo" id="onda-t">20:00</div>
+  <div class="ondafase" id="onda-f">A vontade é uma onda. Ela sobe, atinge o pico e desce. Você só precisa ficar na prancha.</div>
+  <div class="ondabar"><div class="ondafill" id="onda-fill" style="width:0%"></div></div>
+  <div class="ondacheck" id="onda-ck">
+    <div class="ondackt">Como está a vontade agora?</div>
+    <div class="ondackbtns">
+      <button class="ondackb" onclick="ondaCk(3)" data-cara="intenso">Forte</button>
+      <button class="ondackb" onclick="ondaCk(2)" data-cara="neutro">Média</button>
+      <button class="ondackb" onclick="ondaCk(1)" data-cara="tranquilo">Passando</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- LOCK -->
+<div class="V" id="vlock">
+<div class="lockwrap">
+  <div class="alogo" style="font-size:calc(28px*var(--fz,1))">dichava<em>.app</em></div>
+  <div style="font-size:calc(14px*var(--fz,1));color:rgba(255,255,255,.5);margin-top:8px" id="lock-msg">Digite seu PIN</div>
+  <div class="lockdots" id="lock-dots"><div class="lockdot"></div><div class="lockdot"></div><div class="lockdot"></div><div class="lockdot"></div></div>
+  <button aria-label="Mostrar ou ocultar PIN" title="Mostrar ou ocultar PIN" type="button" id="lock-eye" data-icon="pw-eye" onclick="togLockShow(this)" style="background:none;border:none;cursor:pointer;margin:-16px 0 14px;padding:6px"></button>
+  <div class="lockpad">
+    <button class="lockkey" onclick="lockKey(1)">1</button><button class="lockkey" onclick="lockKey(2)">2</button><button class="lockkey" onclick="lockKey(3)">3</button>
+    <button class="lockkey" onclick="lockKey(4)">4</button><button class="lockkey" onclick="lockKey(5)">5</button><button class="lockkey" onclick="lockKey(6)">6</button>
+    <button class="lockkey" onclick="lockKey(7)">7</button><button class="lockkey" onclick="lockKey(8)">8</button><button class="lockkey" onclick="lockKey(9)">9</button>
+    <button aria-hidden="true" tabindex="-1" class="lockkey ghost"></button><button class="lockkey" onclick="lockKey(0)">0</button><button aria-label="Apagar dígito" title="Apagar dígito" class="lockkey ghost" onclick="lockDel()">⌫</button>
+  </div>
+</div>
+</div>
+
+<!-- COMBO MODAL -->
+<div class="ov" id="mcombo" onclick="if(event.target===this)closeMod('mcombo')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div class="mt">⚗️ Interações entre substâncias</div>
+  <p style="font-size:calc(14px*var(--fz,1));color:var(--txs);margin-bottom:14px;line-height:1.6">Referência rápida baseada em dados do <strong>TripSit</strong>. Sempre pesquise mais antes de decidir — combinações têm riscos individuais.</p>
+  <div class="cmb-slots">
+    <button aria-label="Escolher substância" title="Escolher substância" class="cmb-slot" id="cmb-slot0" onclick="cmbSlotTap(0)"></button>
+    <div class="cmb-plus">+</div>
+    <button aria-label="Escolher substância" title="Escolher substância" class="cmb-slot" id="cmb-slot1" onclick="cmbSlotTap(1)"></button>
+  </div>
+  <div class="cmb-grid" id="cmb-grid"></div>
+  <select class="fs" id="cmb-a" onchange="calcCombo()" style="display:none"><option value="">Selecione…</option></select>
+  <select class="fs" id="cmb-b" onchange="calcCombo()" style="display:none"><option value="">Selecione…</option></select>
+  <div class="cmb-legend" id="cmb-legend"></div>
+  <div id="cmb-res" class="cmbwrap"></div>
+  <div style="font-size:calc(14px*var(--fz,1));color:var(--txm);margin-top:14px;line-height:1.6">Fontes: combo.tripsit.me e PsychonautWiki · uso não-comercial. Faixas de dose são <strong>aproximadas</strong> e variam com peso, tolerância e pureza. Não cobre medicamentos de uso contínuo.</div>
+  <button class="btn bout bfull" style="margin-top:13px" onclick="closeMod('mcombo')">Fechar</button>
+</div></div></div>
+
+<!-- FAQ MODAL -->
+<div class="ov" id="mfaq" onclick="if(event.target===this)closeMod('mfaq')"><div class="sheet faq-sheet"><div class="sp">
+  <div class="mh"></div>
+  <div class="mt">💬 Tire suas dúvidas</div>
+  <div class="mb" style="margin-bottom:13px">Respostas diretas e sem julgamento. Não substitui avaliação médica.</div>
+  <div class="fld" style="margin-bottom:11px"><input class="inp" id="faq-search" placeholder="Buscar pergunta…" oninput="renderFAQlist()"></div>
+  <div class="chips" id="faq-chips" style="margin-bottom:12px"></div>
+  <div class="faq-qsw" id="faq-qs" style="max-height:52vh"></div>
+  <button class="btn bout bfull" style="margin-top:12px" onclick="closeMod('mfaq')">Fechar</button>
+</div></div></div>
+
+<!-- MODALS -->
+<!-- CONSENTIMENTO -->
+<div class="ov" id="mtermo"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <!-- conteúdo varia: usuário vs profissional -->
+  <div id="termo-user-content">
+    <div class="mt c">Consentimento informado</div>
+    <div class="mb c">Este app é uma <strong>ferramenta de apoio</strong> baseada na redução de danos.<br><br>Não substitui cuidado profissional. Emergências: <strong>SAMU 192</strong> · <strong>CVV 188</strong>.</div>
+    <div style="background:var(--erf);border:1px solid var(--erc);border-radius:12px;padding:12px 14px;margin-bottom:15px">
+      <div style="font-size:calc(14px*var(--fz,1));font-weight:700;color:var(--er);margin-bottom:4px"><span class="tic" data-icon="mix-18"></span> Conteúdo para maiores de 18 anos</div>
+      <div style="font-size:calc(14px*var(--fz,1));color:var(--txs);line-height:1.55">Este app contém informações sobre substâncias destinadas exclusivamente a pessoas adultas, no contexto de redução de danos.</div>
+    </div>
+    <div style="background:var(--vf);border-radius:12px;padding:12px 14px;margin-bottom:15px;font-size:calc(14px*var(--fz,1));color:var(--txs);line-height:1.62">
+      <div style="font-weight:700;color:var(--ve);margin-bottom:5px;font-size:calc(14px*var(--fz,1))">🔒 Privacidade e seus dados (LGPD)</div>
+      Tratamos apenas o que <strong>você mesmo(a) insere</strong> (registros, humor, reflexões, metas, <strong>valores e gastos</strong> e dados de conta), <strong>só para o app funcionar</strong> — histórico, backup e notificações que você ativar. Seus dados ficam no seu aparelho e são sincronizados com o <strong>servidor próprio do projeto</strong>; <strong>não são vendidos nem compartilhados com terceiros</strong>. Base legal: o seu <strong>consentimento</strong> (LGPD), que você pode <strong>revogar quando quiser</strong>. Você pode <strong>acessar, exportar e apagar</strong> seus dados em Configurações. O termo completo está em <strong>Configurações, em Termo de consentimento</strong>.
+    </div>
+    <div class="fld" style="margin-bottom:13px"><div class="lbl">Data de nascimento</div><input class="inp" id="termo-dob" type="date" onchange="checaIdade()"><div class="em" id="termo-dobe">Informe sua data de nascimento.</div></div>
+    <label style="display:flex;gap:9px;align-items:flex-start;margin-bottom:11px;cursor:pointer" for="chk-18"><input type="checkbox" id="chk-18"><span style="font-size:calc(14px*var(--fz,1));color:var(--txs);line-height:1.6">Declaro que tenho <strong>18 anos ou mais</strong> e que as informações acima são verdadeiras.</span></label>
+    <label style="display:flex;gap:9px;align-items:flex-start;margin-bottom:17px;cursor:pointer" for="chk-t"><input type="checkbox" id="chk-t"><span style="font-size:calc(14px*var(--fz,1));color:var(--txs);line-height:1.6">Li e concordo com os <a href="#" onclick="event.preventDefault();event.stopPropagation();verDoc('termos')" style="color:var(--ve);text-decoration:underline;font-weight:700">Termos de Uso</a> e a <a href="#" onclick="event.preventDefault();event.stopPropagation();verDoc('privacidade')" style="color:var(--ve);text-decoration:underline;font-weight:700">Política de Privacidade</a>. Autorizo o tratamento dos meus dados conforme descrito, ciente de que posso <strong>revogar e apagá-los</strong> quando quiser.</span></label>
+  </div>
+  <div id="termo-pro-content" style="display:none">
+    <div class="mt c">Termo de responsabilidade profissional</div>
+    <div class="mb c">Ao se cadastrar como profissional na rede dichava.app, você concorda com os termos abaixo.</div>
+    <div style="background:var(--roxof);border-radius:12px;padding:14px;margin-bottom:12px;font-size:calc(14px*var(--fz,1));color:var(--roxo);line-height:1.7">
+      <strong>Declaro que:</strong><br>
+      • Sou profissional de saúde legalmente habilitado(a)<br>
+      • As informações de registro que forneci são <strong>verdadeiras e verificáveis</strong><br>
+      • Minha atuação segue os princípios da <strong>redução de danos</strong><br>
+      • Estou ciente de que meu cadastro será <strong>revisado manualmente</strong> antes de ser aprovado
+    </div>
+    <div style="background:var(--saf);border-radius:12px;padding:14px;margin-bottom:14px;font-size:calc(14px*var(--fz,1));color:var(--sa);line-height:1.7">
+      <strong>🔐 Dados dos pacientes (LGPD):</strong><br>
+      • <strong>Eu sou o Controlador</strong> dos dados dos meus pacientes; o <strong>dichava.app é Operador</strong>, tratando-os <strong>por minha conta e ordem</strong>, conforme a Lei nº 13.709/2018.<br>
+      • Sou responsável por obter o <strong>consentimento</strong> dos pacientes e pela <strong>guarda do prontuário oficial</strong> exigido pelo meu conselho — a ferramenta é de <strong>apoio</strong> e <strong>não o substitui</strong> nem é certificada SBIS-CFM.<br>
+      • Comprometo-me a usar os dados <strong>apenas para a finalidade do atendimento</strong>.
+    </div>
+    <label style="display:flex;gap:9px;align-items:flex-start;margin-bottom:17px;cursor:pointer" for="chk-pro"><input type="checkbox" id="chk-pro"><span style="font-size:calc(14px*var(--fz,1));color:var(--txs);line-height:1.6">Li e concordo com o <strong>Termo de responsabilidade profissional</strong> e a <strong>cláusula de operador (LGPD)</strong> acima, sendo tudo <strong>verdadeiro e de minha responsabilidade</strong>.</span></label>
+  </div>
+  <button class="btn bv bfull" onclick="aceitarTermo()">Aceitar e continuar 💚</button>
+</div></div></div>
+
+<!-- TERMO LEITURA -->
+<div class="ov" id="mtermol" onclick="if(event.target===this)closeMod('mtermol')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div class="mt c">Termo de consentimento</div>
+  <div class="termo-ro"><strong>dichava.app — Termo de Consentimento e Política de Privacidade</strong><br><br><strong>1. Natureza do app.</strong> Ferramenta de apoio ao autoconhecimento, baseada na redução de danos. <strong>Não substitui</strong> acompanhamento profissional de saúde. Emergências: SAMU 192 · CVV 188.<br><br><strong>2. Público.</strong> Destinado a pessoas com <strong>18 anos ou mais</strong>.<br><br><strong>3. Dados tratados.</strong> Apenas os dados que <strong>você mesmo(a) insere</strong>: registros de uso, humor, reflexões, metas, <strong>valores e gastos (compras e economias que você registrar)</strong>, configurações e dados de conta (e-mail e senha). Não coletamos localização, contatos nem dados para publicidade.<br><br><strong>4. Finalidade.</strong> Usados <strong>só para o app funcionar</strong>: exibir seu histórico e insights, sincronizar entre aparelhos (backup) e enviar as notificações de cuidado que você ativar.<br><br><strong>5. Armazenamento e compartilhamento.</strong> Seus dados ficam no seu aparelho e são sincronizados com o <strong>servidor próprio do projeto (Supabase)</strong>. <strong>Não são vendidos nem compartilhados com terceiros</strong> para fins comerciais ou publicitários.<br><br><strong>6. Base legal (LGPD).</strong> O tratamento se dá com base no <strong>seu consentimento</strong> (art. 7º, I, da Lei nº 13.709/2018 — LGPD), que você pode <strong>revogar a qualquer momento</strong>.<br><br><strong>7. Seus direitos (LGPD).</strong> A qualquer momento você pode <strong>acessar, corrigir, exportar</strong> (Configurações, em Exportar / Backup) e <strong>apagar</strong> seus dados, além de <strong>revogar o consentimento</strong>.<br><br><strong>8. Segurança.</strong> Você conta com <strong>PIN de bloqueio</strong> e <strong>Modo discreto</strong>. Ainda assim, mantenha seu aparelho protegido.<br><br><strong>9. Retenção.</strong> Os dados são mantidos enquanto sua conta existir; ao apagá-los, são removidos do servidor.<br><br><strong>10. Contato.</strong> Dúvidas ou solicitações sobre seus dados: <strong>contato@dichava.app</strong>.</div>
+  <div style="background:var(--vf);border-radius:10px;padding:10px 13px;font-size:calc(14px*var(--fz,1));color:var(--ve);font-weight:600;margin-bottom:15px;text-align:center">✓ Aceito em: <span id="termo-dt">—</span></div>
+  <button class="btn bout bfull" onclick="closeMod('mtermol')">Fechar</button>
+</div></div></div>
+
+<!-- LEITURA DE DOCUMENTO (Termos/Privacidade sobre o onboarding) -->
+<div class="ov" id="mdocread" onclick="if(event.target===this)closeMod('mdocread')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div class="mt c" id="mdocread-t">Documento</div>
+  <div id="mdocread-b" class="docbody" style="max-height:58vh;overflow-y:auto;-webkit-overflow-scrolling:touch;margin:4px 0 14px"></div>
+  <button class="btn bv bfull" onclick="closeMod('mdocread')">Entendi</button>
+</div></div></div>
+
+<!-- NOVA SENHA (recuperação por e-mail OU troca em Configurações) -->
+<div class="ov" id="mrecpw" onclick="if(event.target===this)closeMod('mrecpw')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div class="mt c">Criar nova senha</div>
+  <div class="mb c" style="margin-bottom:14px">Escolha uma nova senha para a sua conta.</div>
+  <div class="fld"><div class="lbl">Nova senha</div><div class="pwwrap"><input class="inp" id="rec-pw" type="password" placeholder="Crie uma senha forte" autocomplete="new-password"><button aria-label="Mostrar ou ocultar senha" title="Mostrar ou ocultar senha" type="button" class="pweye" data-icon="pw-eye" onclick="togPw('rec-pw',this)"></button></div><div class="pwhint">🔒 Use <b>8+ caracteres</b> com maiúscula, minúscula, número e símbolo.</div><div class="em" id="rec-pw-e">Senha muito fraca.</div></div>
+  <div class="fld"><div class="lbl">Confirmar senha</div><div class="pwwrap"><input class="inp" id="rec-pw2" type="password" placeholder="Repita a senha" autocomplete="new-password"><button aria-label="Mostrar ou ocultar senha" title="Mostrar ou ocultar senha" type="button" class="pweye" data-icon="pw-eye" onclick="togPw('rec-pw2',this)"></button></div><div class="em" id="rec-pw2-e">As senhas não conferem.</div></div>
+  <button class="btn bv bfull" onclick="salvarNovaSenha()" style="margin-top:6px">Salvar nova senha 💚</button>
+</div></div></div>
+
+<!-- RESETAR DADOS (mantém a conta; pede senha) -->
+<div class="ov" id="maval" onclick="if(event.target===this)avalDispensar()"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <button class="mclose" onclick="avalDispensar()" aria-label="Fechar">✕</button>
+  <div id="aval-card">
+    <div class="avhead"><span class="avbadge"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 20.7l-1.32-1.2C6 15.3 3 12.6 3 9.24 3 6.52 5.14 4.4 7.86 4.4c1.54 0 3.02.72 3.99 1.85.97-1.13 2.45-1.85 3.99-1.85C18.56 4.4 20.7 6.52 20.7 9.24c0 3.36-3 6.06-7.68 10.28z"/></svg></span><div style="flex:1;min-width:0"><div class="avttl">Como está sendo o dichava pra você?</div><div class="avsub" id="aval-sub">Toque nas estrelas pra avaliar.</div></div></div>
+    <div id="aval-body"><div class="avstars" id="aval-stars"></div></div>
+  </div>
+</div></div></div>
+<div class="ov" id="mreset" onclick="if(event.target===this)closeMod('mreset')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div class="mt c">Resetar meus dados</div>
+  <div class="mb c" style="margin-bottom:14px">Isso apaga <b>todos os seus registros, metas, diário, finanças e histórico</b>, aqui e na nuvem. Sua conta e seu login continuam. <b>Não dá para desfazer.</b></div>
+  <button class="btn bout bfull" onclick="closeMod('mreset');backupJSON()" style="margin-bottom:12px">↓ Baixar backup antes</button>
+  <div class="fld"><div class="lbl">Digite sua senha para confirmar</div><div class="pwwrap"><input class="inp" id="reset-pw" type="password" placeholder="Sua senha" autocomplete="current-password"><button aria-label="Mostrar ou ocultar senha" title="Mostrar ou ocultar senha" type="button" class="pweye" data-icon="pw-eye" onclick="togPw('reset-pw',this)"></button></div><div class="em" id="reset-pw-e">Senha incorreta.</div></div>
+  <button class="btn bfull" id="reset-btn" onclick="confirmarResetar()" style="margin-top:6px;background:#C62828;color:#fff">Apagar meus dados</button>
+</div></div></div>
+
+<!-- PEDIR NOTIFICAÇÕES (primeiro acesso) -->
+<div class="ov" id="mpush" onclick="if(event.target===this)pushLater()"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div class="mt c">Lembretes de cuidado</div>
+  <div class="mb c" style="margin-bottom:16px" id="mpush-txt">Quer receber avisos gentis, no seu ritmo? A gente manda marcos desde o último uso e um lembrete pra registrar — <b>no máximo um por dia</b>, sem spam e sem julgamento. 💚</div>
+  <button class="btn bv bfull" id="mpush-ok" onclick="pushAtivar()" style="margin-bottom:10px">🔔 Ativar notificações</button>
+  <button class="btn bout bfull" onclick="pushLater()">Agora não</button>
+  <div class="mb c" style="margin-top:12px;font-size:calc(14px*var(--fz,1));opacity:.7">Você pode ativar ou desativar quando quiser em Configurações.</div>
+</div></div></div>
+
+<!-- DICHAVA PREMIUM -->
+<div class="ov" id="mprem" onclick="if(event.target===this)closeMod('mprem')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div style="text-align:center">
+    <img id="prem-mascot" alt="" style="width:78px;height:78px;object-fit:contain;margin:2px auto 0;display:block;filter:drop-shadow(0 6px 13px rgba(58,32,99,.28))">
+    <div class="mt c" style="font-size:calc(23px*var(--fz,1));margin-top:2px">dichava premium</div>
+    <div class="mb c" style="margin-bottom:2px">Entenda de verdade sua relação com o uso.</div>
+  </div>
+  <div id="prem-free">
+    <div id="prem-hook"></div>
+    <div class="premadv">
+      <div class="pa"><span class="pae" data-ic="chart-bar"></span><div><b>Entenda seus padrões</b><small>Horários, gatilhos e emoções que se repetem — em gráficos claros. O autoconhecimento que muda o jogo.</small></div></div>
+      <div class="pa"><span class="pae" data-ic="wallet"></span><div><b>Veja o dinheiro que você recupera</b><small>Seus gastos e a economia de cada resistência, somados. Motivação que dá pra ver.</small></div></div>
+      <div class="pa"><span class="pae" data-ic="file-text"></span><div><b>Relatórios e evolução</b><small>Seu raio-x em <b>relatório PDF</b> pra guardar ou levar ao profissional — mais metas e conquistas no seu ritmo.</small></div></div>
+      <div class="pa"><span class="pae" data-ic="hand-heart"></span><div><b>Faça parte da causa</b><small>Sua assinatura mantém o dichava gratuito pra quem precisa e fortalece o movimento de redução de danos.</small></div></div>
+    </div>
+    <div class="premprice">
+      <div class="pp"><div class="ppt">Mensal</div><div class="ppv">R$ 12,90<small>/mês</small></div></div>
+      <div class="pp best"><div class="pptag">melhor valor</div><div class="ppt">Anual</div><div class="ppv">R$ 99,90<small>/ano</small></div><div class="ppx">≈ R$ 8,33/mês</div></div>
+    </div>
+    <button class="btn bv bfull" onclick="openPlanos()">✨ Ver planos</button>
+    <button class="btn bout bfull" onclick="closeMod('mprem')" style="margin-top:9px">Talvez depois</button>
+    <div class="premnote">O núcleo de redução de danos — registro, SOS, respiração e informação — é <b>sempre gratuito</b>. Premium é só pros extras.</div>
+  </div>
+  <div id="prem-active" style="display:none">
+    <div style="text-align:center"><div style="font-size:calc(42px*var(--fz,1))">💚</div>
+    <div class="mt c" style="font-size:calc(19px*var(--fz,1))">Você é premium!</div>
+    <div class="mb c" style="margin-bottom:4px">Obrigado por apoiar o dichava. Todos os recursos estão liberados. 🌟</div></div>
+    <div id="prem-info"></div>
+    <button class="btn bout bfull" onclick="cancelarPremiumDemo()" style="margin-top:14px">Cancelar assinatura (teste)</button>
+  </div>
+</div></div></div>
+
+<!-- TELA DE BOAS-VINDAS AO PREMIUM -->
+<div id="prem-welcome">
+  
+  <div class="pw-scroll">
+    <div class="pw-hero">
+      
+      <img class="pw-mascot" id="pw-mascot" alt="">
+      
+      <div class="pw-title">Bem-vindo ao premium</div>
+      <div class="pw-sub" id="pw-sub">Seu acesso está liberado. Obrigado por apoiar o dichava — isso mantém a redução de danos viva pra quem precisa. 💚</div>
+    </div>
+    <div class="pw-feats-t">Tudo isso é seu agora</div>
+    <div class="pw-feats">
+      <div class="pw-feat" style="--c:#7C3AED;--i:0"><span class="pw-fic">📊</span><div><b>Insights avançados</b><small>Padrões, gatilhos e horários do seu uso em gráficos</small></div></div>
+      <div class="pw-feat" style="--c:#12B5A3;--i:1"><span class="pw-fic">💰</span><div><b>Finanças</b><small>Seus gastos e a economia de cada resistência</small></div></div>
+      <div class="pw-feat" style="--c:#2E92E6;--i:2"><span class="pw-fic">📄</span><div><b>Relatórios em PDF</b><small>Seu raio-x pra guardar ou levar ao profissional</small></div></div>
+      <div class="pw-feat" style="--c:#4CAF5A;--i:3"><span class="pw-fic">🌱</span><div><b>Pausa de Tolerância</b><small>O t-break guiado, dia a dia, com sua análise no fim</small></div></div>
+      <div class="pw-feat" style="--c:#E0509E;--i:4"><span class="pw-fic">✉️</span><div><b>Cartas pra mim</b><small>Escreva pro seu eu do futuro</small></div></div>
+      <div class="pw-feat" style="--c:#F2B705;--i:5"><span class="pw-fic">🎧</span><div><b>Sons e jogos extras</b><small>Ambientes, frequências e binaurais pra relaxar</small></div></div>
+      <div class="pw-feat" style="--c:#00897B;--i:6"><span class="pw-fic">☁️</span><div><b>Backup na nuvem</b><small>Seus dados salvos e sincronizados entre aparelhos</small></div></div>
+    </div>
+    <button class="pw-cta" onclick="fecharPremWin()">Começar a explorar →</button>
+  </div>
+</div>
+
+<!-- ESQUECI A SENHA (confirma e-mail antes de enviar o link) -->
+<div class="ov" id="mesqueci" onclick="if(event.target===this)closeMod('mesqueci')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div class="mt c">Redefinir senha</div>
+  <div class="mb c" style="margin-bottom:14px">Confirme o e-mail da sua conta. Vamos enviar um link para você criar uma nova senha.</div>
+  <div class="fld"><div class="lbl">E-mail da conta</div><input class="inp" id="esq-email" type="email" placeholder="seu@email.com" autocomplete="email" inputmode="email"><div class="em" id="esq-e">E-mail inválido.</div></div>
+  <button class="btn bv bfull" onclick="enviarResetSenha()" style="margin-top:4px">Enviar link 💚</button>
+</div></div></div>
+
+<!-- 2FA (verificação em 2 etapas) -->
+<div class="ov" id="m2fa" onclick="if(event.target===this)closeMod('m2fa')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div id="m2fa-body"></div>
+</div></div></div>
+
+<!-- INFO: Atividade semanal -->
+<div class="ov" id="matividade" onclick="if(event.target===this)closeMod('matividade')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div class="mt c">Atividade semanal <span class="tic" data-icon="sec-atividade"></span></div>
+  <div style="font-size:calc(14px*var(--fz,1));color:var(--tx);line-height:1.65;margin:6px 4px 4px">
+    Cada barra mostra <strong>quantos registros de uso</strong> você fez em cada uma das <strong>últimas 7 semanas</strong>.
+    <br><br>
+    <span style="color:var(--txm)">• Conta só os <strong>registros de uso</strong> (o botão <strong>+</strong>) — não inclui check-ins, reflexões nem resistências.<br>
+    • As semanas seguem o calendário (segunda a domingo). A última barra (<strong>"agora"</strong>) é a semana atual.<br>
+    • Serve pra você enxergar se a <strong>frequência de uso</strong> vem caindo, subindo ou estável — sem julgamento, só informação. 🌿</span>
+  </div>
+  <button class="btn bout bfull" onclick="closeMod('matividade')" style="margin-top:16px">Entendi</button>
+</div></div></div>
+
+<!-- INFO genérico (reutilizável) -->
+<div class="ov" id="minfobox" onclick="if(event.target===this)closeMod('minfobox')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div class="mt c" id="minfobox-t">—</div>
+  <div style="font-size:calc(14px*var(--fz,1));color:var(--tx);line-height:1.65;margin:8px 4px 4px" id="minfobox-b"></div>
+  <button class="btn bout bfull" onclick="closeMod('minfobox')" style="margin-top:16px">Entendi</button>
+</div></div></div>
+
+<!-- INDIQUE O DICHAVA -->
+<div class="ov" id="mindica" onclick="if(event.target===this)closeMod('mindica')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <button class="mclose" onclick="closeMod('mindica')" aria-label="Fechar">✕</button>
+  <div id="indica-body"></div>
+</div></div></div>
+
+<!-- CONVITE CONTEXTUAL (nudge) -->
+<div class="ov" id="mindnudge" onclick="if(event.target===this)closeMod('mindnudge')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div style="text-align:center">
+    <div class="mt c" style="margin-bottom:6px">Espalhar o cuidado</div>
+    <div id="indnudge-b" style="font-size:calc(14px*var(--fz,1));color:var(--txs);line-height:1.6;margin:0 6px 16px"></div>
+  </div>
+  <button class="btn bv bfull" onclick="closeMod('mindnudge');abrirIndica(_indicaOrigem)">Indicar o dichava</button>
+  <button class="btn bout bfull" style="margin-top:9px" onclick="closeMod('mindnudge')">Agora não</button>
+</div></div></div>
+
+<!-- NUDGE: APOIO PROFISSIONAL -->
+<div class="ov" id="mnudgeprof" onclick="if(event.target===this)closeMod('mnudgeprof')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div style="text-align:center">
+    <div class="mt c" style="margin-bottom:6px">Você não precisa passar por isso sozinho</div>
+    <div id="nudgeprof-b" style="font-size:calc(14px*var(--fz,1));color:var(--txs);line-height:1.6;margin:0 6px 16px"></div>
+  </div>
+  <button class="btn bv bfull" onclick="closeMod('mnudgeprof');abrirProfs()">Ver profissionais</button>
+  <button onclick="closeMod('mnudgeprof')" class="btn bout bfull">Agora não</button>
+</div></div></div>
+
+<!-- AVISO ANTES DE CONVERSAR -->
+<div class="ov" id="mavisoconv" onclick="if(event.target===this)closeMod('mavisoconv')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div class="mt c">Antes de conversar</div>
+  <p style="font-size:calc(14px*var(--fz,1));color:var(--txs);line-height:1.65;margin:8px 6px 0;text-align:center">Os profissionais da rede atendem por <b style="color:var(--tx)">agendamento</b>. Use as mensagens pra conhecer quem combina com você, tirar dúvidas sobre como cada um trabalha e marcar uma conversa.</p>
+  <p style="font-size:calc(14px*var(--fz,1));color:var(--txm);line-height:1.6;margin:0 0 6px">Não é um plantão de urgência. Se você estiver em crise, ligue <b style="color:var(--tx)">188 (CVV)</b> ou <b style="color:var(--tx)">192 (SAMU)</b>.</p>
+  <button class="btn bv bfull" style="margin-top:18px" onclick="_avisoConvGo()">Entendi, conversar</button>
+  <button class="btn bout bfull" style="margin-top:9px" onclick="closeMod('mavisoconv')">Voltar</button>
+</div></div></div>
+
+<!-- O QUE SIGNIFICAM (hero) -->
+<div class="ov" id="minfo" onclick="if(event.target===this)closeMod('minfo')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <button class="mclose" onclick="closeMod('minfo')" aria-label="Fechar">✕</button>
+  <div class="mt">O que significam? <span class="tic" data-icon="sec-insights"></span></div>
+  <p style="font-size:calc(14px*var(--fz,1));color:var(--txs);margin-bottom:16px">Um resumo rápido do seu acompanhamento, sem cobrança, só pra te situar.</p>
+  <div class="infi"><div class="infi-ic" style="background:#E9F9ED">🔥</div><div><div class="infi-t" id="infi-destaque-t">Seu destaque</div><div class="infi-d" id="infi-destaque-d">O número em destaque muda conforme o <strong>seu objetivo</strong>.</div></div></div>
+  <div class="infi"><div class="infi-ic" style="background:#E8F1FF" data-icon="agenda"></div><div><div class="infi-t">Esta semana</div><div class="infi-d">Número de registros que você fez nos últimos 7 dias.</div></div></div>
+  <div class="infi"><div class="infi-ic" style="background:#F2EBFF" data-icon="sec-meta"></div><div><div class="infi-t">Da meta</div><div class="infi-d">Porcentagem das suas metas concluídas. Defina e gerencie suas metas em <strong>Registros</strong>, na parte Progresso.</div></div></div>
+  <div class="infi"><div class="infi-ic" style="background:#FFF3E0" data-icon="agenda"></div><div><div class="infi-t">Este mês</div><div class="infi-d">Total de registros feitos no mês atual.</div></div></div>
+  <div class="infi"><div class="infi-ic" style="background:var(--vf)">⏳</div><div><div class="infi-t">Tempo desde o último uso</div><div class="infi-d">Há quantos dias você não registra cada substância. Um marco de orgulho, no seu ritmo.</div></div></div>
+  <button class="btn bv bfull" style="margin-top:6px" onclick="closeMod('minfo')">Entendi</button>
+</div></div></div>
+
+<!-- PASSA ADIANTE -->
+<div class="ov" id="mpassa" onclick="if(event.target===this)closeMod('mpassa')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <button class="mclose" onclick="closeMod('mpassa')" aria-label="Fechar">✕</button>
+  <div class="mt c">Deixe algo pra próxima pessoa</div>
+  <p style="font-size:calc(14px*var(--fz,1));color:var(--txs);text-align:center;margin-bottom:14px">Alguém da rede vai receber isso de forma anônima, no momento em que precisar. Escolha o que quer passar adiante.</p>
+  <div id="passa-chips" class="passa-chips"></div>
+  <button class="btn bout bfull" style="margin-top:12px" onclick="closeMod('mpassa')">Agora não</button>
+</div></div></div>
+
+<!-- MEU PERFIL -->
+<div class="ov" id="mperfil" onclick="if(event.target===this)closeMod('mperfil')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <button class="mclose" onclick="closeMod('mperfil')" aria-label="Fechar">✕</button>
+  <div class="perfil-top">
+    <div class="perfil-av" id="perfil-av">?</div>
+    <div><div class="perfil-nome" id="perfil-nome">—</div><div class="perfil-tit" id="perfil-tit">—</div></div>
+  </div>
+  <button class="perfil-editav" id="perfil-editav" onclick="toggleAvPick()">✏️ Editar avatar</button>
+  <div class="perfil-avpick" id="perfil-avpick" style="display:none"></div>
+  <div class="perfil-stats" id="perfil-stats"></div>
+  <div id="perfil-info"></div>
+  <div style="display:flex;gap:9px;margin-top:14px"><button class="btn bout" style="flex:1" onclick="closeMod('mperfil');reabrirOb()">Editar objetivo</button><button class="btn bv" style="flex:1" onclick="closeMod('mperfil');goPg('p-cfg')">Configurações</button></div>
+</div></div></div>
+
+<!-- RANK / MESTRE DE SI -->
+<div class="ov" id="mrank" onclick="if(event.target===this)closeMod('mrank')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <button class="mclose" onclick="closeMod('mrank')" aria-label="Fechar">✕</button>
+  <div class="mt">Seu percurso 🧭</div>
+  <p style="font-size:calc(14px*var(--fz,1));color:var(--txs);margin-bottom:8px">Você ganha XP cuidando de si: registrar, refletir, resistir a uma fissura, fazer uma pausa. Sem abstinência forçada — só presença.</p>
+  <div id="rank-list" style="margin-top:10px"></div>
+  <div style="font-size:calc(14px*var(--fz,1));color:var(--txm);margin-top:12px;line-height:1.6">📓 Registro +5 · ✍️ Diário +8 · 🏆 Resistência +15 · 🧘 Pausa +4 · ⭐ Missão do dia +10</div>
+  <button class="btn bv bfull" style="margin-top:14px" onclick="closeMod('mrank')">Fechar</button>
+</div></div></div>
+
+<!-- CONFIRMAR REGISTRO RÁPIDO -->
+<div class="ov" id="mquick" onclick="if(event.target===this)closeMod('mquick')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <button class="mclose" onclick="closeMod('mquick')" aria-label="Fechar">✕</button>
+  <div class="mt">⚡ Confirmar registro</div>
+  <p style="font-size:calc(14px*var(--fz,1));color:var(--txs);margin-bottom:14px">Revise antes de salvar — igual ao seu último registro.</p>
+  <div id="quick-card"></div>
+  <div id="quick-alert"></div>
+  <div style="display:flex;gap:9px;margin-top:14px"><button class="btn bout" style="flex:1" onclick="closeMod('mquick')">Cancelar</button><button class="btn bv" style="flex:1.5" id="quick-confirm" onclick="confirmarQuick()">Confirmar registro</button></div>
+  <button class="btn bout bfull" style="margin-top:9px" onclick="closeMod('mquick');openMod('mreg')">✏️ Editar detalhes</button>
+</div></div></div>
+
+<!-- NOVO REGISTRO -->
+<div class="ov" id="mreg" onclick="if(event.target===this)closeMod('mreg')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <button class="mclose" onclick="fecharReg()" aria-label="Fechar">✕</button>
+  <div class="mt">Novo registro 📓</div>
+  <p style="font-size:calc(14px*var(--fz,1));color:var(--txs);margin-bottom:15px">Sem julgamento — só registre como foi.</p>
+  <div class="fr2" style="margin-bottom:12px;grid-template-columns:1fr">
+    <div class="fld" style="margin:0"><div class="lbl">Substância <span style="font-weight:500;color:var(--txs);font-size:calc(14px*var(--fz,1))">· opcional · pode escolher mais de uma</span></div>
+      <div class="subgrid" id="reg-subgrid" data-target="reg-sub"></div><input type="hidden" id="reg-sub" value="" onchange="regSubChg()">
+    </div>
+    <div class="fld" style="margin:0"><div class="lbl">Quantidade</div><input class="inp" id="reg-qtd" type="text" placeholder="ex: 2 doses"></div>
+  </div>
+  <div id="reg-outra-w" style="display:none;margin-bottom:12px"><div class="lbl">Qual substância?</div><input class="inp" id="reg-outra" type="text" placeholder="Escreva…"></div>
+  <button type="button" id="reg-mix-btn" onclick="verMisturaReg()" style="display:none;width:100%;align-items:center;justify-content:center;gap:8px;background:var(--roxof);border:1.5px solid var(--roxo);color:var(--roxo);border-radius:14px;padding:11px;font-weight:700;font-size:calc(14px*var(--fz,1));cursor:pointer;margin-bottom:12px">⚗️ Verificar risco da mistura →</button>
+  <div class="fr2" style="margin-bottom:12px">
+    <div class="fld" style="margin:0"><div class="lbl">Quando aconteceu?</div><input class="inp" id="reg-quando" type="datetime-local"></div>
+    <div class="fld" style="margin:0"><div class="lbl">Contexto</div><select class="fs" id="reg-ctx" onchange="ctxChg()"><option value="">Onde / com quem?</option><option>Em casa, sozinho(a)</option><option>Em casa, com alguém</option><option>Na casa de alguém</option><option>Na rua / em trânsito</option><option>Com amigos</option><option>Bar / boteco</option><option>Festa / balada</option><option>Rave / festival</option><option>Trabalho / estudo</option><option>Natureza / cerimônia</option><option>Outro</option><option>Prefiro não dizer</option></select></div>
+  </div>
+  <div id="reg-ctx-outro-w" style="display:none;margin-bottom:12px"><div class="lbl">Qual foi o contexto?</div><input class="inp" id="reg-ctx-outro" type="text" placeholder="Descreva a situação…" maxlength="60"></div>
+  <div class="fld"><div class="lbl">Estado emocional <span class="ob">*</span></div>
+    <div class="emg" id="reg-emg"><button class="emb" onclick="selEReg(this,'😌','tranquilo')"><span class="eme">😌</span><span class="eml">tranquilo</span></button><button class="emb" onclick="selEReg(this,'😊','bem')"><span class="eme">😊</span><span class="eml">bem</span></button><button class="emb" onclick="selEReg(this,'🙂','aliviado')"><span class="eme">🙂</span><span class="eml">aliviado</span></button><button class="emb" onclick="selEReg(this,'😃','animado')"><span class="eme">😃</span><span class="eml">animado</span></button><button class="emb" onclick="selEReg(this,'😐','neutro')"><span class="eme">😐</span><span class="eml">neutro</span></button><button class="emb" onclick="selEReg(this,'😴','cansado')"><span class="eme">😴</span><span class="eml">cansado</span></button><button class="emb" onclick="selEReg(this,'😰','ansioso')"><span class="eme">😰</span><span class="eml">ansioso</span></button><button class="emb" onclick="selEReg(this,'😣','irritado')"><span class="eme">😣</span><span class="eml">irritado</span></button><button class="emb" onclick="selEReg(this,'😵','sobrecarregado')"><span class="eme">😵</span><span class="eml">sobrecarregado</span></button><button class="emb" onclick="selEReg(this,'😔','triste')"><span class="eme">😔</span><span class="eml">triste</span></button><button class="emb" onclick="selEReg(this,'😞','pra baixo')"><span class="eme">😞</span><span class="eml">pra baixo</span></button><button class="emb" onclick="selEReg(this,'😕','confuso')"><span class="eme">😕</span><span class="eml">confuso</span></button></div>
+  </div>
+  <div class="fld"><div class="lbl">Gatilhos percebidos</div><div class="chips"><span class="chip" onclick="togChip(this)">Estresse</span><span class="chip" onclick="togChip(this)">Ansiedade</span><span class="chip" onclick="togChip(this)">Solidão</span><span class="chip" onclick="togChip(this)">Social</span><span class="chip" onclick="togChip(this)">Tédio</span><span class="chip" onclick="togChip(this)">Celebração</span><span class="chip" onclick="togChip(this)">Hábito</span><span class="chip" onclick="togChip(this)">Não sei</span><span class="chip" id="reg-gat-outro-chip" onclick="togGatOutro(this)">Outro</span></div><div id="reg-gat-outro-w" style="display:none;margin-top:8px"><input class="inp" id="reg-gat-outro" type="text" placeholder="Qual gatilho?" maxlength="40"></div></div>
+  <div class="fld"><div class="lbl">Observação</div><textarea class="ft" id="reg-obs" rows="3" placeholder="O que quero lembrar?"></textarea></div>
+  <div style="display:flex;gap:9px"><button class="btn bout" style="flex:0 0 38%" onclick="fecharReg()">Cancelar</button><button class="btn bv" style="flex:1" onclick="salvReg()">Salvar registro</button></div>
+</div></div></div>
+
+<!-- ESCOLHA: USO ou COMPRA -->
+<div class="ov" id="mnovo" onclick="if(event.target===this)closeMod('mnovo')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <button class="mclose" onclick="closeMod('mnovo')" aria-label="Fechar">✕</button>
+  <div class="mt">O que quer registrar?</div>
+  <p style="font-size:calc(14px*var(--fz,1));color:var(--txs);margin-bottom:16px">Escolha o tipo de registro.</p>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <button class="novoc nc-uso" onclick="closeMod('mnovo');openMod('mreg')"><span class="novoc-ic" data-icon="reguso"></span><span class="novoc-tx"><b>Registro de uso</b><small>Como foi o uso — substância, contexto, gasto</small></span><span class="novoc-arw">›</span></button>
+    <button class="novoc nc-compra" onclick="closeMod('mnovo');premDo(()=>openMod('mcompra'))"><span class="novoc-ic" data-icon="regcompra"></span><span class="novoc-tx"><b>Registro de compra <span class="premlock">👑</span></b><small>Uma compra que você fez — com histórico próprio</small></span><span class="novoc-arw">›</span></button>
+  </div>
+</div></div></div>
+
+<!-- NOVA COMPRA -->
+<div class="ov" id="mcompra" onclick="if(event.target===this)closeMod('mcompra')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <button class="mclose" onclick="closeMod('mcompra')" aria-label="Fechar">✕</button>
+  <div class="mt">Nova compra 🛒</div>
+  <p style="font-size:calc(14px*var(--fz,1));color:var(--txs);margin-bottom:15px">Registre quanto gastou. Entra no seu contador de finanças.</p>
+  <div class="fr2" style="margin-bottom:12px">
+    <div class="fld" style="margin:0"><div class="lbl">O que comprou</div><input class="inp" id="cp-item" type="text" placeholder="ex: cerveja, cigarro…"></div>
+    <div class="fld" style="margin:0"><div class="lbl">Valor <span class="ob">*</span></div><input class="inp" id="cp-valor" type="text" inputmode="decimal" placeholder="R$ 0,00"></div>
+  </div>
+  <div class="fld"><div class="lbl">Substância <span style="font-weight:500;color:var(--txs);font-size:calc(14px*var(--fz,1))">· opcional</span></div>
+    <div class="subgrid" id="cp-subgrid" data-target="cp-sub"></div><input type="hidden" id="cp-sub" value="">
+  </div>
+  <div class="fr2" style="margin-bottom:12px">
+    <div class="fld" style="margin:0"><div class="lbl">Quantidade</div><input class="inp" id="cp-qtd" type="text" placeholder="ex: 6 latas"></div>
+    <div class="fld" style="margin:0"><div class="lbl">Onde</div><input class="inp" id="cp-local" type="text" placeholder="ex: mercado"></div>
+  </div>
+  <div class="fld"><div class="lbl">Data</div><input class="inp" id="cp-data" type="date"></div>
+  <div class="fld"><div class="lbl">Observação</div><textarea class="ft" id="cp-obs" rows="2" placeholder="Algo a lembrar?"></textarea></div>
+  <div style="display:flex;gap:9px"><button class="btn bout" style="flex:0 0 38%" onclick="closeMod('mcompra')">Cancelar</button><button class="btn bv" style="flex:1" onclick="salvCompra()">Salvar compra</button></div>
+</div></div></div>
+
+<!-- FINANÇAS -->
+<div class="ov" id="mfin" onclick="if(event.target===this)closeMod('mfin')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <button class="mclose" onclick="closeMod('mfin')" aria-label="Fechar">✕</button>
+  <div class="mt"><span class="tic tic-lg" data-icon="financas"></span> Minhas finanças</div>
+  <p style="font-size:calc(14px*var(--fz,1));color:var(--txs);margin-bottom:15px">Quanto gastou e quanto conseguiu economizar.</p>
+  <div style="display:flex;gap:10px;margin-bottom:14px">
+    <div class="finstat" style="--fc:#E05555"><span class="finstat-ic" data-icon="fin-gasto"></span><div class="finstat-v" id="mfin-gasto">R$ 0,00</div><div class="finstat-l">Gastou</div></div>
+    <div class="finstat" style="--fc:var(--dk)"><span class="finstat-ic" data-icon="fin-eco"></span><div class="finstat-v" id="mfin-eco">R$ 0,00</div><div class="finstat-l">Economizou</div></div>
+  </div>
+  <div style="background:var(--cardm,rgba(0,0,0,.03));border-radius:14px;padding:12px 14px;margin-bottom:16px;font-size:calc(14px*var(--fz,1));color:var(--txs)">
+    <div style="display:flex;justify-content:space-between;margin-bottom:5px"><span>🏆 Nas resistências</span><b id="mfin-eco-r" style="color:var(--dk)">R$ 0,00</b></div>
+    <div style="display:flex;justify-content:space-between"><span>📉 Abaixo da sua referência</span><b id="mfin-eco-b" style="color:var(--dk)">R$ 0,00</b></div>
+  </div>
+  <div class="fld"><div class="lbl">Gasto de referência por semana <span style="font-weight:500;color:var(--txs);font-size:calc(14px*var(--fz,1))">· opcional</span></div>
+    <div style="display:flex;gap:8px"><input class="inp" id="mfin-base" type="text" inputmode="decimal" placeholder="ex: R$ 200,00" style="flex:1"><button class="btn bv bsm" onclick="salvarBase()">Salvar</button></div>
+    <div style="font-size:calc(14px*var(--fz,1));color:var(--txs);margin-top:6px">Tudo que você gastar abaixo dessa referência conta como economia.<span id="mfin-base-mes"></span></div>
+  </div>
+  <div class="lbl" style="margin-top:6px">Histórico de compras</div>
+  <div id="mfin-hist" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px"></div>
+  <button class="btn bout bfull" onclick="closeMod('mfin');openMod('mcompra')">+ Registrar compra</button>
+</div></div></div>
+
+<!-- AVISO DE GASTO -->
+<div class="ov" id="maviso" onclick="if(event.target===this)closeMod('maviso')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div class="aviso-ic">⚠️</div>
+  <div class="mt" >Passou do seu gasto médio</div>
+  <p id="aviso-txt" style="font-size:calc(14px*var(--fz,1));color:var(--txs);margin:8px 0 14px"></p>
+  <div class="aviso-box"><div class="aviso-row"><span>Gasto na semana</span><b id="aviso-sem">R$ 0,00</b></div><div class="aviso-row"><span>Sua referência</span><b id="aviso-base">R$ 0,00</b></div><div class="aviso-row aviso-over"><span>Acima em</span><b id="aviso-over">R$ 0,00</b></div></div>
+  <p style="font-size:calc(14px*var(--fz,1));color:var(--txs);margin:14px 0 4px">Sem julgamento — é só um lembrete pra você acompanhar. 💚</p>
+  <div style="display:flex;gap:9px;margin-top:12px"><button class="btn bout" style="flex:1" onclick="closeMod('maviso')">Entendi</button><button class="btn bv" style="flex:1" onclick="closeMod('maviso');openMod('mfin')">Ver finanças</button></div>
+</div></div></div>
+
+<!-- FISSURA -->
+<div class="ov" id="mfiss" onclick="if(event.target===this)closeMod('mfiss')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div class="mt">Resistência ativa 💪</div>
+  <p style="font-size:calc(14px*var(--fz,1));color:var(--txs);margin-bottom:15px">Quis usar mas não usou. Isso é um ato de cuidado com você mesmo(a).</p>
+  <div class="fld"><div class="lbl">Substância que veio à mente <span class="ob">*</span> <span style="font-weight:500;color:var(--txs);font-size:calc(14px*var(--fz,1))">· pode escolher mais de uma</span></div>
+    <div class="subgrid" id="fiss-subgrid" data-target="fiss-sub"></div><input type="hidden" id="fiss-sub" value="" onchange="fissSubChg()">
+  </div>
+  <div id="fiss-outra-w" style="display:none;margin-bottom:12px"><div class="lbl">Qual substância?</div><input class="inp" id="fiss-outra" type="text" placeholder="Escreva…"></div>
+  <div class="fld"><div class="lbl">Intensidade (1-10)</div><div class="introw" id="fiss-int"></div></div>
+  <div class="fld"><div class="lbl">O que estava sentindo</div>
+    <div class="emg" id="fiss-emg"><button class="emb" onclick="selEFiss(this,'😌','tranquilo')"><span class="eme">😌</span><span class="eml">tranquilo</span></button><button class="emb" onclick="selEFiss(this,'😊','bem')"><span class="eme">😊</span><span class="eml">bem</span></button><button class="emb" onclick="selEFiss(this,'😰','ansioso')"><span class="eme">😰</span><span class="eml">ansioso</span></button><button class="emb" onclick="selEFiss(this,'😔','triste')"><span class="eme">😔</span><span class="eml">triste</span></button><button class="emb" onclick="selEFiss(this,'😵','intenso')"><span class="eme">😵</span><span class="eml">intenso</span></button></div>
+  </div>
+  <div class="fld"><div class="lbl">Contexto (onde/situação)</div><select class="fs" id="fiss-ctx" onchange="fissCtxChg()"><option value="">Onde?</option><option>Em casa, sozinho(a)</option><option>Em casa, com alguém</option><option>Com amigos</option><option>Festa / balada</option><option>Rave / festival</option><option>Trabalho / estudo</option><option>Natureza / cerimônia</option><option>Outro</option><option>Prefiro não dizer</option></select></div>
+  <div id="fiss-ctx-outro-w" style="display:none;margin-bottom:12px"><div class="lbl">Qual foi o contexto?</div><input class="inp" id="fiss-ctx-outro" type="text" placeholder="Descreva a situação…" maxlength="60"></div>
+  <div class="fld"><div class="lbl">O que fiz no lugar</div><input class="inp" id="fiss-fez" type="text" placeholder="ex: fui caminhar, liguei para alguém…"></div>
+  <div class="fld"><div class="lbl">Quanto deixaria de gastar? <span style="font-weight:500;color:var(--txs);font-size:calc(14px*var(--fz,1))">· opcional, entra na economia</span></div><input class="inp" id="fiss-eco" type="text" inputmode="decimal" placeholder="R$ 0,00"></div>
+  <div class="fld"><div class="lbl">Como me senti depois</div><textarea class="ft" id="fiss-dep" rows="2" placeholder="Como foi atravessar essa vontade?"></textarea></div>
+  <button class="btn bv bfull" onclick="salvFiss()">Registrar conquista 🏆</button>
+</div></div></div>
+
+<!-- METAS -->
+<div class="ov" id="mmetas" onclick="if(event.target===this)closeMod('mmetas')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div class="mt">Gerenciar metas</div>
+  <p style="font-size:calc(14px*var(--fz,1));color:var(--txs);margin-bottom:13px">Marque, remova ou adicione novas metas.</p>
+  <div id="mmetas-l" style="display:flex;flex-direction:column;gap:7px;margin-bottom:12px"></div>
+  <div style="background:var(--cin);border-radius:13px;padding:13px 14px;margin-bottom:12px">
+    <div style="font-size:calc(14px*var(--fz,1));font-weight:800;color:var(--tx);margin-bottom:9px">🎯 Meta de redução</div>
+    <div style="display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:calc(14px*var(--fz,1));color:var(--txs)">
+      <span>Usar no máximo</span>
+      <input id="ml-num" type="number" min="1" value="2" inputmode="numeric" style="width:54px;padding:7px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);font-size:calc(14px*var(--fz,1));text-align:center;font-weight:700">
+      <span>vez(es) por</span>
+      <select id="ml-per" style="padding:7px 9px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);font-size:calc(14px*var(--fz,1))">
+        <option value="semana">semana</option>
+        <option value="dia">dia</option>
+      </select>
+      <button class="btn bv bsm" onclick="addMetaLimite()" style="margin-left:auto">Criar</button>
+    </div>
+    <div style="font-size:calc(14px*var(--fz,1));color:var(--txm);margin-top:8px">Acompanha seus registros e mostra o quanto do seu limite você já usou — sem cobrança, só clareza. 🌿</div>
+  </div>
+  <div style="display:flex;gap:8px;margin-bottom:15px">
+    <input class="inp" id="nova-meta" type="text" placeholder="Ou escreva sua própria meta…" style="flex:1">
+    <button aria-label="Adicionar meta" title="Adicionar meta" class="btn bv bsm" onclick="addMeta()">+</button>
+  </div>
+  <button class="btn bout bfull" onclick="closeMod('mmetas')">Fechar</button>
+</div></div></div>
+
+<!-- CARTA -->
+<div class="ov" id="mcarta" onclick="if(event.target===this)closeMod('mcarta')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div class="mt">✉️ Carta para mim</div>
+  <p style="font-size:calc(14px*var(--fz,1));color:var(--txs);margin-bottom:15px">Escreva uma carta para você mesmo(a) ler no futuro.</p>
+  <div class="fld"><div class="lbl">Quando abrir?</div><select class="fs" id="carta-prazo"><option value="7">Em 7 dias</option><option value="30" selected>Em 30 dias</option><option value="90">Em 90 dias</option><option value="180">Em 6 meses</option></select></div>
+  <div class="fld"><div class="lbl">Minha carta</div><textarea class="ft" id="carta-tx" rows="6" placeholder="Querido(a) eu do futuro…"></textarea></div>
+  <button class="btn bv bfull" onclick="salvCarta()">Guardar carta ✉️</button>
+</div></div></div>
+
+<!-- EDITAR REFLEXÃO -->
+<div class="ov" id="medref" onclick="if(event.target===this)closeMod('medref')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div class="mt">✏️ Editar anotação</div>
+  <div class="fld"><textarea class="ft" id="edref-tx" rows="6" placeholder="Sua reflexão…" oninput="autoR(this)"></textarea></div>
+  <div style="display:flex;gap:9px"><button class="btn bout" style="flex:1" onclick="closeMod('medref')">Cancelar</button><button class="btn bv" style="flex:1" onclick="salvEditRef()">Salvar</button></div>
+</div></div></div>
+
+<!-- CONVERSA COM O DICHAVALDO -->
+<div class="ov" id="mconv" onclick="if(event.target===this)closeMod('mconv')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div class="conv-head"><img class="conv-av" id="conv-av" alt=""><div class="conv-hb"><div class="conv-name">Dichavaldo</div><div class="conv-sub">um papo pra pensar junto 🌱</div><div class="conv-dots" id="conv-dots"></div></div><button aria-label="Fechar" title="Fechar" class="conv-close" onclick="closeMod('mconv')">✕</button></div>
+  <div class="conv-q" id="conv-q"></div>
+  <textarea class="ft" id="conv-tx" rows="3" placeholder="Escreva aqui… pode ser curtinho."></textarea>
+  <div style="display:flex;gap:9px;margin-top:11px"><button aria-label="Voltar" title="Voltar" class="btn bout" id="conv-back" style="flex:0 0 52px" onclick="convPrev()">←</button><button class="btn bv" style="flex:1" id="conv-next" onclick="convNext()">Próxima</button></div>
+</div></div></div>
+
+<!-- RODA DAS EMOÇÕES -->
+<div class="ov" id="memo" onclick="if(event.target===this)closeMod('memo')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div class="emo-hd"><span class="emo-hd-e">🎡</span><div><div class="emo-hd-t">Roda das emoções</div><div class="emo-hd-s">nomeie o que você sente</div></div></div>
+  <div class="mb c" id="emo-sub" style="margin-bottom:13px"></div>
+  <div id="emo-body"></div>
+</div></div></div>
+
+<!-- COFRE DE VITÓRIAS -->
+<div class="ov" id="mviz" onclick="if(event.target===this)closeMod('mviz')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div class="viz-hero" id="viz-hero"></div>
+  <div class="viz-add"><input class="inp" id="viz-in" placeholder="Uma vitória de hoje…" onkeydown="if(event.key==='Enter')addViz()"><button class="btn bsm viz-addb" onclick="addViz()">+ Guardar</button></div>
+  <button class="viz-remind" id="viz-remind" onclick="vizRandom()">✨ Me lembra de uma vitória</button>
+  <div id="viz-list"></div>
+</div></div></div>
+
+<!-- TRILHA DE ESCRITA -->
+<div class="ov" id="mtrilha" onclick="if(event.target===this)closeMod('mtrilha')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div id="trilha-body"></div>
+</div></div></div>
+
+<!-- INFO DAS FERRAMENTAS DE REFLEXÃO -->
+<div class="ov" id="mrefinfo" onclick="if(event.target===this)closeMod('mrefinfo')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div class="mt c">Ferramentas de reflexão</div>
+  <div class="mb c" style="margin-bottom:14px">Quatro jeitos de se conhecer melhor — use o que combinar com o seu momento. Tudo é privado e fica no seu diário.</div>
+  <div class="rti-row" style="--c:#4CAF5A"><span class="rti-ic">🌱</span><div class="rti-b"><b>Conversa com o Dichavaldo</b><small>Um papo guiado: o mascote faz algumas perguntas gentis, você responde no seu ritmo e, no fim, tudo vira uma reflexão salva no diário.</small></div></div>
+  <div class="rti-row" style="--c:#EC5B95"><span class="rti-ic">🎡</span><div class="rti-b"><b>Roda das emoções</b><small>Toque na fatia da emoção principal, afine numa sub-emoção e (se quiser) escreva. Ajuda a dar nome ao que você sente.</small></div></div>
+  <div class="rti-row" style="--c:#F2B705"><span class="rti-ic">🏆</span><div class="rti-b"><b>Cofre de vitórias</b><small>Guarde conquistas — grandes e pequenas. Nos dias difíceis, toque em "Me lembra de uma vitória" pra reler o que você já superou.</small></div></div>
+  <div class="rti-row" style="--c:#7C3AED"><span class="rti-ic">✍️</span><div class="rti-b"><b>Trilha de escrita</b><small>Um mini-percurso de 7 dias por tema (gatilhos, seu porquê, autocompaixão). Um prompt por dia, no seu tempo.</small></div></div>
+  <button class="btn bv bfull" style="margin-top:8px" onclick="closeMod('mrefinfo')">Entendi 💚</button>
+</div></div></div>
+
+<!-- PLANO -->
+<div class="ov" id="mplano" onclick="if(event.target===this)closeMod('mplano')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div class="mt">🛡️ Plano de segurança</div>
+  <p style="font-size:calc(14px*var(--fz,1));color:var(--txs);margin-bottom:15px">Preencha para ter à mão nos momentos difíceis.</p>
+  <div class="fld"><div class="lbl">Sinais de que estou em risco</div><textarea class="ft" id="pl-sinais" rows="2" placeholder="ex: fico irritado(a), isolo-me…"></textarea></div>
+  <div class="fld"><div class="lbl">Pessoas de confiança (nome + contato)</div><textarea class="ft" id="pl-pess" rows="2" placeholder="ex: Maria — (11)99999-9999"></textarea></div>
+  <div class="fld"><div class="lbl">O que me ajuda nessas horas</div><textarea class="ft" id="pl-ajuda" rows="2" placeholder="ex: caminhar, ouvir música, ligar para alguém…"></textarea></div>
+  <div class="fld"><div class="lbl">Minha frase de ancoragem</div><input class="inp" id="pl-frase" type="text" placeholder="ex: Isso vai passar. Sou mais forte do que isso."></div>
+  <button class="btn bv bfull" onclick="salvPlano()">Salvar plano</button>
+</div></div></div>
+
+<!-- PLANO CRISE (leitura) -->
+<div class="ov" id="mplanocrise" onclick="if(event.target===this)closeMod('mplanocrise')"><div class="sheet" style="background:var(--tinta,#2A1540)"><div class="sp">
+  <div class="mh" style="background:rgba(255,255,255,.2)"></div>
+  <div class="mt" style="color:#fff">🛡️ Meu plano de segurança</div>
+  <div id="plano-crise-c" style="margin-top:13px"></div>
+  <button class="btn bfull" style="background:rgba(255,255,255,.15);color:#fff;margin-top:15px" onclick="closeMod('mplanocrise')">Fechar</button>
+</div></div></div>
+
+<!-- RESUMO SEMANAL -->
+<div class="ov" id="mresumo" onclick="if(event.target===this)closeMod('mresumo')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div class="mt">📊 Resumo da semana</div>
+  <div id="mresumo-c" style="margin:13px 0"></div>
+  <div class="fld"><div class="lbl">O que quero diferente semana que vem?</div><textarea class="ft" id="resumo-prox" rows="3" placeholder="Escreva sua intenção para a próxima semana…"></textarea></div>
+  <div style="display:flex;gap:9px">
+    <button class="btn bv" style="flex:1" onclick="salvResumo()">Guardar</button>
+    <button class="btn bout" onclick="envResumoWPP()">WhatsApp →</button>
+  </div>
+</div></div></div>
+
+<div class="nb" id="nb"><div class="nbi" id="nb-i">💡</div><div class="nbb"><div class="nbt" id="nb-t">—</div><div class="nbs" id="nb-s">—</div></div><button aria-label="Fechar" title="Fechar" class="nbx" onclick="fechaNB()">✕</button></div>
+<div id="toast"></div>
+
+<!-- TELA DE PARABÉNS (novo título) -->
+<div id="celebra">
+  <div class="cel-confetti" id="cel-confetti"></div>
+  <div class="cel-card">
+    <div class="cel-badge" id="cel-badge">🌱</div>
+    <div class="cel-broto" id="cel-broto"></div>
+    <div class="cel-kicker">Novo título desbloqueado!</div>
+    <div class="cel-nome" id="cel-nome">Aprendiz</div>
+    <div class="cel-sub" id="cel-sub">Você está cuidando de si — e isso conta. 💚</div>
+    <div class="cel-xp" id="cel-xp"></div>
+    <button class="btn bv bfull" style="margin-top:18px" onclick="fecharCelebra()">Continuar 🎉</button>
+  </div>
+</div>
+<!-- FUNÇÃO DESBLOQUEADA (marco de uso) -->
+<div id="fdesbloq">
+  <div class="cel-confetti" id="fd-confetti"></div>
+  <div class="cel-card">
+    <div class="cel-badge" id="fd-badge">🌿</div>
+    <div class="cel-kicker">✨ Função desbloqueada</div>
+    <div class="cel-nome" id="fd-nome">Progresso</div>
+    <div class="cel-sub" id="fd-sub"></div>
+    <div class="fd-tut"><div class="fd-tut-t">Como funciona</div><ul id="fd-passos"></ul></div>
+    <div id="fd-invite" style="display:none"><button class="fd-inv-btn" onclick="fecharDesbloq();abrirPremium()">👑 Conhecer o Premium</button></div>
+    <button class="btn bv bfull" id="fd-explorar" style="margin-top:14px">Explorar agora →</button>
+    <button class="fd-depois" onclick="fecharDesbloq()">Ver depois</button>
+  </div>
+</div>
+</div><!-- /shell -->
+<!-- DICHAVALDO (conversa) -->
+<div id="pz-sheet" aria-hidden="true">
+  <div class="pz-top">
+    <button class="volta" id="pz-min" aria-label="Fechar conversa" data-ic="caret-down-b"></button>
+    <img src="../guia-assets/dichavaldo.svg" alt="">
+    <div class="pz-who"><b>Dichavaldo</b><small>Apoio automático, 24h e anônimo</small></div>
+  </div>
+  <div class="pz-chat" id="pz-chat"></div>
+  <div class="pz-inp"><textarea id="pz-box" rows="1" placeholder="Escreva pro Dichavaldo"></textarea><button id="pz-send" aria-label="Enviar" data-ic="arrow-up-b"></button></div>
+  <div class="pz-foot">Não substitui atendimento. Emergência: 188 (CVV) ou 192 (SAMU).</div>
+</div>
+<div class="ov" id="az-ov" aria-hidden="true"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <img class="az-img" src="../guia-assets/dichavaldo.svg" alt="">
+  <div class="mt">Conheça o Dichavaldo</div>
+  <div class="mb">Um apoio automático, 24 horas e anônimo, pra te acompanhar no dia a dia, sem julgamento. Ele mora na tela inicial: é só tocar nele. Não substitui atendimento profissional.</div>
+  <button class="btn bv bfull" id="az-go">Conversar agora</button>
+  <button class="btn bout bfull" id="az-no">Depois</button>
+</div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="window.__sbFail=1"></script>
+<script src="js/icones.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/visual.js"></script>
+<script src="js/dichavaldo.js"></script>
+<script src="js/inicio.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3b58cc2b102843daaecbda3d0b7fffaf"}'></script>
+</body>
+</html>
