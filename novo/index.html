@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<script>/* não abre dentro de iframe de terceiros */
-if(self!==top){try{top.location=self.location;}catch(e){document.documentElement.style.display='none';}}
+<script>/* não abre dentro de iframe de terceiros; a landing do próprio site pode mostrar a demonstração */
+if(self!==top&&!(function(){try{return top.location.origin===location.origin&&/[?&]demo=1/.test(location.search);}catch(e){return false;}})()){try{top.location=self.location;}catch(e){document.documentElement.style.display='none';}}
 /* quem indicou (?ref=CODE) fica guardado até a conta ser criada */
 (function(){try{var q=new URLSearchParams(location.search);var r=q.get('ref');if(r){r=r.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);if(r&&!localStorage.getItem('dr_ref_by'))localStorage.setItem('dr_ref_by',r);q.delete('ref');var qs=q.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash);}}catch(e){}})();</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://*.supabase.co; media-src 'self' blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cloudflareinsights.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">

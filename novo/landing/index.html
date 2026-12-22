@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>dichava.app, redução de danos no seu bolso</title>
+<meta name="description" content="O app de redução de danos feito pra você: registre, entenda seus padrões, cuide da mente e do bolso. Grátis, privado, sem julgamento.">
+<meta property="og:title" content="dichava.app, redução de danos no seu bolso">
+<meta property="og:description" content="Registre, entenda seus padrões, cuide da mente e do bolso. Grátis, privado, sem julgamento.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dichava.app">
+<meta property="og:url" content="https://dichava.app/landing/">
+<meta property="og:image" content="https://dichava.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="dichava.app, Redução de danos, sem julgamento">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="dichava.app, redução de danos no seu bolso">
+<meta name="twitter:description" content="Registre, entenda seus padrões, cuide da mente e do bolso. Grátis, privado, sem julgamento.">
+<meta name="twitter:image" content="https://dichava.app/og-image.png">
+<meta name="theme-color" content="#FFC93C">
+<link rel="icon" href="../icones/app-2-192.png">
+<link rel="preload" href="../fontes/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem('dr_maior')==='1')document.documentElement.classList.add('maior')}catch(e){}</script>
+<link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+
+<div class="idade" id="idade" role="dialog" aria-modal="true" aria-labelledby="idade-t">
+  <div class="idade-in">
+    <b class="marca">dichava</b>
+    <h2 id="idade-t">Conteúdo para maiores de 18 anos</h2>
+    <p>Este site trata de redução de danos e uso de substâncias, com foco em cuidado e informação, sem julgamento. Para entrar, confirme que você tem 18 anos ou mais.</p>
+    <div class="idade-b" id="idade-b">
+      <button class="bt esc" onclick="ageOk()">Tenho 18 anos ou mais</button>
+      <button class="bt vaz" onclick="ageNo()">Sou menor de 18</button>
+    </div>
+    <p id="age-no" hidden>Tudo bem, este conteúdo não é indicado para menores de 18. Se você está passando por um momento difícil, ligue para o <a href="tel:188"><b>CVV 188</b></a> (24h, gratuito e sigiloso). Cuide-se.</p>
+  </div>
+  <img src="../img/dichavaldo.svg" alt="">
+</div>
+
+<nav class="nav" id="nav" aria-label="Principal">
+  <a class="marca" href="#top">dichava</a>
+  <button class="nav-m" id="nav-m" aria-expanded="false" aria-controls="nav-l">Menu</button>
+  <div class="nav-l" id="nav-l">
+    <a href="#funcoes">Funções</a>
+    <a href="#respaldo">Por que confiar</a>
+    <a href="#quem">Quem faz</a>
+    <div class="cai"><button aria-expanded="false">Rede dichava</button><div class="cai-l">
+      <a href="/landing/rede.html"><b>Conheça nossa rede</b><small>Profissionais alinhados à redução de danos</small></a>
+      <a href="/landing/profissionais.html"><b>Faça parte da rede</b><small>Para profissionais de saúde</small></a></div></div>
+    <a href="#baixar">É grátis</a>
+    <div class="cai dir"><button class="bt esc peq" aria-expanded="false">Abrir o app</button><div class="cai-l">
+      <a href="../" target="_blank"><b>Uso pra mim</b><small>App gratuito de autocuidado</small></a>
+      <a href="../portal/" target="_blank"><b>Faço acompanhamento</b><small>Área do paciente, com código do profissional</small></a>
+      <a href="../clinica/" target="_blank"><b>Sou profissional</b><small>Painel da clínica</small></a></div></div>
+  </div>
+</nav>
+
+<main>
+<header class="abre" id="top">
+  <div class="cx abre-in">
+    <div class="abre-t">
+      <h1>Sua relação com as substâncias, com informação e sem medo.</h1>
+      <p>Registre, entenda seus padrões e cuide de si. Redução de danos no seu tempo, em privado e sem julgamento.</p>
+      <div class="bts"><a class="bt esc" href="../" target="_blank">Usar agora, é grátis</a><a class="bt vaz" id="demo-l" href="../?demo=1" target="_blank">Mexer sem criar conta</a></div>
+    </div>
+    <div class="palco">
+      <div class="sol"></div>
+      <button class="dich" id="dich" aria-label="Tocar no Dichavaldo"><svg viewBox="-1 -1 419.61 362" aria-hidden="true"><defs><linearGradient id="bodyGrad" gradientUnits="userSpaceOnUse" x1="97.41" y1="347.86" x2="325.56" y2="12.14"><stop offset="0" stop-color="#5BC06F"></stop><stop offset="1" stop-color="#2E9244"></stop></linearGradient></defs><g transform="translate(0,360) scale(1,-1)"><path d="M80.54 266.24 C64.81 314.03 32.99 314.15 6.37 287.73 C32.75 250.51 61.89 242.44 85.80 255.61 Z Z" fill="#46b85e" stroke="#3a2063" stroke-width="12.75" stroke-linejoin="round" stroke-linecap="round"></path><path d="M340.52 227.60 C349.86 277.03 381.39 281.31 411.24 258.60 C389.95 218.25 362.12 206.45 336.69 216.37 Z Z" fill="#46b85e" stroke="#3a2063" stroke-width="12.75" stroke-linejoin="round" stroke-linecap="round"></path><path d="M60.74 127.50 C15.74 127.50 0.73 97.50 11.98 67.50 C53.23 75 71.98 97.50 71.98 123.75 Z Z" fill="#46b85e" stroke="#3a2063" stroke-width="12.75" stroke-linejoin="round" stroke-linecap="round"></path><path d="M345.73 127.50 C390.73 127.50 405.73 97.50 394.48 67.50 C353.23 75 334.48 97.50 334.48 123.75 Z Z" fill="#46b85e" stroke="#3a2063" stroke-width="12.75" stroke-linejoin="round" stroke-linecap="round"></path><path d="M45.73 240 L94.48 228.75 M338.23 228.75 L360.73 240 M26.98 82.50 L68.23 105 M379.48 82.50 L338.23 105 M379.48 82.50 L379.48 82.50 Z Z" fill="#000000" stroke="#e8862f" stroke-width="9.75" stroke-linejoin="round" stroke-linecap="round"></path><path d="M203.24 352.50 C248.23 352.50 278.23 326.25 285.73 288.75 C326.98 300 368.23 273.75 368.23 228.75 C368.23 198.75 353.23 180 334.48 172.50 C364.48 153.75 371.98 108.75 345.73 78.75 C323.23 52.50 285.73 56.25 266.98 71.25 C259.48 33.75 233.23 7.50 203.24 7.50 C173.24 7.50 146.98 33.75 139.49 71.25 C120.73 56.25 83.24 52.50 60.74 78.75 C34.48 108.75 41.99 153.75 71.98 172.50 C53.23 180 38.24 198.75 38.24 228.75 C38.24 273.75 79.48 300 120.73 288.75 C128.24 326.25 158.24 352.50 203.24 352.50" fill="url(#bodyGrad)"></path><path d="M191.98 270 C191.98 286.57 170.16 300 143.23 300 C116.31 300 94.48 286.57 94.48 270 C94.48 253.43 116.31 240 143.23 240 C170.16 240 191.98 253.43 191.98 270" fill="#ffffff" fill-opacity="0.18"></path><path d="M203.24 352.50 C248.23 352.50 278.23 326.25 285.73 288.75 C326.98 300 368.23 273.75 368.23 228.75 C368.23 198.75 353.23 180 334.48 172.50 C364.48 153.75 371.98 108.75 345.73 78.75 C323.23 52.50 285.73 56.25 266.98 71.25 C259.48 33.75 233.23 7.50 203.24 7.50 C173.24 7.50 146.98 33.75 139.49 71.25 C120.73 56.25 83.24 52.50 60.74 78.75 C34.48 108.75 41.99 153.75 71.98 172.50 C53.23 180 38.24 198.75 38.24 228.75 C38.24 273.75 79.48 300 120.73 288.75 C128.24 326.25 158.24 352.50 203.24 352.50 Z" fill="none" stroke="#3a2063" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"></path><path d="M142.02 309.59 C108.18 306.77 85.62 323.69 85.62 349.07 C113.82 357.53 144.84 337.79 142.02 309.59 Z" fill="#46b85e" stroke="#3a2063" stroke-width="12.75" stroke-linejoin="round" stroke-linecap="round"></path><path d="M259.48 262.50 C304.48 258.75 334.48 281.25 334.48 315 C296.99 326.25 255.73 300 259.48 262.50 Z" fill="#46b85e" stroke="#3a2063" stroke-width="12.75" stroke-linejoin="round" stroke-linecap="round"></path><path d="M266.98 273.75 L266.98 273.75 Z Z" fill="#000000" stroke="#e8862f" stroke-width="9.75" stroke-linejoin="round" stroke-linecap="round"></path><path d="M269.11 275.45 L304.48 303.75" fill="none" stroke="#e8862f" stroke-width="7.09" stroke-linejoin="round" stroke-linecap="round"></path><path d="M135.65 315.25 L107.45 337.81" fill="none" stroke="#e8862f" stroke-width="7.09" stroke-linejoin="round" stroke-linecap="round"></path><path d="M199.49 185.22 C199.49 208.01 181.02 226.47 158.24 226.47 C135.45 226.47 116.98 208.01 116.98 185.22 C116.98 162.44 135.45 143.97 158.24 143.97 C181.02 143.97 199.49 162.44 199.49 185.22 Z" fill="#fcd5d6" stroke="#3a2063" stroke-width="12.75" stroke-linejoin="round" stroke-linecap="round"></path><path d="M289.48 185.22 C289.48 208.01 271.02 226.47 248.23 226.47 C225.45 226.47 206.98 208.01 206.98 185.22 C206.98 162.44 225.45 143.97 248.23 143.97 C271.02 143.97 289.48 162.44 289.48 185.22 Z" fill="#fcd5d6" stroke="#3a2063" stroke-width="12.75" stroke-linejoin="round" stroke-linecap="round"></path><g class="olhos"><path d="M260.91 170.22 C260.91 179.29 253.56 186.65 244.48 186.65 C235.41 186.65 228.06 179.29 228.06 170.22 C228.06 161.15 235.41 153.80 244.48 153.80 C253.56 153.80 260.91 161.15 260.91 170.22" fill="#3a2063"></path><path d="M179.61 179.22 C179.61 183.57 176.08 187.10 171.74 187.10 C167.39 187.10 163.86 183.57 163.86 179.22 C163.86 174.87 167.39 171.35 171.74 171.35 C176.08 171.35 179.61 174.87 179.61 179.22" fill="#ffffff"></path><path d="M175.04 170.22 C175.04 179.29 167.69 186.65 158.62 186.65 C149.55 186.65 142.19 179.29 142.19 170.22 C142.19 161.15 149.55 153.80 158.62 153.80 C167.69 153.80 175.04 161.15 175.04 170.22" fill="#3a2063"></path><path d="M262.11 179.22 C262.11 183.57 258.58 187.10 254.23 187.10 C249.89 187.10 246.36 183.57 246.36 179.22 C246.36 174.87 249.89 171.35 254.23 171.35 C258.58 171.35 262.11 174.87 262.11 179.22" fill="#ffffff"></path></g><path d="M116.99 185.22 C116.99 207.05 138.25 225.82 158.24 226.47 C179.46 227.17 199.49 208.40 199.49 185.22 C178.86 173.43 137.61 172.98 116.99 185.22 Z" fill="#46b85e" stroke="#3a2063" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"></path><path d="M289.48 187.84 C289.48 208.22 271.27 226.01 251.03 226.38 C230.03 226.76 206.98 208.97 206.98 187.84 C217.37 177.39 234.66 175.98 250.24 176.05 C265.60 176.12 279.24 177.54 289.48 187.84 Z" fill="#46b85e" stroke="#3a2063" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"></path><path d="M135.74 125.22 C135.74 135.58 127.34 143.97 116.98 143.97 C106.63 143.97 98.23 135.58 98.23 125.22 C98.23 114.87 106.63 106.47 116.98 106.47 C127.34 106.47 135.74 114.87 135.74 125.22" fill="#f4a0b0" fill-opacity="0.72"></path><path d="M308.23 125.22 C308.23 135.58 299.84 143.97 289.48 143.97 C279.13 143.97 270.73 135.58 270.73 125.22 C270.73 114.87 279.13 106.47 289.48 106.47 C299.84 106.47 308.23 114.87 308.23 125.22" fill="#f4a0b0" fill-opacity="0.72"></path><path d="M250.26 110.32 C243.12 91.38 224.82 77.90 203.38 77.90 C181.64 77.90 163.13 91.76 156.21 111.12" fill="none" stroke="#3a2063" stroke-width="11.34" stroke-linejoin="round" stroke-linecap="round"></path></g></svg></button>
+      <p class="fala" id="fala" aria-live="polite">Oi. Eu sou o Dichavaldo.</p>
+      <div class="tel viva" id="viva"><img src="telas/inicio.webp" width="640" height="1385" alt="Tela inicial do dichava: um uso esta semana, humor do dia e atalhos"></div>
+    </div>
+  </div>
+  <svg class="morro" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true"><path d="M0 260V120C180 20 380 40 560 96S920 190 1120 90S1360 30 1440 60V260Z" fill="#F4A41F"/><path d="M0 260V190C220 90 460 120 700 170S1180 210 1440 120V260Z" fill="#1F8A46"/></svg>
+</header>
+
+<section class="vozes"><div class="cx">
+  <h2>Ninguém te ensina a ter uma relação consciente com o uso.</h2>
+  <p class="lead">Ou é proibição, ou é vale-tudo. O dichava fica no meio do caminho: te ajuda a enxergar seus padrões e a decidir, com informação, o que faz sentido pra você.</p>
+  <div class="baloes">
+    <div class="bal b1"><b>Nem percebo quanto uso</b><p>Os dias se misturam e o uso vira automático. Sem registro, não tem como enxergar padrão nenhum.</p></div>
+    <div class="bal b2"><b>Não sei quanto gasto</b><p>Aquele valor que sai aos poucos e ninguém soma. No fim do mês o bolso sente, mas você não viu acontecer.</p></div>
+    <div class="bal b3"><b>Uso pra lidar com a ansiedade</b><p>Quando a única ferramenta é o uso, toda emoção difícil vira gatilho. Faltam alternativas no momento H.</p></div>
+    <div class="bal b4"><b>Tenho vergonha de falar disso</b><p>Medo de julgamento afasta as pessoas de qualquer cuidado. Aqui não tem sermão, tem acolhimento.</p></div>
+  </div>
+</div></section>
+
+<section class="mix" id="misturar"><div class="cx mix-in">
+  <div class="mix-t">
+    <h2>Vai misturar?</h2>
+    <p class="lead">Escolha duas e veja o que se sabe sobre a combinação. É a mesma tabela que está no app, com as faixas de dose de cada uma.</p>
+    <div class="pilulas" id="pilulas" role="group" aria-label="Substâncias"></div>
+    <p class="fonte">Fontes: <a href="https://combo.tripsit.me" target="_blank" rel="noopener">combo.tripsit.me</a> e PsychonautWiki. Informação para reduzir danos, não é incentivo nem liberação: toda mistura tem risco. Alguém passou mal, ligue <a href="tel:192">192</a>.</p>
+  </div>
+  <div class="duelo" id="duelo" aria-live="polite"></div>
+</div></section>
+
+<section class="func" id="funcoes"><div class="cx">
+  <h2>O que tem dentro</h2>
+  <p class="lead">Cada função nasceu de um momento do dia, do registro rapidinho ao socorro na crise.</p>
+  <div class="mural">
+    <article class="pt larga c-azul"><div><h3>Registre em segundos, entenda em semanas</h3>
+      <p>O quê, quanto, onde, com quem e como você estava se sentindo.</p>
+      <ul><li>O app cruza horários, contextos e emoções e mostra o que se repete.</li><li>Bateu a vontade e você segurou? Registra também, isso conta.</li><li>Histórico completo, editável, só seu.</li></ul></div>
+      <div class="tel "><img src="telas/registros.webp" width="640" height="1385" alt="Calendário de registros e humor da semana" loading="lazy"></div></article>
+    <article class="pt c-pes"><div><h3>Seu bolso também entra na conta</h3>
+      <p>Quanto gastou, quanto economizou e quanto ficou com você cada vez que resistiu.</p>
+      <ul><li>Defina um gasto de referência e receba um aviso gentil se passar.</li><li>Valores ocultos por padrão, ninguém vê por cima do seu ombro.</li></ul></div>
+      <div class="tel sobe"><img src="telas/financas.webp" width="640" height="1385" alt="Minhas finanças, com o que gastou e economizou" loading="lazy"></div></article>
+    <article class="pt meia c-mata"><div><h3>Pausa de tolerância, dia a dia</h3>
+      <p>Uma pausa canábica guiada, em trilhas de 7, 14 ou 31 dias, com missões simples e sem cobrança.</p>
+      <ul><li>Check-in de sono, humor, sintomas e vontade, que vira a análise da sua pausa.</li><li>Ferramentas pra cada fase, com base no Guia de Pausa Canábica (Desprô).</li><li>No fim, um certificado pra compartilhar.</li></ul></div>
+      <div class="tel "><img src="telas/tolerancia.webp" width="640" height="1385" alt="Trilha da pausa de tolerância no dia 3 de 14" loading="lazy"></div></article>
+    <article class="pt meia c-noite"><div><h3>Pausa pra mente</h3>
+      <p>Quando a vontade aperta, ter o que fazer ajuda mais do que força de vontade sozinha.</p>
+      <ul><li>Respiração guiada que acalma só de olhar.</li><li>Sons da natureza pra desacelerar.</li><li>Exercício 5-4-3-2-1 pra voltar ao presente, e jogos pra distrair.</li></ul></div>
+      <div class="tel "><img src="telas/pausa.webp" width="640" height="1385" alt="Tela de pausa, com respiração e sons da natureza" loading="lazy"></div></article>
+    <article class="pt c-verde"><div><h3>Progresso sem castigo</h3>
+      <p>Dias seguidos, conquistas, ranking e um jardim que cresce com você. Recaída não zera sua história, ela faz parte dela.</p>
+      <ul><li>Conquistas por autoconhecimento, não só por abstinência.</li><li>Estatísticas do mês e reflexões pra fechar o dia.</li></ul></div>
+      <div class="tel "><img src="telas/progresso.webp" width="640" height="1385" alt="Metas e padrões de uso do mês" loading="lazy"></div></article>
+    <article class="pt larga c-agua"><div><h3>Biblioteca com fonte, sem sermão</h3>
+      <p>Mais de 30 textos curtos sobre substâncias, política de drogas, mitos e verdades e cuidado com a mente.</p>
+      <ul><li>Baseados em Ministério da Saúde, CFP e Plataforma Brasileira de Política de Drogas.</li><li>Busca por tema, e tudo gratuito.</li></ul></div>
+      <div class="tel "><img src="telas/biblioteca.webp" width="640" height="1385" alt="Biblioteca de textos de redução de danos" loading="lazy"></div></article>
+  </div>
+</div></section>
+
+<section class="carta-s" id="carta"><div class="cx carta-in">
+  <div class="carta-t"><h2>Tire uma carta</h2>
+    <p class="lead">São dezesseis cartas de reflexão no app. Cada uma traz uma pergunta pra pensar agora, escrever no diário ou só deixar passar.</p>
+    <button class="bt esc" id="carta-b">Virar a carta</button></div>
+  <button class="tarot" id="tarot" aria-label="Virar a carta"><span class="tr-in">
+    <span class="tr-v"><img src="../img/dichavaldo.svg" alt=""><i>dichava</i></span>
+    <span class="tr-f" id="tr-f"></span></span></button>
+</div></section>
+
+<section class="chat"><div class="cx chat-in">
+  <div class="tel chat-tel"><img src="telas/chat.webp" width="640" height="1385" alt="Conversa com o Dichavaldo no app" loading="lazy"></div>
+  <div class="chat-t"><h2>De madrugada, o Dichavaldo responde</h2>
+    <p class="lead">Ele lembra em que dia da pausa você está, puxa assunto e sugere o que fazer com a vontade. A conversa é anônima.</p>
+    <p>É um apoio automático. Não é pessoa nem profissional de saúde e não substitui atendimento. Quando precisa de gente, ele mostra o caminho: CVV 188, SAMU 192 e a <a href="/landing/rede.html">rede de profissionais</a>.</p></div>
+</div></section>
+
+<section class="sos" id="sos"><div class="cx">
+  <h2>Ajuda agora, em um toque</h2>
+  <p class="lead">Bad trip, crise de ansiedade, vontade insuportável: o botão fica no alto da tela inicial e abre um passo a passo calmo.</p>
+  <div class="sos-g">
+    <a class="num lar" href="tel:192"><b>192</b><span>SAMU</span><small>Emergência médica, overdose</small></a>
+    <a class="num azu" href="tel:188"><b>188</b><span>CVV</span><small>Apoio emocional, 24h e grátis</small></a>
+    <dl><div><dt>Sempre visível</dt><dd>Sem menu e sem enrolação.</dd></div><div><dt>Acalmar o corpo</dt><dd>Respiração e exercícios guiados até a onda passar.</dd></div><div><dt>Seu plano</dt><dd>O que você preparou, com contatos de confiança e serviços de apoio.</dd></div><div><dt>Carta pra você</dt><dd>Uma mensagem escrita por você, pro seu eu do futuro ler no momento difícil.</dd></div></dl>
+  </div>
+</div></section>
+
+<section class="pil" id="pilares"><div class="cx">
+  <h2>No que a gente acredita</h2>
+  <p class="lead">Redução de danos não é incentivar nem proibir. É partir da vida real das pessoas pra reduzir riscos e ampliar cuidado, do jeito que dá, no tempo de cada um.</p>
+  <dl><div><dt>Sem julgamento</dt><dd>A pessoa no centro, nunca a substância. Acolher abre porta, sermão fecha.</dd></div>
+  <div><dt>Pragmatismo</dt><dd>Reduzir risco vale mais que exigir o impossível. Pequenos passos também são cuidado.</dd></div>
+  <div><dt>No seu tempo</dt><dd>Abstinência não é a única meta válida. Você define o que faz sentido pra você.</dd></div>
+  <div><dt>Informação, não medo</dt><dd>Decisão consciente pede dado confiável, não pânico nem mito.</dd></div>
+  <div><dt>Autonomia</dt><dd>Quem conduz o cuidado é você. O app é ferramenta.</dd></div>
+  <div><dt>Dignidade e direitos</dt><dd>Cuidar de si é um direito de todo mundo, sem recorte de classe, raça ou padrão de uso.</dd></div></dl>
+</div></section>
+
+<section class="priv" id="privacidade"><div class="cx priv-in">
+  <div class="priv-t"><h2>O que é seu fica com você</h2>
+    <p class="lead">Esse assunto é delicado. Por isso o app foi desenhado pra proteger você em primeiro lugar, em conformidade com a LGPD.</p>
+    <ul><li>Dados protegidos e valores ocultáveis</li><li>Funciona sem internet</li><li>Apague tudo quando quiser</li><li>Zero anúncios</li></ul>
+    <h3>Modo discreto</h3>
+    <p>O app passa a se chamar Diário e abre numa tela neutra. Quem olha sua tela inicial vê só mais um app.</p>
+    <button class="chave" id="chave" role="switch" aria-checked="false"><i></i><span>Ligar o modo discreto</span></button></div>
+  <div class="celular" id="celular" data-op="1">
+    <div class="tela-c"><p class="hora">21:40</p><div class="apps" aria-hidden="true"><span><i style="background:#8FC8FF"></i>Fotos</span><span><i style="background:#A6E0B1"></i>Mapas</span><span><i style="background:#D9CBFB"></i>Música</span><span class="nosso"><img src="../icones/app-1-192.png" alt="" id="ic-img"><em id="ic-n">dichava</em></span><span><i style="background:#FFC2B0"></i>Agenda</span><span><i style="background:#8BDDE6"></i>Notas</span></div>
+      <div class="abrindo" id="abrindo"></div></div>
+    <div class="escolha" id="escolha" role="radiogroup" aria-label="Ícone do app"><button role="radio" aria-checked="true" data-op="1" aria-label="Dichavaldo"><img src="../icones/app-1-192.png" alt=""></button><button role="radio" aria-checked="false" data-op="2" aria-label="Letra d com folha"><img src="../icones/app-2-192.png" alt=""></button><button role="radio" aria-checked="false" data-op="3" aria-label="Dichavaldo de perto"><img src="../icones/app-3-192.png" alt=""></button></div>
+    <p class="esc-l">Você escolhe o ícone nas configurações.</p>
+  </div>
+</div></section>
+
+<section class="portas"><div class="cx">
+  <h2>Três portas, a mesma casa</h2>
+  <div class="mural">
+    <a class="pt porta c-ama" href="../" target="_blank"><div><h3>Uso pra mim</h3><p>O app de autocuidado. Gratuito, com ou sem acompanhamento.</p><span class="vai">Abrir o app</span></div><div class="tel "><img src="telas/inicio.webp" width="640" height="1385" alt="Tela inicial do app" loading="lazy"></div></a>
+    <a class="pt porta c-lil" href="../portal/" target="_blank"><div><h3>Faço acompanhamento</h3><p>Consultas, tarefas, diário e recados com o seu profissional, com o código que ele te passa.</p><span class="vai">Área do paciente</span></div><div class="tel "><img src="telas/paciente.webp" width="640" height="1385" alt="Área do paciente com a próxima consulta" loading="lazy"></div></a>
+    <a class="pt porta c-ber" href="/landing/profissionais.html"><div><h3>Sou profissional</h3><p>Painel da clínica com agenda, prontuário, caixa e documentos, e um perfil na rede.</p><span class="vai">Conhecer o painel</span></div><div class="tel "><img src="telas/painelm.webp" width="640" height="1385" alt="Painel da clínica com a agenda do dia" loading="lazy"></div></a>
+  </div>
+</div></section>
+
+<section class="resp" id="respaldo"><div class="cx">
+  <h2>Redução de danos não é papo. É política de saúde pública.</h2>
+  <p class="lead">No Brasil, a redução de danos é reconhecida por lei e pelo SUS como estratégia legítima de cuidado. O dichava se inspira nessas diretrizes.</p>
+  <div class="leis">
+    <div><small>Ministério da Saúde, portaria de 2005</small><b>1.028</b><p>Oficializa a redução de danos como ação de saúde pública no SUS. É o marco que instituiu a política no país.</p></div>
+    <div><small>Lei de Drogas, de 2006</small><b>11.343</b><p>Prevê prevenção, cuidado e reinserção, e coloca a atenção à saúde acima da lógica puramente punitiva.</p></div>
+    <div><small>Política Nacional</small><b>Direito</b><p>A redução de danos é reconhecida como caminho legítimo de atenção, centrada na pessoa e não na abstinência forçada.</p></div>
+  </div>
+  <p class="nota">O dichava é uma ferramenta de autoconhecimento e cuidado. Não substitui acompanhamento médico, psicológico ou serviços de saúde. Em crise, ligue <a href="tel:188">CVV 188</a>. Veja a <a href="/landing/base-cientifica.html">base científica</a>.</p>
+</div></section>
+
+<section class="quem" id="quem"><div class="cx quem-in">
+  <figure><img src="img/alex.webp" width="640" height="641" alt="Alexandre Monteiro, criador do dichava" loading="lazy"></figure>
+  <div><h2>Nascido no Instagram, feito com a comunidade</h2>
+    <p class="nome"><b>Alexandre Monteiro</b><br>Psicólogo clínico e gestalt-terapeuta, antiproibicionista<br>CRP-16/7696</p>
+    <p>Especialista em Saúde Mental e Dependência Química e em Educação, Drogas e Práticas Educativas (UERJ). Atuação clínica orientada pela redução de danos, pelo cuidado não moralizante e pelo respeito às múltiplas formas de existir e usar substâncias.</p>
+    <p>Criou o @dichavandoard pra falar de drogas com informação e sem moralismo. O dichava.app nasceu daí: pra colocar acolhimento, autoconhecimento e cuidado na mão de quem precisa, de graça.</p>
+    <p class="assina">Alê</p>
+    <a class="bt esc" href="https://instagram.com/dichavandoard" target="_blank" rel="noopener">Seguir @dichavandoard</a></div>
+</div></section>
+
+<section class="inst" id="baixar"><div class="cx inst-in">
+  <div id="planos"><h2>É 100% gratuito e instala pelo navegador</h2>
+    <p class="lead">Registro, ajuda na crise, respiração, biblioteca, relatórios e o resto: sem custo, sem premium e sem cartão. Cuidado não devia ter barreira.</p>
+    <p>Não passa por loja. É leve, rápido e funciona até sem internet.</p>
+    <a class="bt esc" href="../" target="_blank">Usar agora, é grátis</a></div>
+  <div class="passos"><div class="abas" role="tablist"><button role="tab" aria-selected="true" aria-controls="st-ios" data-t="ios">iPhone</button><button role="tab" aria-selected="false" aria-controls="st-and" data-t="and">Android</button></div>
+    <ol id="st-ios" role="tabpanel"><li><b>Abra no Safari</b>Toque em "Usar agora" aqui na página. Precisa ser no Safari.</li><li><b>Toque em compartilhar</b>É o quadrado com uma seta pra cima, na barra do navegador.</li><li><b>Adicionar à Tela de Início</b>Role o menu e toque nessa opção.</li><li><b>Pronto</b>O ícone aparece na sua tela e abre como um app normal.</li></ol>
+    <ol id="st-and" role="tabpanel" hidden><li><b>Abra no Chrome</b>Toque em "Usar agora" aqui na página.</li><li><b>Abra o menu</b>Toque nos três pontinhos no canto superior direito.</li><li><b>Instalar app</b>Ou "Adicionar à tela inicial".</li><li><b>Pronto</b>O app aparece junto com os outros, como qualquer um.</li></ol></div>
+</div></section>
+
+<section class="fim"><div class="cx">
+  <h2>Sua relação com o uso pode ser mais consciente.</h2>
+  <p>Começa em menos de um minuto.</p>
+  <a class="bt ama" href="../" target="_blank">Começar agora</a></div>
+  <div class="letreiro" aria-hidden="true"><span>dichava</span><img src="../img/dichavaldo.svg" alt="" loading="lazy"></div>
+</section>
+</main>
+
+<footer class="rod"><div class="cx rod-in">
+  <form id="nlform" onsubmit="return nlSub(event)"><h2>Fique por dentro</h2><p>Novidades, conteúdo de redução de danos e melhorias do app. Sem spam.</p>
+    <label class="sr" for="nl-email">Seu e-mail</label>
+    <div class="nl-l"><input id="nl-email" type="email" required placeholder="seu@email.com" autocomplete="email" inputmode="email"><button class="bt ama" id="nl-btn" type="submit">Quero receber</button></div>
+    <label class="aceite"><input id="nl-consent" type="checkbox" required><span>Aceito receber e-mails do dichava.app e concordo com a <a href="/landing/privacidade.html">Política de Privacidade</a>. Posso descadastrar quando quiser.</span></label>
+    <p id="nl-msg" role="status"></p></form>
+  <div class="links"><a href="/landing/termos.html">Termos de Uso</a><a href="/landing/privacidade.html">Política de Privacidade</a><a href="/landing/assinatura.html">Termos da Assinatura</a><a href="/landing/base-cientifica.html">Base científica</a><a href="/landing/rede.html">Rede dichava</a><a href="/landing/imprensa.html">Imprensa</a><a href="mailto:contato@dichava.app">contato@dichava.app</a></div>
+  <p class="aviso">Feito no Brasil. Este app não substitui acompanhamento médico ou psicológico. Em crise, ligue <a href="tel:188">CVV 188</a>.</p>
+</div></footer>
+<a class="bt esc fixo" id="fixo" href="../" target="_blank">Usar o app agora</a>
+
+<script src="js/dados.js"></script>
+<script src="js/landing.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/rede.js"></script>
+<!-- Cloudflare Web Analytics (sem cookies) -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3b58cc2b102843daaecbda3d0b7fffaf"}'></script>
+</body>
+</html>

@@ -30,6 +30,14 @@ Os dados ainda guardam emoji (contas antigas dependem disso). Quem transforma em
 - `js/telas.js`: desenho das telas; `js/demo.js`: dados fictícios
 - Ver sem código: `/novo/portal/?demo=1`
 
+## Landing (`novo/landing/`)
+
+- `index.html`, `css/landing.css`, `js/landing.js` (menu, Dichavaldo, mistura, carta, modo discreto, instalação)
+- `js/rede.js`: lista de e-mails e contagem de visita, mesmas chamadas da landing atual
+- `js/dados.js`: cópia da tabela "Vai misturar?" e das cartas do app. Se mudar no app, gerar de novo
+- `telas/`: capturas do app novo em modo demonstração
+- As outras páginas (rede, profissionais, termos, privacidade) ainda são as atuais, por isso os links vão para `/landing/...`
+
 Ao trocar as pastas atuais por estas, conferir os caminhos `../js`, `../img` e `../fontes`.
 
 ## Abertura e ícones

@@ -290,3 +290,49 @@ $('#theme-btn').addEventListener('click', temaIc); { const a = initTheme; initTh
   f('entrada', 'Grupo', 'Grupo de redução de danos', 1240, addDaysISO(t, -4), 'transferencia'); f('saida', 'Supervisão', 'Supervisão clínica', 220, addDaysISO(t, -6));
   return D;
 }; }
+
+/* ─── COMPUTADOR ─── */
+/* menu recolhido mostra só o ícone: o nome aparece ao passar o mouse */
+document.querySelectorAll('.nav-item').forEach(a => { const n = a.querySelector('.nt'); if (n) a.title = n.textContent; });
+
+/* mensagens: em tela larga a conversa abre ao lado da lista, em vez de janela por cima */
+{
+  let aberta = null;
+  const nada = () => `<div class="nada-conv">${ic('chats-circle')}<b>Escolha uma conversa</b>Ela abre aqui do lado.</div>`;
+  const marca = () => document.querySelectorAll('.conv-row').forEach(r => r.classList.toggle('on', !!(aberta && _pconv && (r.getAttribute('onclick') || '').includes(`'${_pconv.id}'`))));
+  const v0 = viewMensagens; viewMensagens = function () {
+    queueMicrotask(() => { const p = $('#conv-painel'); if (p && aberta) p.replaceChildren(aberta); });
+    return `<div class="msgs">${v0().replace('<div ', '<div class="conv-l" ')}<div id="conv-painel">${nada()}</div></div>`;
+  };
+  const a0 = abrirConversaPanel; abrirConversaPanel = function (id) {
+    a0(id); const p = $('#conv-painel'), m = $('#overlay .modal'); if (!p || !m || innerWidth < 1080) return;
+    const sc = m.querySelector('#pchat-scroll'); aberta = m; p.replaceChildren(m); closeModal(); if (sc) sc.scrollTop = sc.scrollHeight; marca(); m.querySelector('#pchat-input').focus({ preventScroll: true });
+  };
+  const f0 = fecharConversaPanel; fecharConversaPanel = function () { aberta = null; _pconv = null; const p = $('#conv-painel'); if (p) p.innerHTML = nada(); f0(); };
+  const c0 = carregarConversas; carregarConversas = async function () { if (_DEMO) demoConv(); else await c0(); marca(); };
+  /* saiu da tela de mensagens: para de buscar */
+  const m0 = carregarMsgsPanel; carregarMsgsPanel = async function (r) {
+    if (!$('#pchat-scroll')) { if (route !== 'mensagens') { clearInterval(_ppoll); aberta = null; _pconv = null; } return; }
+    if (_DEMO) return demoMsgs(); return m0(r);
+  };
+
+  /* demonstração: conversas fictícias */
+  const D = [['Ana Beatriz Souza', 'Consegui segurar ontem. Anotei no diário.', '14:12', [['Oi Ana, como foi a semana?', 1, '10:20'], ['Teve um dia difícil, mas não foi como antes.', 0, '13:58'], ['O que ajudou?', 1, '14:05'], ['Consegui segurar ontem. Anotei no diário.', 0, '14:12']]], ['Carlos Mendes', 'Pode ser na quinta às 10h?', '11:40', [['Preciso remarcar a de quarta.', 0, '11:32'], ['Claro. Tenho quinta de manhã.', 1, '11:36'], ['Pode ser na quinta às 10h?', 0, '11:40']]], ['Lívia Campos', 'Obrigada, até semana que vem.', 'ontem', [['Mandei o recibo no seu e-mail.', 1, '17:02'], ['Obrigada, até semana que vem.', 0, '17:10']]]];
+  function demoConv() {
+    PCONVS = D.map((d, i) => ({ id: 'demo' + i, user_nome: d[0], ultima_msg: d[1] })); const b = $('#conv-list'); if (!b) return;
+    b.innerHTML = '<div class="card" style="padding:4px 10px">' + D.map((d, i) => `<div class="conv-row" onclick="abrirConversaPanel('demo${i}')"><div class="avatar">${initials(d[0])}</div><div style="flex:1;min-width:0"><b>${d[0]}</b><div style="color:var(--txs);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${d[1]}</div></div><small style="color:var(--txm)">${d[2]}</small></div>`).join('') + '</div>';
+  }
+  function demoMsgs() {
+    const s = $('#pchat-scroll'), d = _pconv && D[+_pconv.id.slice(4)]; if (!s || !d || s.children.length) return;
+    s.innerHTML = d[3].map(([t, meu, h]) => `<div style="max-width:78%;padding:9px 13px;border-radius:15px;font-size:15.5px;line-height:1.4;${meu ? 'align-self:flex-end;background:var(--v);color:#fff;border-bottom-right-radius:5px' : 'align-self:flex-start;background:var(--card);border-bottom-left-radius:5px'}">${t}<div style="font-size:12.5px;opacity:.7;text-align:right;margin-top:3px">${h}</div></div>`).join('');
+  }
+  const e0 = enviarMsgPanel; enviarMsgPanel = async function () { if (_DEMO) return toast('Na demonstração a mensagem não é enviada.'); return e0(); };
+  const p0 = carregarPerfil; carregarPerfil = async function () {
+    if (!_DEMO) return p0();
+    $('#view').innerHTML = `<div class="card"><div class="cell-user" style="margin-bottom:14px"><div class="avatar" style="width:54px;height:54px;font-size:19px">MA</div><div><b style="font-size:19px">Dra. Marina Alves</b><div style="color:var(--txs);font-size:15px">Psicologia, perfil de exemplo</div></div></div>
+      <div class="pro-field"><div class="lbl">Bio</div><div class="val">Atendo pessoas adultas que querem repensar a relação com o uso, no tempo de cada uma.</div></div>
+      <div class="info-grid" style="margin-top:10px"><div><div class="il">Modalidade</div><div class="iv">Online e presencial</div></div><div><div class="il">Valor médio</div><div class="iv">R$ 180</div></div></div>
+      <p style="font-size:15px;color:var(--txs);margin-top:16px">Na sua conta, aqui ficam a edição do perfil, a visibilidade na rede e o construtor da página pública.</p></div>
+      <div class="card jornada-card"><div class="sec-title" style="margin-top:0">Como o paciente te vê</div><div class="jornada"><div class="jstep"><div class="jic">${CIC.pacientes || ''}</div><div class="jtx"><b>1. Seu perfil aparece</b><span>Na rede de profissionais do app, com foto, bio e avaliações.</span></div></div><div class="jline"></div><div class="jstep"><div class="jic">${CIC.agenda || ''}</div><div class="jtx"><b>2. O paciente pede um horário</b><span>Escolhe um dia e hora e envia a solicitação pela sua página.</span></div></div><div class="jline"></div><div class="jstep"><div class="jic">${CIC.dash || ''}</div><div class="jtx"><b>3. Você confirma na Agenda</b><span>Recebe o aviso e confirma. O atendimento entra na sua agenda.</span></div></div></div></div>`;
+  };
+}
