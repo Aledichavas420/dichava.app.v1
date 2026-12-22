@@ -1,6 +1,6 @@
 // dichava.app, service worker da versão nova. Só mexe nos caches dela.
-const CACHE = 'dichava-novo-v3';
-const ASSETS = ['./', './css/base.css', './css/app.css', './js/teclado.js', './js/icones.js', './js/motor.js', './js/visual.js', './js/cartas.js', './js/dichavaldo.js', './js/inicio.js', './fontes/bagel.woff2', './fontes/gabarito.woff2', './fontes/figtree.woff2', '../guia-assets/dichavaldo.svg'];
+const CACHE = 'dichava-novo-v4';
+const ASSETS = ['./', './css/base.css', './css/app.css', './js/teclado.js', './js/icones.js', './js/motor.js', './js/visual.js', './js/cartas.js','./js/abertura.js','./css/abertura.css','./img/dichavaldo.svg', './js/dichavaldo.js', './js/inicio.js', './fontes/bagel.woff2', './fontes/gabarito.woff2', './fontes/figtree.woff2', '../guia-assets/dichavaldo.svg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS).catch(()=>{})));
@@ -43,8 +43,8 @@ self.addEventListener('push', e => {
   const title = d.title || 'dichava.app';
   const opts = {
     body: d.body || '',
-    icon: '../icon-192.png',
-    badge: '../icon-192.png',
+    icon: './icones/app-192.png',
+    badge: './icones/app-192.png',
     image: d.image || undefined,
     data: { url: d.url || './' },
     vibrate: [60, 40, 60],

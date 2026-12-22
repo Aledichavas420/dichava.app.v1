@@ -31,3 +31,9 @@ Os dados ainda guardam emoji (contas antigas dependem disso). Quem transforma em
 - Ver sem código: `/novo/portal/?demo=1`
 
 Ao trocar as pastas atuais por estas, conferir os caminhos `../js`, `../img` e `../fontes`.
+
+## Abertura e ícones
+
+- `js/abertura.js` e `css/abertura.css`: tela de abertura dos três (app, painel, área do paciente), com cor, objeto e frases de cada um
+- Trocar a versão: `?abertura=A`, `B` (padrão) ou `C` na URL, ou o `'B'` no trecho de abertura de cada `index.html`
+- `icones/`: ícone da tela inicial de cada um

@@ -18,24 +18,23 @@ if(self!==top){try{top.location=self.location;}catch(e){document.documentElement
 <meta name="description" content="Gestão de clínica: agenda, prontuários e caixa integrados.">
 <link rel="preload" href="../fontes/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fontes/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fontes/bagel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/app.css">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-pro-192.png">
-<link rel="apple-touch-icon" href="./icon-pro-180.png">
+<link rel="stylesheet" href="../css/abertura.css">
+<link rel="icon" type="image/png" sizes="192x192" href="../icones/painel-192.png">
+<link rel="apple-touch-icon" href="../icones/painel-180.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Painel dichava">
+<meta name="apple-mobile-web-app-title" content="Painel">
 <link rel="manifest" href="./manifest.webmanifest">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <!-- SPLASH DE ABERTURA (painel profissional) -->
-<div id="psplash" aria-hidden="true" tabindex="-1">
-  <div class="ps-leaves" id="ps-leaves"></div>
-  <img class="ps-br" src="../img/dichavaldo.svg" alt="">
-  <div class="ps-word">dichava<span>.app</span></div>
-  <div class="ps-label">painel da clínica</div>
-</div>
+<div id="psplash" aria-hidden="true" tabindex="-1" style="--ab:#2A1540"></div>
+<script src="../js/abertura.js"></script>
+<script>document.getElementById('psplash').innerHTML=abertura((new URLSearchParams(location.search).get('abertura')||'B').toUpperCase(),'painel','../img/dichavaldo.svg');</script>
 <!-- LOGIN GATE (mesmo login do app) -->
 <div id="gate">
   <div class="gate-arte" id="gate-arte"></div>

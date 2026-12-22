@@ -1,7 +1,7 @@
 /* dichava.app, área do paciente: login, dados e regras. Mesmas chamadas portal_* do portal atual.
    O desenho das telas fica em telas.js. */
 'use strict';
-const SB = window.DEMO_SB || supabase.createClient('https://gnpwaywyexcevtzbwiyq.supabase.co','sb_publishable_JBxiSIYDYRBxgBunmedHfA_BJDCffZ4');
+const SB = window.DEMO_SB || (window.supabase ? supabase : {createClient:()=>({rpc:async()=>({data:null,error:new Error('sem conexão')})})}).createClient('https://gnpwaywyexcevtzbwiyq.supabase.co','sb_publishable_JBxiSIYDYRBxgBunmedHfA_BJDCffZ4');
 const $ = s=>document.querySelector(s);
 const esc = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl = n=>'R$ '+(Math.abs(+n||0)).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});

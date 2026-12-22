@@ -83,11 +83,8 @@
 })();
 // abertura
 (function(){
-  var F=['Cuidar de si é um ato de coragem.','Um dia de cada vez.','Você não está só.','Cada pequeno passo conta.','Sem julgamento. Só cuidado.','Respira. A vontade é uma onda.','Seu ritmo é o ritmo certo.'];
   document.addEventListener('DOMContentLoaded',function(){
     var sp=document.getElementById('splash');if(!sp)return;
-    try{document.getElementById('splash-bee').src=brotoDataURI();}catch(e){}
-    document.getElementById('splash-phrase').textContent=F[Math.floor(Math.random()*F.length)];
-    setTimeout(function(){sp.classList.add('hide');setTimeout(function(){sp.remove();},500);},1500);
+    setTimeout(function(){sp.classList.add('hide');setTimeout(function(){sp.remove();},500);},1900);
   });
 })();

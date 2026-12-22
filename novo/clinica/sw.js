@@ -45,8 +45,8 @@ self.addEventListener('push', e => {
   const title = d.title || 'dichava · painel';
   const opts = {
     body: d.body || '',
-    icon: './icon-pro-192.png',
-    badge: './icon-pro-192.png',
+    icon: '../icones/painel-192.png',
+    badge: '../icones/painel-192.png',
     data: { url: d.url || self.registration.scope },
     vibrate: [60, 40, 60],
     tag: d.tag || undefined,

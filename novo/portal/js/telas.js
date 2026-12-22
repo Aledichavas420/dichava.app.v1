@@ -24,7 +24,7 @@ const cartaz = (k, t, s, on) => `<button class="cartaz" style="background:${P[k]
 eyeSvg = () => ic('eye');
 { const antes = renderLogin; renderLogin = function (m, p) {
   antes(m, p);
-  document.querySelector('.lhero').innerHTML = `<svg viewBox="0 0 460 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="460" height="250" fill="#FFC93C"/><circle cx="230" cy="150" r="106" fill="#FFE08A"/><path d="M0 250V190C90 150 180 200 270 174S400 150 460 170V250Z" fill="#6B45C4"/><image href="${BROTO}" x="142" y="58" width="176" height="152"/><path d="M0 250V218C100 190 200 232 310 208S420 204 460 208V250Z" fill="#1F8A46"/></svg>`;
+  document.querySelector('.lhero').innerHTML = `<svg viewBox="0 0 460 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="460" height="250" fill="#C9B3FB"/><circle cx="230" cy="150" r="106" fill="#FFF6DC"/><path d="M0 250V190C90 150 180 200 270 174S400 150 460 170V250Z" fill="#7A55D6"/><image href="${BROTO}" x="142" y="58" width="176" height="152"/><path d="M0 250V218C100 190 200 232 310 208S420 204 460 208V250Z" fill="#1F8A46"/></svg>`;
   document.querySelector('.lbody').insertAdjacentHTML('afterbegin', '<div class="marca">dichava<span>.app</span></div><div class="marca-s">área do paciente</div>');
 }; }
 

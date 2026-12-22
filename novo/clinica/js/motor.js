@@ -2818,7 +2818,7 @@ function _notifMsgLocal(c){
     if(document.visibilityState==='visible'&&route==='mensagens')return;
     const titulo=(c.user_nome||'Paciente')+' te enviou uma mensagem';
     const corpo=(c.ultima_msg||'Nova mensagem').slice(0,120);
-    const opts={body:corpo,icon:'/clinica/icon-pro-192.png',badge:'/clinica/icon-pro-192.png',tag:'msg-'+c.id,renotify:true,data:{url:location.pathname}};
+    const opts={body:corpo,icon:'../icones/painel-192.png',badge:'../icones/painel-192.png',tag:'msg-'+c.id,renotify:true,data:{url:location.pathname}};
     const mostrar=(reg)=>{ try{ if(reg&&reg.showNotification) reg.showNotification(titulo,opts); else if('Notification' in window) new Notification(titulo,{body:corpo}); }catch(_){} };
     if('serviceWorker' in navigator) navigator.serviceWorker.getRegistration('./').then(reg=>mostrar(reg||_swRegClin)).catch(()=>mostrar(_swRegClin));
     else mostrar(null);
