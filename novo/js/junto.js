@@ -43,7 +43,7 @@ const JUNTO = (() => {
   function pinta() {
     const c = el('h-forca'); if (!c) return; const m = est && est.meu, nota = demo() ? '<em>Exemplo da demonstração</em>' : '';
     if (m) { const n = m.luzes; c.innerHTML = `<div class="fc">${cena(n, true)}<b>${n ? `${pl(n, 'pessoa te mandou', 'pessoas te mandaram')} força` : 'Seu sinal está aceso'}</b><p>${n ? 'Tem gente do outro lado.' : 'O Dichavaldo já deixou a primeira luz. Quando alguém mandar força, ela aparece aqui.'}</p><button class="fc-l" onclick="JUNTO.parar()">Já passou, pode apagar</button>${nota}</div>`; if (vistas >= 0 && n > vistas) { vib([12, 40, 12]); c.querySelectorAll('.vg').forEach((g, i, l) => i >= l.length - (n - vistas) && g.classList.add('nova')); } vistas = n; }
-    else if (est && est.precisam && !semHoje()) c.innerHTML = `<div class="fc">${cena(2)}<button class="fc-x" onclick="JUNTO.fecha()" aria-label="Fechar" data-ic="x-b"></button><b>Tem gente segurando firme agora</b><p>Um toque manda força. Ninguém vê quem é quem.</p><button class="fc-b" onclick="JUNTO.manda(this)">Mandar força</button>${nota}</div>`;
+    else if (est && est.precisam && !semHoje() && REDE.aberto('forca')) c.innerHTML = `<div class="fc">${cena(2)}<button class="fc-x" onclick="JUNTO.fecha()" aria-label="Fechar" data-ic="x-b"></button><b>Tem gente segurando firme agora</b><p>Um toque manda força. Ninguém vê quem é quem.</p><button class="fc-b" onclick="JUNTO.manda(this)">Mandar força</button>${nota}</div>`;
     else c.innerHTML = '';
   }
   async function ve() { if (mandando || document.hidden) return; try { est = demo() ? { ...dem, meu: dem.meu && { ...dem.meu } } : await rpc('forca_ver'); } catch (e) { est = null; } if (!mandando) pinta(); }

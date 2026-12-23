@@ -80,5 +80,5 @@ const RANK = (() => {
     pe.innerHTML = dentro ? `${longe ? `<div class="rk-meu"><em>${r.eu.pos}</em>${rosto(r.apelido)}<b>Você, ${nome(r.apelido)}</b><span>${r.eu.p}</span></div>` : ''}<div class="rk-ac"><span>Você é ${nome(r.apelido)}</span><button onclick="RANK.muda()">Trocar apelido</button><button onclick="RANK.sair(this)">Sair do ranking</button></div>`
       : `<button class="gv-btn" onclick="RANK.entra()">Participar do ranking</button><p class="rk-nota">Aparece só um apelido sorteado. Os jogos funcionam igual sem participar.</p>`;
   }
-  return { abre, volta, troca, periodo, lista, sortear, aceitar, recusar, sair, entra() { ult = ult || (+gBest(jogo) ? { j: jogo, n: +gBest(jogo) } : null); pergunta(); }, muda() { ult = null; pergunta(); }, jogar() { abrirJogo(jogo); }, FIGS, JEITOS, JOGOS };
+  return { rosto, nome, abre, volta, troca, periodo, lista, sortear, aceitar, recusar, sair, entra() { ult = ult || (+gBest(jogo) ? { j: jogo, n: +gBest(jogo) } : null); pergunta(); }, muda() { ult = null; pergunta(); }, jogar() { abrirJogo(jogo); }, FIGS, JEITOS, JOGOS };
 })();

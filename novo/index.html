@@ -125,6 +125,7 @@ if(self!==top&&!(function(){try{return top.location.origin===location.origin&&/[
       <div id="termo-voted" style="display:none"></div>
       <button class="termo-tog" id="termo-tog" onclick="termoToggle()" aria-expanded="false"><span>Como a rede está chegando</span><i data-ic="caret-right-b"></i></button>
       <div class="termo-agg" id="termo-agg" style="display:none"></div>
+      <div id="h-ajudou" data-sub="ajudou"></div>
     </div>
     <div id="h-forca" aria-live="polite"></div>
     <div id="h-alts"></div>
@@ -159,6 +160,7 @@ if(self!==top&&!(function(){try{return top.location.origin===location.origin&&/[
     </div>
 
     <div class="tit"><h2>Com quem contar</h2></div>
+    <button class="rede-c" data-sub="rede" onclick="REDE.abre()"><span class="rede-art" id="rede-art"></span><b>A rede</b><small>Uma floresta plantada por todo mundo que se cuida aqui</small></button>
     <div class="cartazes">
       <button class="cartaz c-pro larga" onclick="abrirProfs()">
         <svg viewBox="180 0 180 160"preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M186 160c0-34 18-52 44-52s44 18 44 52Z" fill="#1F5FB8"/><circle cx="230" cy="80" r="27" fill="#8B4A2B"/><path d="M203 80c-4-28 12-38 28-38s30 12 26 34c-12 2-22-4-28-12c-4 8-14 14-26 16Z" fill="#2A1540"/><path d="M272 160c0-34 18-50 44-50s44 16 44 50Z" fill="#FFC93C"/><circle cx="316" cy="82" r="26" fill="#FFD9B8"/><path d="M289 84c-6-34 16-42 30-40s30 14 23 44c-4-14-14-22-26-24c-8 8-16 14-27 20Z" fill="#A9351A"/><path d="M252 14h52a12 12 0 0 1 12 12v10a12 12 0 0 1-12 12h-24l-12 11l-1-11h-15a12 12 0 0 1-12-12V26a12 12 0 0 1 12-12Z" fill="#fff"/><g fill="#2A1540"><circle cx="262" cy="31" r="4"/><circle cx="278" cy="31" r="4"/><circle cx="294" cy="31" r="4"/></g></svg>
@@ -267,7 +269,7 @@ if(self!==top&&!(function(){try{return top.location.origin===location.origin&&/[
   </div>
   <div class="jogos" data-g="agitar" hidden>
     <button class="jogo" style="background:#FFB59E;color:#2A1540" onclick="abrirJogo('pedras')"><svg viewBox="0 0 180 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><circle cx="42" cy="58" r="20" fill="#FFE7A6"/><path d="M0 116q90-16 180 0v20H0z" fill="#3F8FE0"/><path d="M66 112c0-12 18-17 48-17s46 6 46 16-20 13-48 13-46-2-46-12z" fill="#8D84A6"/><path d="M78 84c0-11 14-15 36-15s34 6 34 14-14 13-36 13-34-3-34-12z" fill="#C98F7A"/><path d="M92 59c0-9 9-12 23-12s24 4 24 11-10 11-24 11-23-3-23-10z" fill="#7C9A92"/><path d="M100 36c0-7 6-9 15-9s16 3 16 8-7 9-16 9-15-3-15-8z" fill="#fff"/></svg><b>Pedra sobre pedra</b><small>Do rio às estrelas</small></button>
-    <button data-sub="jogos" class="jogo" style="background:#FFC93C;color:#2A1540" onclick="abrirJogo('flap')"><svg viewBox="0 0 180 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><rect x="120" y="0" width="26" height="44" fill="#2F9B55"/><rect x="120" y="98" width="26" height="40" fill="#2F9B55"/><g transform="translate(66 58)"><ellipse rx="25" ry="19" fill="#fff"/><path d="M-7-18v36M7-18v36" stroke="#2A1540" stroke-width="8"/><ellipse cx="-3" cy="-21" rx="12" ry="9" fill="#BFE3FF" transform="rotate(-20)"/><circle cx="17" cy="-3" r="3" fill="#2A1540"/></g></svg><b>Flappy Marola</b><small>Toque pra voar</small></button>
+    <button class="jogo" style="background:#FFC93C;color:#2A1540" onclick="abrirJogo('flap')"><svg viewBox="0 0 180 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><rect x="120" y="0" width="26" height="44" fill="#2F9B55"/><rect x="120" y="98" width="26" height="40" fill="#2F9B55"/><g transform="translate(66 58)"><ellipse rx="25" ry="19" fill="#fff"/><path d="M-7-18v36M7-18v36" stroke="#2A1540" stroke-width="8"/><ellipse cx="-3" cy="-21" rx="12" ry="9" fill="#BFE3FF" transform="rotate(-20)"/><circle cx="17" cy="-3" r="3" fill="#2A1540"/></g></svg><b>Flappy Marola</b><small>Toque pra voar</small></button>
     <button class="jogo" style="background:#6DB7FF;color:#10243F" onclick="abrirJogo('pop')"><svg viewBox="0 0 180 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><g fill="#fff" fill-opacity=".6"><circle cx="54" cy="100" r="24"/><circle cx="112" cy="72" r="34"/><circle cx="160" cy="112" r="20"/></g><g fill="#fff"><circle cx="46" cy="91" r="6"/><circle cx="100" cy="58" r="8"/><circle cx="154" cy="104" r="5"/></g></svg><b>Estoura bolhas</b><small>Cuidado com os ouriços</small></button>
     <button class="jogo" style="background:#3A2A78;color:#fff" onclick="abrirJogo('pong')"><svg viewBox="0 0 180 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><rect x="26" y="74" width="9" height="42" fill="#fff"/><rect x="150" y="44" width="9" height="42" fill="#fff"/><rect x="98" y="78" width="12" height="12" fill="#FFC93C"/><path d="M90 40v90" stroke="#8D79D6" stroke-width="4" stroke-dasharray="9 9"/></svg><b>Ping-pong retrô</b><small>Anos 90 puro</small></button>
   </div>
@@ -488,6 +490,23 @@ if(self!==top&&!(function(){try{return top.location.origin===location.origin&&/[
     </div>
   </div>
 </div>
+
+<!-- A REDE -->
+<div class="V" id="vrede">
+<div class="sc rd-corpo" id="rd-corpo">
+  <header class="rd-topo"><div class="rd-cena" id="rd-cena"></div>
+    <div class="rd-bar-t"><button class="volta" onclick="showV('vapp')" aria-label="Voltar" data-ic="arrow-left-b"></button><h1>A rede</h1></div>
+    <div class="rd-placar"><b id="rd-n">0</b><span id="rd-nl">folhas nesta semana</span></div></header>
+  <div class="rd-off"><b>A rede não carregou</b><p>Pode ser a conexão. Suas folhas de hoje estão guardadas.</p><button class="rd-b" onclick="REDE.abre()">Tentar de novo</button></div>
+  <section class="rd-s rd-on"><p class="rd-g" id="rd-sub"></p><div id="rd-meta"></div></section>
+  <section class="rd-s rd-m rd-on" id="rd-mapas" data-sub="mapa"><h2 id="rd-mt"></h2><p>Cada luz é um estado onde alguém se cuidou hoje. Só aparece o estado, e só de quem escolheu.</p><div id="rd-mapa"></div><div class="rd-mb" id="rd-mb"></div><small class="rd-cr">Mapa: mapsvg.com, CC BY 4.0</small></section>
+  <section class="rd-s"><h2>O que ajuda quem chega</h2><div class="rd-humor" id="rd-humor"></div></section>
+  <section class="rd-s"><h2>Fazer junto</h2><div class="lista" id="rd-fazer"></div></section>
+</div>
+</div>
+<div class="ov" id="muf" onclick="if(event.target===this)closeMod('muf')"><div class="sheet"><div class="sp"><h2>Onde você está?</h2><p class="fc-in">O app não usa sua localização. Você escolhe, e dá pra apagar quando quiser.</p><div class="uf-l" id="uf-l"></div></div></div></div>
+<div class="ov" id="majudou" onclick="if(event.target===this)closeMod('majudou')"><div class="sheet"><div class="sp"><div class="aj-abas" id="aj-abas"></div><h2 id="aj-t"></h2><p class="aj-s" id="aj-s"></p><ol class="aj-l" id="aj-l"></ol>
+  <h3>E com você, o que ajudou?</h3><p class="aj-s">Escolha até três. Ninguém vê que foi você.</p><div class="aj-c" id="aj-c"></div><button class="rk-sim" id="aj-b" onclick="REDE.conta(this)">Contar pra rede</button></div></div></div>
 
 <!-- MANDAR FORÇA -->
 <div class="ov" id="mforca" onclick="if(event.target===this)closeMod('mforca')"><div class="sheet"><div class="sp"><h2>Quer receber força?</h2><p class="fc-in">Outras pessoas do app podem te mandar uma luz, com um toque. É anônimo dos dois lados.</p>
@@ -1547,6 +1566,8 @@ if(self!==top&&!(function(){try{return top.location.origin===location.origin&&/[
 <script src="js/jogos-novos.js"></script>
 <script src="js/ranking.js"></script>
 <script src="js/junto.js"></script>
+<script src="js/brasil.js"></script>
+<script src="js/rede.js"></script>
 <script src="js/dichavaldo.js"></script>
 <script src="js/inicio.js"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3b58cc2b102843daaecbda3d0b7fffaf"}'></script>

@@ -99,3 +99,30 @@ Ninguém escreve nada, então não há moderação. As telas só recebem contage
 - Sem o SQL, sem internet ou sem conta, as telas funcionam como antes. Na demonstração os números são de exemplo e a tela diz isso.
 
 Antes de lançar: rodar `sql/rede-junto-setup.sql` e citar os dois recursos na Política de Privacidade.
+
+## A rede (`js/rede.js`, `js/brasil.js`, `sql/rede-viva-setup.sql`)
+
+Quatro coisas coletivas, todas sem texto digitado:
+
+- **O que ajudou:** uma linha embaixo do humor do dia, na tela inicial, e na tela A rede. Mostra porcentagem dos últimos 30 dias, só a partir de 5 pessoas.
+- **Floresta:** abre a tela A rede. Cada tipo de cuidado do dia (registro, fissura segurada, pausa, anotação, humor) planta uma folha, até 5. O banco guarda só a quantidade, nunca o que foi. A meta é a semana passada mais 10%.
+- **Mapa de luzes:** dentro de A rede. A pessoa escolhe o estado; o app não lê localização. A tela recebe a força da luz em 3 níveis, nunca o número. O mapa é CC BY 4.0 e pede o crédito que está na tela.
+- **Dupla de pausa:** dentro da Pausa de Tolerância, com quem começou até 3 dias antes ou depois. Seis sinais prontos. "Hoje tá difícil" abre atalhos de apoio pra quem mandou e destaca "Força" pra quem recebeu. O apelido é sorteado de novo a cada dupla e não é o do ranking.
+
+### Ordem de liberação (registros ou dias de uso, o que vier antes)
+
+| Quando | O que abre |
+|---|---|
+| Cadastro | Humor, registros, Ajuda agora, Respirar junto (pela crise) e receber força depois de uma fissura |
+| 1 registro ou 1 dia | O que ajudou |
+| 2 ou 2 | Mandar força |
+| 3 ou 3 | Progresso |
+| 4 ou 4 | A rede, com a Floresta |
+| 6 ou 5 | Diário |
+| 9 ou 9 | Mapa de luzes |
+| 10 ou 7 | Pausa, com jogos e ranking |
+| 16 ou 14 | Pausa de Tolerância, com a Dupla |
+
+Nada de apoio imediato fica trancado. Quem já usa o app recebe de uma vez tudo a que tem direito, só com o selo "Novo".
+
+Antes de lançar: rodar `sql/rede-viva-setup.sql` depois de `sql/rede-junto-setup.sql`.
