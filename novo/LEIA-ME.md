@@ -126,3 +126,13 @@ Quatro coisas coletivas, todas sem texto digitado:
 Nada de apoio imediato fica trancado. Quem já usa o app recebe de uma vez tudo a que tem direito, só com o selo "Novo".
 
 Antes de lançar: rodar `sql/rede-viva-setup.sql` depois de `sql/rede-junto-setup.sql`.
+
+## Página do anúncio (`comece/`)
+Entrada para quem clica no anúncio do vídeo "Sem sermão". Uma página só, sem menu: a pergunta "Como você tá?" (a cena se aquece ao responder, nada é salvo), três recursos, uma respiração de dez segundos, quem criou, dúvidas e o botão de criar conta.
+- O botão leva a `https://dichava.app/` e repassa o que vier no link do anúncio (`?utm_source=...`, `?ref=...`).
+- Tem `noindex`: é para anúncio, não para busca. Não cita planta nem pausa de tolerância, por causa da revisão da Meta.
+- "É de graça, sem cartão" vale enquanto `isPremium` estiver liberado para todos no app. Se voltar a cobrar, mudar o texto aqui.
+- Não tem pixel nem outra medição instalada.
+
+## Vídeos de papel (`tools/reel/`)
+Fontes dos reels (Natal: `cena.js` e `trilha.js`; Sem sermão: `sermao-meio.js` montado por `monta-sermao.py`, e `trilha-sermao.js`) e das imagens da página do anúncio (`still-roda.js`). Precisa de `three.module.min.js` 0.170, Playwright, ffmpeg e de um atalho `novo` para a pasta `novo/` ao lado dos arquivos. Os vídeos prontos não ficam no repositório.

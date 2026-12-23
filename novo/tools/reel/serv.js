@@ -1,0 +1,2 @@
+const http=require('http'),fs=require('fs'),path=require('path');const M={html:'text/html;charset=utf-8',css:'text/css',js:'text/javascript',png:'image/png',svg:'image/svg+xml',woff2:'font/woff2'};
+exports.serve=()=>new Promise(r=>{const s=http.createServer((q,a)=>{const f=path.join(__dirname,decodeURIComponent(q.url.split('?')[0]));fs.readFile(f,(e,d)=>{if(e){a.statusCode=404;return a.end()}a.setHeader('content-type',M[f.split('.').pop()]||'application/octet-stream');a.end(d)})}).listen(0,()=>r(s.address().port))});
