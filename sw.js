@@ -1,5 +1,5 @@
-// dichava.app — service worker v243
-const CACHE = 'dichavard-v412';
+// dichava.app — service worker v244
+const CACHE = 'dichavard-v413';
 const ASSETS = ['./', './index.html'];
 
 self.addEventListener('install', e => {

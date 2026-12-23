@@ -2953,6 +2953,7 @@ a{color:inherit;text-decoration:none}
     <div class="cfgi" style="cursor:default"><div class="cfgic" data-icon="cfg-tema"></div><div class="cfgb"><div class="cfgn">Modo escuro</div><div class="cfgd">Mais conforto à noite</div></div><label class="tog"><input type="checkbox" id="tog-dark" onchange="salvCfg();applyTheme()"><div class="tsl"></div></label></div><div class="cfgi" style="cursor:default"><div class="cfgic"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l4.2-10.5L11.4 18"/><path d="M4.5 14.4h5.4"/><path d="M13.6 18l3.1-7.2L19.8 18"/><path d="M14.6 15.6h4.4"/></svg></div><div class="cfgb"><div class="cfgn">Tamanho do texto</div><div class="cfgd">Deixe as letras maiores pra ler com mais facilidade</div></div></div><div id="fz-seg" style="display:flex;gap:8px;margin:2px 18px 6px"><button type="button" class="fzb on" data-lv="0" onclick="setFontScale(0)">Padrão</button><button type="button" class="fzb" data-lv="1" onclick="setFontScale(1)">Grande</button><button type="button" class="fzb" data-lv="2" onclick="setFontScale(2)">Maior</button></div>
     <div class="cfgi" style="cursor:default"><div class="cfgic">🕶️</div><div class="cfgb"><div class="cfgn">Modo discreto</div><div class="cfgd">App aparece como "Diário", sem referências a RD</div></div><label class="tog"><input type="checkbox" id="tog-disc" onchange="salvCfg();applyTheme()"><div class="tsl"></div></label></div>
     <div class="cfgi" style="cursor:default"><div class="cfgic">🔔</div><div class="cfgb"><div class="cfgn">Sons de interação</div><div class="cfgd">Cliques, conquistas e estrelas do app</div></div><label class="tog"><input type="checkbox" id="tog-sfx" onchange="setSfxCfg(this.checked)"><div class="tsl"></div></label></div>
+    <div class="cfgi" style="cursor:default"><div class="cfgic">💬</div><div class="cfgb"><div class="cfgn">Botão do Dichavaldo</div><div class="cfgd">Flutuando no canto da tela</div></div><label class="tog"><input type="checkbox" id="tog-pz" checked onchange="pzMostrar(this.checked)"><div class="tsl"></div></label></div>
     <div class="cfgi" style="cursor:default"><div class="cfgic">🧭</div><div class="cfgb"><div class="cfgn">Mostrar todas as ferramentas</div><div class="cfgd">Mostra todas as ferramentas do app de uma vez</div></div><label class="tog"><input type="checkbox" id="tog-showall" onchange="toggleMostrarTudo(this)"><div class="tsl"></div></label></div>
     <div class="cfgi" onclick="preverDesbloqueios()"><div class="cfgic">🎬</div><div class="cfgb"><div class="cfgn">Rever telas das ferramentas</div><div class="cfgd">Assista de novo a apresentação de cada função liberada</div></div><div class="cfgar">›</div></div>
   </div>
@@ -10356,13 +10357,17 @@ setInterval(function(){tick(false);},15000);
 <style>
 #pz-fab{position:fixed;right:16px;bottom:88px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5a2d8f,#2d1a52);border:1px solid #6b3fa0;display:none;place-items:center;cursor:pointer;z-index:99998;box-shadow:0 10px 24px -8px rgba(0,0,0,.5);overflow:hidden}
 #pz-fab img{width:52px;height:52px;object-fit:contain}
+#pz-x{position:fixed;right:2px;bottom:120px;width:40px;height:40px;padding:0;border:0;background:none;display:none;place-items:center;cursor:pointer;z-index:99998;color:#5d6b62;-webkit-tap-highlight-color:transparent}
+#pz-x::before{content:'';position:absolute;inset:9px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+#pz-x svg{position:relative;width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round}
+#shell.dkm~#pz-x{color:#c3d1c8}#shell.dkm~#pz-x::before{background:#26332b}
 #pz-fab .pz-ring{position:absolute;inset:-4px;border-radius:50%;border:2px solid #4CAF5A;opacity:0;animation:pz-ring 2.6s ease-out infinite;pointer-events:none}
 @keyframes pz-ring{0%{opacity:.55;transform:scale(1)}100%{opacity:0;transform:scale(1.32)}}
 #pz-sheet{position:fixed;top:0;left:0;right:0;height:100%;z-index:99999;background:radial-gradient(120% 50% at 50% -10%,#15271a,#0e1411 60%);display:flex;flex-direction:column;transform:translateY(100%);transition:transform .34s cubic-bezier(.3,.9,.3,1);visibility:hidden;font-family:'DM Sans',system-ui,-apple-system,sans-serif;color:#e9f2ec}
 #pz-sheet.pz-on{transform:none;visibility:visible}
 #pz-sheet *{box-sizing:border-box}
 .pz-top{flex:none;display:flex;align-items:center;gap:11px;padding:calc(13px + env(safe-area-inset-top)) 14px 13px;border-bottom:1px solid #243029}
-.pz-min{width:34px;height:34px;border-radius:11px;border:1px solid #243029;background:#18231c;color:#9bb0a3;display:grid;place-items:center;cursor:pointer;flex:none}
+.pz-min{width:44px;height:44px;margin-right:-8px;border:0;background:none;color:#9bb0a3;display:grid;place-items:center;cursor:pointer;flex:none}
 .pz-min svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .pz-av{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5a2d8f,#2d1a52);border:1px solid #6b3fa0;overflow:hidden;display:grid;place-items:center;flex:none}
 .pz-av img{width:36px;height:36px;object-fit:contain}
@@ -10396,11 +10401,12 @@ setInterval(function(){tick(false);},15000);
 <div id="pz-fab" role="button" aria-label="Falar com o Dichavaldo"><span class="pz-ring"></span>
   <img src="guia-assets/dichavaldo.svg" alt="Dichavaldo">
 </div>
+<button id="pz-x" type="button" aria-label="Esconder o botão do Dichavaldo"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 <div id="pz-sheet" aria-hidden="true">
   <div class="pz-top">
-    <div class="pz-min" id="pz-min" aria-label="minimizar"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
     <div class="pz-av"><img src="guia-assets/dichavaldo.svg" alt=""></div>
     <div class="pz-who"><b>Dichavaldo</b><small>aqui 24h · anônimo</small></div>
+    <div class="pz-min" id="pz-min" role="button" aria-label="Fechar conversa"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
   </div>
   <div class="pz-chat" id="pz-chat"></div>
   <div class="pz-inp">
@@ -10421,7 +10427,7 @@ setInterval(function(){tick(false);},15000);
   var D=document, chat, box, send, msgs=[], started=false, busy=false, _tt;
   function q(id){return D.getElementById(id);}
   function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
-  function toast(t){ var e=q('pz-toast'); if(!e)return; e.textContent=t; e.classList.add('pz-on'); clearTimeout(_tt); _tt=setTimeout(function(){e.classList.remove('pz-on');},2200); }
+  function toast(t,ms){ var e=q('pz-toast'); if(!e)return; e.textContent=t; e.classList.add('pz-on'); clearTimeout(_tt); _tt=setTimeout(function(){e.classList.remove('pz-on');},ms||2200); }
   function anonId(){ try{ var a=localStorage.getItem('dr_anon')||localStorage.getItem('dichava_anon'); if(!a){a=(window.crypto&&crypto.randomUUID&&crypto.randomUUID())||('x'+Date.now()+Math.random()); try{localStorage.setItem('dichava_anon',a);}catch(_){}} return a; }catch(e){ return 'x'+Date.now(); } }
   // contexto real, best-effort (lê a pausa pelos helpers do app, se existirem)
   function ctx(){ var c={}; try{
@@ -10457,10 +10463,13 @@ setInterval(function(){tick(false);},15000);
 
   var PZHIDE={va:1,vo:1,vtutorial:1,vlock:1,vresp:1,vcrise:1,vonda:1,vgrd:1};
   function pzInApp(){ try{ var sp=document.getElementById('splash'); if(sp && !sp.classList.contains('hide')) return false; var v=document.querySelector('.V.on'); return !!(v && !PZHIDE[v.id]); }catch(e){ return false; } }
-  function pzVisibility(){ var f=q('pz-fab'); if(!f)return; if(q('pz-sheet').classList.contains('pz-on')){ f.style.display='none'; return; } f.style.display = pzInApp() ? 'grid' : 'none'; }
+  // o x esconde só a bolinha, neste aparelho; volta em Configurações
+  function pzOff(){ try{ return localStorage.getItem('dr_pz_off')==='1'; }catch(e){ return !!window._pzOff; } }
+  window.pzMostrar=function(on){ window._pzOff=!on; try{ if(on)localStorage.removeItem('dr_pz_off'); else localStorage.setItem('dr_pz_off','1'); }catch(e){} var t=q('tog-pz'); if(t)t.checked=on; pzVisibility(); };
+  function pzVisibility(){ var f=q('pz-fab'); if(!f)return; f.style.display = (!q('pz-sheet').classList.contains('pz-on')&&!pzOff()&&pzInApp()) ? 'grid' : 'none'; var x=q('pz-x'); if(x)x.style.display=f.style.display; }
   function pzFitKb(){ var vv=window.visualViewport, s=q('pz-sheet'); if(!vv||!s||!s.classList.contains('pz-on'))return; s.style.height=vv.height+'px'; s.style.top=(vv.offsetTop||0)+'px'; if(chat)chat.scrollTop=chat.scrollHeight; }
   function pzResetKb(){ var s=q('pz-sheet'); if(s){s.style.height='';s.style.top='';} }
-  function pzOpen(){ var s=q('pz-sheet'); s.classList.add('pz-on'); s.setAttribute('aria-hidden','false'); var f=q('pz-fab'); if(f)f.style.display='none'; if(!started){started=true;greet();} setTimeout(function(){try{box.focus();}catch(_){} pzFitKb();},320); }
+  function pzOpen(){ var s=q('pz-sheet'); s.classList.add('pz-on'); s.setAttribute('aria-hidden','false'); pzVisibility(); if(!started){started=true;greet();} setTimeout(function(){try{box.focus();}catch(_){} pzFitKb();},320); }
   function pzClose(){ var s=q('pz-sheet'); s.classList.remove('pz-on'); s.setAttribute('aria-hidden','true'); pzResetKb(); pzVisibility(); }
 
   async function pzSend(){
@@ -10489,6 +10498,8 @@ setInterval(function(){tick(false);},15000);
     if(!chat||!box||!send) return;
     q('pz-fab').addEventListener('click',pzOpen);
     q('pz-min').addEventListener('click',pzClose);
+    q('pz-x').addEventListener('click',function(){ pzMostrar(false); toast('Botão escondido. Você traz de volta em Configurações.',4200); });
+    var tg=q('tog-pz'); if(tg)tg.checked=!pzOff();
     send.addEventListener('click',pzSend);
     box.addEventListener('input',autoGrow);
     box.addEventListener('keydown',function(e){ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();pzSend();} });
