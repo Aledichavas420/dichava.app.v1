@@ -135,4 +135,4 @@ Entrada para quem clica no anúncio do vídeo "Sem sermão". Uma página só, se
 - Não tem pixel nem outra medição instalada.
 
 ## Vídeos de papel (`tools/reel/`)
-Fontes dos reels (Natal: `cena.js` e `trilha.js`; Sem sermão: `sermao-meio.js` montado por `monta-sermao.py`, e `trilha-sermao.js`) e das imagens da página do anúncio (`still-roda.js`). Precisa de `three.module.min.js` 0.170, Playwright, ffmpeg e de um atalho `novo` para a pasta `novo/` ao lado dos arquivos. Os vídeos prontos não ficam no repositório.
+Fontes dos reels (Viajar com óleo, com a acaflor: `mala-meio.js` montado por `monta-mala.py`, e `trilha-mala.js`, que soma efeitos à narração original; Natal: `cena.js` e `trilha.js`; Sem sermão: `sermao-meio.js` montado por `monta-sermao.py`, e `trilha-sermao.js`) e das imagens da página do anúncio (`still-roda.js`). Precisa de `three.module.min.js` 0.170, Playwright, ffmpeg e de um atalho `novo` para a pasta `novo/` ao lado dos arquivos. Os vídeos prontos não ficam no repositório.
