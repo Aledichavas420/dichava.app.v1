@@ -49,9 +49,13 @@
   function pzClose(){ var s=q('pz-sheet'); s.classList.remove('pz-on'); s.setAttribute('aria-hidden','true'); pzResetKb(); pzVisibility(); }
   // flutuante: mesmas telas do app atual, e nunca por cima de crise, login, tutorial ou respiração
   var PZHIDE={va:1,vo:1,vtutorial:1,vlock:1,vresp:1,vcrise:1,vonda:1,vgrd:1,vgame:1,vmemoria:1,vrank:1,vrede:1};
+  // o x esconde só a bolinha; a conversa segue no morro da tela inicial e no topo de cada aba
+  var OFF='dr_pz_off';
+  function pzOff(){ try{ return localStorage.getItem(OFF)==='1'; }catch(e){ return !!window._pzOff; } }
+  window.pzMostrar=function(on){ window._pzOff=!on; try{ on?localStorage.removeItem(OFF):localStorage.setItem(OFF,'1'); }catch(e){} var t=q('tog-pz'); if(t)t.checked=on; pzVisibility(); };
   function pzVisibility(){ var f=q('pz-fab'), ok=false, v=null; if(!f)return;
-    try{ var sp=q('splash'); v=D.querySelector('.V.on'); ok=!!(v&&!PZHIDE[v.id]&&!(sp&&!sp.classList.contains('hide'))&&!q('pz-sheet').classList.contains('pz-on')); }catch(e){}
-    f.classList.toggle('on',ok); f.classList.toggle('baixo',!!(v&&v.id!=='vapp')); var b=q('demo-banner-app'); f.classList.toggle('alto',!!(b&&b.offsetHeight&&v&&v.id==='vapp')); }
+    try{ var sp=q('splash'); v=D.querySelector('.V.on'); ok=!!(v&&!PZHIDE[v.id]&&!(sp&&!sp.classList.contains('hide'))&&!q('pz-sheet').classList.contains('pz-on')&&!pzOff()); }catch(e){}
+    f.classList.toggle('on',ok); f.classList.toggle('baixo',!!(v&&v.id!=='vapp')); var b=q('demo-banner-app'); f.classList.toggle('alto',!!(b&&b.offsetHeight&&v&&v.id==='vapp')); var x=q('pz-x'); if(x)x.className=f.className; }
   window.pzOpen=pzOpen;
 
   async function pzSend(){
@@ -79,6 +83,8 @@
     chat=q('pz-chat'); box=q('pz-box'); send=q('pz-send');
     if(!chat||!box||!send) return;
     var fab=q('pz-fab'); if(fab){ fab.innerHTML=brotoSVG(); fab.addEventListener('click',pzOpen); }
+    var x=q('pz-x'); if(x) x.addEventListener('click',function(){ pzMostrar(false); toast('Botão escondido. Você traz de volta em Configurações.',4200); });
+    var tg=q('tog-pz'); if(tg) tg.checked=!pzOff();
     pzVisibility(); setInterval(pzVisibility,600);
     q('pz-min').addEventListener('click',pzClose);
     send.addEventListener('click',pzSend);

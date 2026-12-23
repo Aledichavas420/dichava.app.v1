@@ -403,6 +403,7 @@ if(self!==top&&!(function(){try{return top.location.origin===location.origin&&/[
     <button class="lin" onclick="abrirIcone()"><span class="lin-ic" data-ic="image"></span><span class="lin-tx"><b>Ícone na tela inicial</b><small>Escolha entre três</small></span><i data-ic="caret-right-b"></i></button>
     <label class="lin"><span class="lin-ic" data-ic="eyeglasses"></span><span class="lin-tx"><b>Modo discreto</b><small>Vira "Diário", com abertura e ícone neutros</small></span><span class="tog"><input type="checkbox" id="tog-disc" onchange="salvCfg();applyTheme();ICONE.aplica()"><span class="tsl"></span></span></label>
     <label class="lin"><span class="lin-ic" data-ic="speaker-high"></span><span class="lin-tx"><b>Sons de interação</b><small>Cliques e conquistas</small></span><span class="tog"><input type="checkbox" id="tog-sfx" onchange="setSfxCfg(this.checked)"><span class="tsl"></span></span></label>
+    <label class="lin"><span class="lin-ic" data-ic="chat-circle-dots"></span><span class="lin-tx"><b>Botão do Dichavaldo</b><small>Flutuando no canto da tela</small></span><span class="tog"><input type="checkbox" id="tog-pz" checked onchange="pzMostrar(this.checked)"><span class="tsl"></span></span></label>
     <label class="lin"><span class="lin-ic" data-ic="squares-four"></span><span class="lin-tx"><b>Mostrar todas as ferramentas</b><small>Sem esperar os desbloqueios</small></span><span class="tog"><input type="checkbox" id="tog-showall" onchange="toggleMostrarTudo(this)"><span class="tsl"></span></span></label>
     <button class="lin" onclick="preverDesbloqueios()"><span class="lin-ic" data-ic="film-strip"></span><span class="lin-tx"><b>Rever telas das ferramentas</b><small>A apresentação de cada função liberada</small></span><i data-ic="caret-right-b"></i></button>
   </div>
@@ -1537,12 +1538,12 @@ if(self!==top&&!(function(){try{return top.location.origin===location.origin&&/[
 </div>
 </div><!-- /shell -->
 <!-- DICHAVALDO (conversa) -->
-<button id="pz-fab" aria-label="Conversar com o Dichavaldo"></button>
+<button id="pz-fab" aria-label="Conversar com o Dichavaldo"></button><button id="pz-x" aria-label="Esconder o botão do Dichavaldo" data-ic="x-b"></button>
 <div id="pz-sheet" aria-hidden="true">
   <div class="pz-top">
-    <button class="volta" id="pz-min" aria-label="Fechar conversa" data-ic="caret-down-b"></button>
     <img src="../guia-assets/dichavaldo.svg" alt="">
     <div class="pz-who"><b>Dichavaldo</b><small>Apoio automático, 24h e anônimo</small></div>
+    <button id="pz-min" aria-label="Fechar conversa" data-ic="x-b"></button>
   </div>
   <div class="pz-chat" id="pz-chat"></div>
   <div class="pz-inp"><textarea id="pz-box" rows="1" placeholder="Escreva pro Dichavaldo"></textarea><button id="pz-send" aria-label="Enviar" data-ic="arrow-up-b"></button></div>

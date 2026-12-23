@@ -1,5 +1,5 @@
 // dichava.app, service worker da versão nova. Só mexe nos caches dela.
-const CACHE = 'dichava-novo-v12';
+const CACHE = 'dichava-novo-v13';
 const ASSETS = ['./', './css/base.css', './css/app.css', './js/teclado.js', './js/icones.js', './js/motor.js', './js/visual.js', './js/cartas.js', './js/jogos.js', './js/jogos-novos.js', './js/ranking.js', './js/junto.js', './js/brasil.js', './js/campo.js', './js/rede.js', './js/abertura.js','./js/icone.js','./css/abertura.css','./img/dichavaldo.svg', './js/dichavaldo.js', './js/inicio.js', './fontes/bagel.woff2', './fontes/gabarito.woff2', './fontes/figtree.woff2', '../guia-assets/dichavaldo.svg'];
 
 self.addEventListener('install', e => {

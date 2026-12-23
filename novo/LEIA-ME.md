@@ -8,7 +8,7 @@ Reconstrução visual do app do paciente. O app em produção (`/index.html` na 
 - `js/visual.js`: ícones, rostos de humor, cena da tela inicial, capas, tutorial e imagens de compartilhar
 - `js/cartas.js`: cartas ilustradas de substância (Vai misturar) e de reflexão (tarô)
 - `js/motor.js`: dados, conta, regras e conteúdo. Mesmas chaves `dr_*` e mesmas tabelas do app atual
-- `js/dichavaldo.js`: conversa com o Dichavaldo
+- `js/dichavaldo.js`: conversa com o Dichavaldo. O x da bolinha guarda `dr_pz_off` no aparelho; volta em Configurações, "Botão do Dichavaldo"
 - `js/icones.js`: Phosphor Icons (MIT)
 - `fontes/`: Gabarito, Figtree e Bagel Fat One (OFL)
 
