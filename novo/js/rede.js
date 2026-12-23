@@ -24,36 +24,35 @@ const REDE = (() => {
   const aberto = id => _showAll || demo() || subElegivel(SUBFEATS.find(s => s.id === id)), erro = () => toast('Não consegui agora. Tente de novo em instantes.');
   const ex = t => demo() ? `<p class="rd-ex">${t || 'Números de exemplo da demonstração.'}</p>` : '';
 
-  /* ═══ Folhas: cada cuidado do dia planta uma, até cinco ═══ */
-  const VALE = ['registro', 'resistencia', 'pausa', 'reflexao', 'tbreak', 'dia', 'meta', 'humor'];
-  const plantadas = () => { const f = ls('dr_fl_' + uid()); return f && f.d === hoje() ? f : { d: hoje(), m: [] }; };
-  const planta = m => { const f = plantadas(); if (!VALE.includes(m) || f.m.includes(m) || f.m.length >= 5) return; f.m.push(m); ls('dr_fl_' + uid(), f); if (!demo()) rpc('rede_plantar').catch(() => { const g = plantadas(); g.m = g.m.filter(x => x !== m); ls('dr_fl_' + uid(), g); }); };
+  /* ═══ Floresta ═══ cada tipo de cuidado conta uma vez por dia; os cinco juntos são o máximo do dia */
+  const TIPO = { registro: 'registro', resistencia: 'resistencia', reflexao: 'reflexao', humor: 'humor', pausa: 'pausa', tbreak: 'pausa', dia: 'pausa' };
+  const cuid = () => { const f = ls('dr_fl_' + uid()); return f && f.d === hoje() ? f : { d: hoje(), m: [] }; };
+  const planta = m => { m = TIPO[m]; const f = cuid(); if (!m || f.m.includes(m)) return; f.m.push(m); ls('dr_fl_' + uid(), f); cartao(); if (f.m.length === 1 && aberto('rede')) setTimeout(() => toast('Sua árvore cresceu na Floresta da rede.'), 3600); if (!demo()) rpc('rede_plantar').catch(() => { const g = cuid(); g.m = g.m.filter(x => x !== m); ls('dr_fl_' + uid(), g); }); };
   const _xp = addXP; addXP = function (n, m) { _xp(n, m); if (n) planta(m); };
   const _voto = termoVote; termoVote = async function (b, o) { planta('humor'); const r = await _voto(b, o); linhaAjudou(); return r; };
-
-  /* ── desenho ── */
-  const arv = (t, x, y, s, c1, c2, i) => `<g class="rd-a" style="--i:${i}" transform="translate(${x} ${y}) scale(${s})"><g>${[
-    `<path d="M-3 0V-26H3V0z" fill="#7A4A2A"/><circle cx="0" cy="-42" r="22" fill="${c1}"/><path d="M0-64a22 22 0 0 1 0 44z" fill="${c2}"/>`,
-    `<path d="M-3 0V-14H3V0z" fill="#7A4A2A"/><path d="M0-78L22-12H-22z" fill="${c1}"/><path d="M0-78L22-12H0z" fill="${c2}"/>`,
-    `<path d="M-3 0V-22H3V0z" fill="#7A4A2A"/><path d="M-20-20c-12-14-2-30 8-30 0-18 24-18 24 0 12 0 18 18 8 30z" fill="${c1}"/><path d="M4-63c5 1 8 5 8 13 12 0 18 18 8 30H4z" fill="${c2}"/>`][t]}</g></g>`;
-  /* lugares fixos, do fundo pra frente: a floresta enche sempre na mesma ordem, espalhada */
-  const LUGAR = [[196, 214], [92, 206], [300, 208], [40, 236], [246, 240], [342, 238], [140, 242], [20, 268], [210, 274], [318, 276], [104, 278], [268, 282], [60, 306], [366, 304], [168, 310], [232, 316], [128, 196], [328, 194], [24, 200], [262, 198], [380, 212], [184, 246], [76, 256], [300, 316]];
-  const COR = [['#2F9B55', '#1F7C43'], ['#46A85F', '#2F8E4C'], ['#1F6B3E', '#17552F'], ['#6FBF73', '#4FA45A']], MINHA = ['#FFC93C', '#F2A91F'];
-  function floresta(f, meus) {
-    const n = Math.max(1, Math.round(LUGAR.length * Math.min(1, f))), l = LUGAR.slice(0, n).map((p, i) => ({ x: p[0], y: p[1], i, m: i < meus })).sort((a, b) => a.y - b.y);
-    return `<svg viewBox="0 0 390 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 178Q90 132 196 168T390 150V340H0z" fill="var(--rd-1)"/><path d="M0 214Q110 176 220 206T390 190V340H0z" fill="var(--rd-2)"/><path d="M0 268Q130 236 250 262T390 252V340H0z" fill="var(--rd-3)"/>${l.map(a => arv(a.i % 3, a.x, a.y, .62 + (a.y - 190) / 260, ...(a.m ? MINHA : COR[a.i % 4]), a.i)).join('')}</svg>`;
-  }
+  const _resp = iniciarResp; iniciarResp = function () { _resp(); planta('pausa'); };
+  const abriu = id => _showAll || demo() || featElegivel(FEATURES.find(f => f.id === id));
+  const FAZ = [['humor', 'Dizer como você chegou', () => { showV('vapp'); goPg('p-home'); }], ['registro', 'Fazer um registro', () => { showV('vapp'); openMod('mreg'); }], ['resistencia', 'Contar uma vontade que você segurou', () => { showV('vapp'); openMod('mfiss'); }], ['pausa', 'Respirar, ouvir um som ou jogar', () => { if (abriu('jogos')) { showV('vapp'); goPg('p-jogos'); } else showV('vresp'); }], ['reflexao', 'Escrever no diário', () => { showV('vapp'); goPg('p-ref'); }, 'ref']];
+  const FASES = ['Sua árvore nasce aqui', 'A sua é um broto', 'A sua já é uma muda', 'A sua está crescendo', 'A sua está grande', 'A sua deu frutos'], CORTE = [1, 3, 6, 11, 18];
 
   /* ═══ Tela ═══ */
-  let est = null, vez = 0;
-  const exEstado = () => ({ semana: 1284, passada: 1510, minhas: 6 + plantadas().m.length, pessoas: 217, luzes: { sp: 3, rj: 3, mg: 3, es: 2, ba: 2, pr: 2, rs: 2, sc: 1, pe: 2, ce: 2, df: 2, go: 1, pa: 1, am: 1, rn: 1, pb: 1, ma: 1, ms: 1, ...(ls('dr_uf_demo') ? { [ls('dr_uf_demo')]: 3 } : {}) }, meu: ls('dr_uf_demo') || null });
+  let est = null, vez = 0, cen = null;
+  const exEstado = () => { const w = (new Date().getDay() + 6) % 7 + 1; return { pessoas: 31 * w + 4, tam: [38, 40, 22], dias: Array.from({ length: w }, (_, i) => 31 * (i + 1) + (i === w - 1 ? 4 : 0)), minhas: 4 + cuid().m.length, luzes: { sp: 3, rj: 3, mg: 3, es: 2, ba: 2, pr: 2, rs: 2, sc: 1, pe: 2, ce: 2, df: 2, go: 1, pa: 1, am: 1, rn: 1, pb: 1, ma: 1, ms: 1, ...(ls('dr_uf_demo') ? { [ls('dr_uf_demo')]: 3 } : {}) }, meu: ls('dr_uf_demo') || null }; };
+  const SEM = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'];
+  function campo() {
+    const r = est, k = 'dr_flv_' + uid(), v = ls(k), seg = isoLocal(new Date(Date.now() - (new Date().getDay() + 6) % 7 * 864e5)), de = v && v.s === seg ? v.n : 0, bal = el('rd-voce'); bal.classList.remove('on'); if (cen) cen.para();
+    cen = CAMPO.monta(el('rd-campo'), r, { hz: .3, euY: .83, de: Math.min(de, r.minhas), anima: Math.min(3200, 900 + r.pessoas * 14), toca: true,
+      dia: (i, n) => { el('rd-n').textContent = i < 0 ? `${num(r.pessoas)} ${r.pessoas === 1 ? 'pessoa se cuidou' : 'pessoas se cuidaram'}` : SEM[i]; el('rd-nl').textContent = i < 0 ? 'nesta semana. Cada uma plantou uma árvore.' : `${num(n)} ${n === 1 ? 'árvore' : 'árvores'}`; },
+      fim: () => { bal.textContent = r.minhas ? 'a sua' : 'a sua nasce aqui'; bal.classList.add('on'); if (r.minhas > de) vib([10, 40, 14]); ls(k, { s: seg, n: r.minhas }); } });
+  }
   function pinta(r) {
-    est = r; const meta = Math.max(40, Math.round(r.passada * 1.1)), f = r.semana / meta, falta = meta - r.semana;
-    el('rd-cena').innerHTML = floresta(f, Math.min(4, Math.ceil(r.minhas / 3))); el('rd-n').textContent = num(r.semana); el('rd-nl').textContent = r.semana === 1 ? 'folha nesta semana' : 'folhas nesta semana';
-    el('rd-sub').innerHTML = r.minhas ? `<b>${num(r.minhas)} ${r.minhas === 1 ? 'é sua' : 'são suas'}.</b> As árvores amarelas são de quem está olhando.` : 'Nenhuma é sua ainda. A primeira nasce com um registro, uma pausa ou uma anotação.';
-    el('rd-meta').innerHTML = `<div class="rd-bar"><i style="width:${Math.min(100, f * 100)}%"></i></div><p>${falta > 0 ? `Faltam ${num(falta)} pra ${r.passada > 36 ? 'passar a floresta da semana passada' : 'fechar a floresta desta semana'}.` : 'A floresta desta semana está fechada. E continua crescendo.'} Toda segunda começa outra.</p>${ex()}`;
+    est = r; campo(); const f = CAMPO.fase(r.minhas), prox = CORTE[f], m = cuid().m;
+    el('rd-sub').textContent = FASES[f]; el('rd-meta').innerHTML = `<p>${!r.minhas ? 'Faça qualquer um destes e ela aparece no campo.' : prox ? `Mais ${prox - r.minhas} ${prox - r.minhas === 1 ? 'cuidado' : 'cuidados'} e ela muda de tamanho.` : 'Ela chegou no maior tamanho. Obrigado por cuidar dela.'}</p><h3>O que faz a sua crescer</h3><ul class="rd-faz">${FAZ.filter(x => !x[3] || abriu(x[3])).map(x => `<li><button${m.includes(x[0]) ? ' class="ok"' : ''} onclick="REDE.vai('${x[0]}')"><i>${m.includes(x[0]) ? ic('check-b') : ''}</i><span>${x[1]}</span>${m.includes(x[0]) ? '<small>feito hoje</small>' : ic('caret-right-b')}</button></li>`).join('')}</ul><p class="rd-nt">Cada um vale uma vez por dia. Na segunda, o campo começa vazio de novo.</p>${ex()}`;
     mapa(r);
   }
+  const vai = k => FAZ.find(x => x[0] === k)[2]();
+  /* cartão da tela inicial: campo de verdade, com a sua árvore */
+  function cartao() { const c = el('rede-art'), t = el('rede-tx'); if (!c || !c.offsetWidth) return; const r = est || (demo() ? exEstado() : { pessoas: 0, minhas: cuid().m.length }), k = est && demo() ? exEstado() : { ...r, minhas: Math.max(r.minhas, cuid().m.length) }; CAMPO.monta(c, k, { hz: .3, euY: .86 }); t.textContent = cuid().m.length ? 'Sua árvore cresceu hoje. Veja no campo' : k.minhas ? 'Sua árvore está esperando o cuidado de hoje' : 'Plante a primeira árvore da sua semana'; }
   function mapa(r) {
     const q = Object.keys(r.luzes).length, on = r.meu;
     el('rd-mapa').innerHTML = `<svg viewBox="-4 -4 622 648" role="img" aria-label="Mapa do Brasil com ${q} estados acesos">${Object.entries(BRASIL).map(([u, b]) => `<path d="${b[3]}" class="n${r.luzes[u] || 0}${u === on ? ' meu' : ''}"/>`).join('')}${Object.entries(r.luzes).map(([u, n], i) => { const b = BRASIL[u]; return b ? `<g class="vg" style="--d:${-(i * .9 % 4)}s"><circle cx="${b[1]}" cy="${b[2]}" r="${[0, 13, 19, 27][n]}" fill="#FFE08A" opacity=".3"/><circle cx="${b[1]}" cy="${b[2]}" r="${[0, 5, 7, 9][n]}" fill="#FFE08A"/></g>` : ''; }).join('')}</svg>`;
@@ -64,7 +63,7 @@ const REDE = (() => {
     showV('vrede'); const v = ++vez; el('rd-corpo').scrollTop = 0; fazer(); aplicarSubGates();
     el('rd-humor').innerHTML = HUM.map(([k, , n]) => `<button onclick="REDE.ajudou('${k}')">${cara(k)}<span>${n}</span></button>`).join('');
     if (demo()) el('rd-mapas').style.display = '';
-    try { const r = demo() ? exEstado() : await rpc('rede_ver'); if (v !== vez) return; el('vrede').classList.remove('off'); pinta(r); if (onde) el(onde).scrollIntoView({ block: 'start' }); } catch (e) { if (v === vez) { el('vrede').classList.add('off'); el('rd-cena').innerHTML = floresta(.3, 0); } }
+    try { const r = demo() ? exEstado() : await rpc('rede_ver'); if (v !== vez) return; el('vrede').classList.remove('off'); pinta(r); if (onde) el(onde).scrollIntoView({ block: 'start' }); } catch (e) { if (v === vez) { el('vrede').classList.add('off'); if (cen) cen.para(); } }
   }
   function fazer() {
     const L = [['wind', 'Respirar junto', 'Quem está respirando agora vira uma luz', "showV('vresp')", 1], ['hand-heart', 'Pedir força', 'Alguém te manda uma luz, sem saber quem é', "showV('vapp');JUNTO.pergunta()", 1], ['trophy', 'Ranking dos jogos', 'Com apelido sorteado', "RANK.abre()", _showAll || featElegivel(FEATURES.find(f => f.id === 'jogos'))], ['users-three', 'Dupla de pausa', 'Pra quem está numa pausa de tolerância', "premDo(abrirTbreak)", _showAll || featElegivel(FEATURES.find(f => f.id === 'tbreak'))]];
@@ -112,6 +111,6 @@ const REDE = (() => {
   const _rtb = renderTbreak; renderTbreak = function () { _rtb(); const c = el('tb-coletivo'), tb = gTb(); clearInterval(tdp); if (!c || !tb) return; dp = null; c.insertAdjacentHTML('afterend', '<section class="dupla" id="tb-dupla"></section>'); verDupla(); tdp = setInterval(() => { if (el('vtbreak').classList.contains('on') && !demo()) verDupla(); }, 30000); };
   const _treset = tbReset; tbReset = function () { const t = gTb(); _treset(); if (t && !gTb()) { dex = { estado: 'fora' }; if (!demo()) rpc('dupla_sair').catch(() => { }); } };
 
-  return { abre, escolhe, estado, ajudou, marca, conta, entrar, sinal, sair, aberto, floresta };
+  return { abre, escolhe, estado, ajudou, marca, conta, entrar, sinal, sair, aberto, vai, campo, cartao };
 })();
-document.addEventListener('DOMContentLoaded', () => { const c = document.getElementById('rede-art'); if (c) c.innerHTML = REDE.floresta(.8, 3); });
+{ const _h = renderHome; renderHome = function () { _h(); requestAnimationFrame(() => REDE.cartao()); }; const _g = goPg; goPg = function (i, b) { _g(i, b); if (i === 'p-home') requestAnimationFrame(() => REDE.cartao()); }; const _s = showV; showV = function (i) { _s(i); if (i === 'vapp') requestAnimationFrame(() => REDE.cartao()); }; }

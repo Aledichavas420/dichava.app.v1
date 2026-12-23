@@ -160,7 +160,7 @@ if(self!==top&&!(function(){try{return top.location.origin===location.origin&&/[
     </div>
 
     <div class="tit"><h2>Com quem contar</h2></div>
-    <button class="rede-c" data-sub="rede" onclick="REDE.abre()"><span class="rede-art" id="rede-art"></span><b>A rede</b><small>Uma floresta plantada por todo mundo que se cuida aqui</small></button>
+    <button class="rede-c" data-sub="rede" onclick="REDE.abre()"><canvas class="rede-art" id="rede-art" aria-hidden="true"></canvas><b>Floresta da rede</b><small id="rede-tx">Cada pessoa que se cuida planta uma árvore</small></button>
     <div class="cartazes">
       <button class="cartaz c-pro larga" onclick="abrirProfs()">
         <svg viewBox="180 0 180 160"preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M186 160c0-34 18-52 44-52s44 18 44 52Z" fill="#1F5FB8"/><circle cx="230" cy="80" r="27" fill="#8B4A2B"/><path d="M203 80c-4-28 12-38 28-38s30 12 26 34c-12 2-22-4-28-12c-4 8-14 14-26 16Z" fill="#2A1540"/><path d="M272 160c0-34 18-50 44-50s44 16 44 50Z" fill="#FFC93C"/><circle cx="316" cy="82" r="26" fill="#FFD9B8"/><path d="M289 84c-6-34 16-42 30-40s30 14 23 44c-4-14-14-22-26-24c-8 8-16 14-27 20Z" fill="#A9351A"/><path d="M252 14h52a12 12 0 0 1 12 12v10a12 12 0 0 1-12 12h-24l-12 11l-1-11h-15a12 12 0 0 1-12-12V26a12 12 0 0 1 12-12Z" fill="#fff"/><g fill="#2A1540"><circle cx="262" cy="31" r="4"/><circle cx="278" cy="31" r="4"/><circle cx="294" cy="31" r="4"/></g></svg>
@@ -494,11 +494,11 @@ if(self!==top&&!(function(){try{return top.location.origin===location.origin&&/[
 <!-- A REDE -->
 <div class="V" id="vrede">
 <div class="sc rd-corpo" id="rd-corpo">
-  <header class="rd-topo"><div class="rd-cena" id="rd-cena"></div>
-    <div class="rd-bar-t"><button class="volta" onclick="showV('vapp')" aria-label="Voltar" data-ic="arrow-left-b"></button><h1>A rede</h1></div>
-    <div class="rd-placar"><b id="rd-n">0</b><span id="rd-nl">folhas nesta semana</span></div></header>
-  <div class="rd-off"><b>A rede não carregou</b><p>Pode ser a conexão. Suas folhas de hoje estão guardadas.</p><button class="rd-b" onclick="REDE.abre()">Tentar de novo</button></div>
-  <section class="rd-s rd-on"><p class="rd-g" id="rd-sub"></p><div id="rd-meta"></div></section>
+  <header class="rd-topo"><canvas class="rd-cena" id="rd-campo" role="img" aria-label="Campo com uma árvore pra cada pessoa que se cuidou nesta semana"></canvas>
+    <div class="rd-bar-t"><button class="volta" onclick="showV('vapp')" aria-label="Voltar" data-ic="arrow-left-b"></button><button class="rd-de" onclick="REDE.campo()" data-ic="arrows-clockwise">Ver a semana crescer</button></div>
+    <div class="rd-placar" aria-live="off"><b id="rd-n"></b><span id="rd-nl"></span></div><em class="rd-voce" id="rd-voce"></em></header>
+  <div class="rd-off"><b>A rede não carregou</b><p>Pode ser a conexão. Seus cuidados de hoje estão guardados.</p><button class="rd-b" onclick="REDE.abre()">Tentar de novo</button></div>
+  <section class="rd-s rd-on"><h2 id="rd-sub"></h2><div id="rd-meta"></div></section>
   <section class="rd-s rd-m rd-on" id="rd-mapas" data-sub="mapa"><h2 id="rd-mt"></h2><p>Cada luz é um estado onde alguém se cuidou hoje. Só aparece o estado, e só de quem escolheu.</p><div id="rd-mapa"></div><div class="rd-mb" id="rd-mb"></div><small class="rd-cr">Mapa: mapsvg.com, CC BY 4.0</small></section>
   <section class="rd-s"><h2>O que ajuda quem chega</h2><div class="rd-humor" id="rd-humor"></div></section>
   <section class="rd-s"><h2>Fazer junto</h2><div class="lista" id="rd-fazer"></div></section>
@@ -1567,6 +1567,7 @@ if(self!==top&&!(function(){try{return top.location.origin===location.origin&&/[
 <script src="js/ranking.js"></script>
 <script src="js/junto.js"></script>
 <script src="js/brasil.js"></script>
+<script src="js/campo.js"></script>
 <script src="js/rede.js"></script>
 <script src="js/dichavaldo.js"></script>
 <script src="js/inicio.js"></script>

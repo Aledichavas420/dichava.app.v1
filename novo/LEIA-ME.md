@@ -105,7 +105,7 @@ Antes de lançar: rodar `sql/rede-junto-setup.sql` e citar os dois recursos na P
 Quatro coisas coletivas, todas sem texto digitado:
 
 - **O que ajudou:** uma linha embaixo do humor do dia, na tela inicial, e na tela A rede. Mostra porcentagem dos últimos 30 dias, só a partir de 5 pessoas.
-- **Floresta:** abre a tela A rede. Cada tipo de cuidado do dia (registro, fissura segurada, pausa, anotação, humor) planta uma folha, até 5. O banco guarda só a quantidade, nunca o que foi. A meta é a semana passada mais 10%.
+- **Floresta (`js/campo.js`):** o campo começa vazio na segunda. Cada pessoa que se cuida na semana planta uma árvore; a dela, amarela, cresce a cada cuidado (humor, registro, fissura segurada, pausa, diário; cada um vale uma vez por dia). Ao abrir, a semana passa em poucos segundos, de segunda até hoje. O banco guarda só a quantidade de cuidados, nunca quais. Desenha até 260 árvores; o número na tela é sempre o real.
 - **Mapa de luzes:** dentro de A rede. A pessoa escolhe o estado; o app não lê localização. A tela recebe a força da luz em 3 níveis, nunca o número. O mapa é CC BY 4.0 e pede o crédito que está na tela.
 - **Dupla de pausa:** dentro da Pausa de Tolerância, com quem começou até 3 dias antes ou depois. Seis sinais prontos. "Hoje tá difícil" abre atalhos de apoio pra quem mandou e destaca "Força" pra quem recebeu. O apelido é sorteado de novo a cada dupla e não é o do ranking.
 

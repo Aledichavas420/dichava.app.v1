@@ -10,7 +10,8 @@ create or replace function public.rede_hoje() returns date language sql stable s
   select (now() at time zone 'America/Sao_Paulo')::date;
 $$;
 
--- ── Floresta: até 5 folhas por pessoa por dia. Não guarda o que a pessoa fez, só quantas ──
+-- ── Floresta: cada pessoa da semana é uma árvore, que cresce a cada cuidado (até 5 por dia).
+--    Não guarda o que a pessoa fez, só quantos cuidados ──
 create table if not exists public.rede_folhas (
   user_id uuid     not null references auth.users(id) on delete cascade,
   dia     date     not null,
@@ -77,10 +78,14 @@ declare uid uuid := auth.uid(); hj date := public.rede_hoje(); seg date := date_
 begin
   if uid is null then raise exception 'não autenticado'; end if;
   return jsonb_build_object(
-    'semana',  (select coalesce(sum(n), 0) from public.rede_folhas where dia >= seg),
-    'passada', (select coalesce(sum(n), 0) from public.rede_folhas where dia >= seg - 7 and dia < seg),
     'minhas',  (select coalesce(sum(n), 0) from public.rede_folhas where dia >= seg and user_id = uid),
     'pessoas', (select count(distinct user_id) from public.rede_folhas where dia >= seg),
+    -- quantas árvores pequenas, médias e grandes há no campo
+    'tam',     (select jsonb_build_array(count(*) filter (where q < 3), count(*) filter (where q between 3 and 10), count(*) filter (where q > 10))
+                from (select sum(n) q from public.rede_folhas where dia >= seg group by user_id) x),
+    -- total de árvores até cada dia, de segunda até hoje
+    'dias',    (select jsonb_agg((select count(*) from (select min(dia) p from public.rede_folhas where dia >= seg group by user_id) y where y.p <= g::date) order by g)
+                from generate_series(seg, hj, interval '1 day') g),
     -- força da luz em 3 níveis, nunca o número, pra ninguém ser identificado num estado com pouca gente
     'luzes',   (select coalesce(jsonb_object_agg(uf, case when q >= 20 then 3 when q >= 5 then 2 else 1 end), '{}'::jsonb)
                 from (select e.uf, count(*) q from public.rede_estados e join public.rede_folhas f on f.user_id = e.user_id and f.dia = hj group by e.uf) x),
