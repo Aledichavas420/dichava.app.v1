@@ -5,6 +5,10 @@
   - Precisa de `three.module.min.js` (0.170) na pasta e de um atalho `novo` para a pasta do app. `junta.sh` monta o `rua.js` e `pano.sh 0.5 8` faz uma prova.
   - Quatro versões, pela variável `V`: `mix` (Vai misturar?, um carro alegórico por mistura), `kit` (Kit do bloco), `amigo` (Seu amigo passou mal, toda à noite) e `desfile` (Quem vem no bloco, um trio por ala).
   - O último slide é o trio elétrico dos parceiros. Os logos entram pela variável `P`: `P='[{"logo":"acaflor.png"},{"nome":"Coletivo X"},{}]'`. Item vazio vira "seu logo aqui"; lista vazia vira o convite. Só o slide 9 precisa ser refeito (`68`).
+  - `lugares.js`: a campanha "vou ali e volto bem". Quatro lugares novos: `calor` (praia), `prev` (chuva que abre em arco-íris), `quim` (terraço à noite) e `nao` (salão de baile). Também tem as capas dos sete temas e os oito stories com enquete (`ENQ=1`, telas 12 e 28).
+  - **O que é igual em tudo:** o layout da capa (vou ali / verbo / e volto bem / faixa do tema), as letras, as pessoas e o trio no fim. **O que muda:** o lugar, o objeto que segura o texto e as cores do fundo.
+  - **Padrão do desenho:** papel recortado, cor chapada com uma dobra mais escura, sem contorno, sem rosto, luz da esquerda. Cores: as seis das alas, creme, roxo escuro e o verde do Dichavaldo.
+  - `tudo.sh` faz as telas altas (1200 x 1920) em `alto/`. `exporta.py` recorta carrossel, stories e imagens da página (ajuste os caminhos no alto do arquivo). `video.py tema` faz o vídeo de 1080 x 1920 (precisa de opencv e das músicas de `../../reel/marchinha.py`; a versão calma usa os canais `3,4,2,8,9`).
   - `final.sh` renderiza as três em tamanho final (uns 8 minutos).
 - `bloco/`: logo e identidade do bloco Unidos do Dichava. `logo.py` gera os vetores (precisa de fonttools e brotli).
 - `car-dados.js` e `car.html`: primeira versão, um objeto e um cartão por slide. O layout foi recusado; os textos servem de base.

@@ -10,7 +10,7 @@ const estandarte=(cx,base,w,h,f,o={})=>{const g=new T.Group(),t=quad(w,h,(x,W,H)
  const v=M(new T.CylinderGeometry(.085,.085,w+.7,14),fr);v.rotation.z=PI/2;v.position.y=.03;g.add(v);for(const d of[-1,1]){const b=M(new T.SphereGeometry(.2,18,14),fr);b.position.set(d*(w/2+.42),.03,0);g.add(b);const c=M(new T.CylinderGeometry(.025,.025,1.1,6),fr);c.position.set(d*(w/2+.2),-.5,.06);g.add(c);const bo=M(new T.ConeGeometry(.13,.5,14),K('#E23A78'));bo.position.set(d*(w/2+.2),-1.2,.06);g.add(bo)}
  const m=M(new T.CylinderGeometry(.075,.075,base+.7,12),K('#7A4A2A'));m.position.set(0,-base/2+.4,-.16);g.add(m);const es=estrela(.34,.1,K('#FFC93C'));es.position.set(0,.62,0);g.add(es);poe(g,cx,base,o.z??-.7);return g};
 const est=(x,X,Y,r,c)=>{x.fillStyle=c;x.beginPath();for(let i=0;i<10;i++){const a=i/10*PI*2-PI/2,k=i%2?r*.42:r;x[i?'lineTo':'moveTo'](X+Math.cos(a)*k,Y+Math.sin(a)*k)}x.fill()};
-if(KIT)estandarte(4,7.55,5.9,6.0,(x,W,H)=>{const S0='#5A0522',c=W/2;corpo(x,'Unidos do Dichava',c,160,78,W,{c:'#FFE3A1',p:700});est(x,c-430,136,22,'#F2BE4A');est(x,c+430,136,22,'#F2BE4A');tit(x,'Kit do',c,420,290,{so:S0,c:'#FFF6DF'});tit(x,'bloco',c+4,740,390,{so:S0,c:'#FFCB45'});
+if(0)estandarte(4,7.55,5.9,6.0,(x,W,H)=>{const S0='#5A0522',c=W/2;corpo(x,'Unidos do Dichava',c,160,78,W,{c:'#FFE3A1',p:700});est(x,c-430,136,22,'#F2BE4A');est(x,c+430,136,22,'#F2BE4A');tit(x,'Kit do',c,420,290,{so:S0,c:'#FFF6DF'});tit(x,'bloco',c+4,740,390,{so:S0,c:'#FFCB45'});
  x.save();x.translate(c,930);x.rotate(-.018);x.fillStyle='#0E8F8A';x.beginPath();x.moveTo(-500,-84);x.lineTo(500,-84);x.lineTo(452,0);x.lineTo(500,84);x.lineTo(-500,84);x.lineTo(-452,0);x.closePath();x.fill();x.restore();corpo(x,'Seis coisas para curtir|e voltar bem',c,912,68,W,{c:'#FFFFFF',p:700,lh:1.08});corpo(x,'dichava.app',c,1112,62,W,{c:'#FFE3A1',p:700})});
 
 /* ══ 2. barraca de comida ══ */
@@ -53,7 +53,7 @@ if(KIT){const g=new T.Group(),fe=K('#1F3B34');const p=M(new T.CylinderGeometry(.
  poe(g,36.1,0,-.6)}
 
 /* lampiões de rua, do entardecer em diante */
-for(const x of DES||MIX_?[8,16,24,32,40,48,56,64]:KIT?[32.35,39.95,48.0,64.1]:[.15,8.1,16.05,32.6,40.0,48.05,64.1]){const g=new T.Group(),fe=K('#1B2A33'),p=M(new T.CylinderGeometry(.06,.1,5.2,12),fe);p.position.y=2.6;g.add(p);const b=M(new T.CylinderGeometry(.22,.32,.5,14),fe);b.position.y=.25;g.add(b);const l=new T.Mesh(new T.CylinderGeometry(.2,.13,.5,6),luzM('#FFD08A',1.2+2.2*noite(x)));l.position.y=5.45;g.add(l);const h=M(new T.ConeGeometry(.32,.3,6),fe);h.position.y=5.85;g.add(h);const q=M(new T.SphereGeometry(.06,10,8),fe);q.position.y=6.05;g.add(q);poe(g,x,0,-2.3)}
+if(!TER&&!SAL)for(const x of DES||MIX_||NOVO?[8,16,24,32,40,48,56,64]:KIT?[32.35,39.95,48.0,64.1]:[.15,8.1,16.05,32.6,40.0,48.05,64.1]){const g=new T.Group(),fe=K('#1B2A33'),p=M(new T.CylinderGeometry(.06,.1,5.2,12),fe);p.position.y=2.6;g.add(p);const b=M(new T.CylinderGeometry(.22,.32,.5,14),fe);b.position.y=.25;g.add(b);const l=new T.Mesh(new T.CylinderGeometry(.2,.13,.5,6),luzM('#FFD08A',1.2+2.2*noite(x)));l.position.y=5.45;g.add(l);const h=M(new T.ConeGeometry(.32,.3,6),fe);h.position.y=5.85;g.add(h);const q=M(new T.SphereGeometry(.06,10,8),fe);q.position.y=6.05;g.add(q);poe(g,x,0,-2.3)}
 
 /* ══ 6. tapume com lambe-lambe ══ */
 if(KIT){const g=new T.Group(),W=7.9,H=6.5,ma=['#8A6242','#7C5638','#966C4A'];for(let i=0;i<14;i++){const a=caixa(W/14-.02,H+(i%3)*.08,.12,K(ma[i%3]));a.position.set(-W/2+(i+.5)*W/14,H/2,0);g.add(a)}
@@ -90,7 +90,7 @@ if(KIT)await boneco(60.1,(x,w,h)=>tit(x,'Manda no grupo',w/2,232,158,{c:'#FFF6DF
 /*AMIGO*/
 /* ══ quem está na rua ══ */
 /* [tipo,x,z,escala,lado] */
-(DES||MIX_?GDES:KIT?[[3,.75,.9,.86,1],[1,7.55,.8,.86,-1],[0,8.35,1.4,.9,1],[2,1.6,1.9,.84,1],[11,6.35,2.0,.84,-1],[4,2.9,3.0,.82,1],[6,5.2,3.1,.82,1],
+(DES||MIX_?GDES:NOVO?GLUG:KIT?[[3,.75,.9,.86,1],[1,7.55,.8,.86,-1],[0,8.35,1.4,.9,1],[2,1.6,1.9,.84,1],[11,6.35,2.0,.84,-1],[4,2.9,3.0,.82,1],[6,5.2,3.1,.82,1],
  [5,16.0,1.0,.88,-1],[9,9.4,2.6,.84,1],[8,14.7,2.9,.82,-1],[10,11.2,3.6,.8,1],
  [2,16.75,.6,.88,1],[7,23.6,.5,.88,-1],[10,24.35,1.2,.9,1],[6,18.3,2.6,.82,1],[4,21.7,2.7,.82,-1],
  [9,25.0,1.4,.86,1],[0,31.6,.9,.9,-1],[5,32.5,1.6,.86,1],[8,26.5,3.2,.8,1],[2,29.6,3.4,.8,-1],
@@ -106,9 +106,9 @@ if(KIT)await boneco(60.1,(x,w,h)=>tit(x,'Manda no grupo',w/2,232,158,{c:'#FFF6DF
  [3,56.7,1.4,.86,1],[2,57.8,2.6,.84,1],[11,62.5,2.2,.84,-1],[6,60.9,3.4,.82,1],[1,63.6,1.5,.86,-1],
  [8,64.6,2.4,.86,1],[4,66.2,3.2,.82,1],[7,71.3,3.2,.86,-1],[6,69.3,3.7,.82,-1]]).forEach(([i,x,z,s,f])=>pes(i,x,z,s,f));
 /* multidão de costas na frente, em contraluz */
-{const cs=async(sk,c,h)=>svgT(`<g transform="translate(100 100)"><path d="M-62 120Q-62 44-24 38L24 38Q62 44 62 120z" fill="${c}"/><path d="M10 40l14-2q38 6 38 82H22q8-40-12-80z" fill="${esc_(c)}"/><rect x="-13" y="12" width="26" height="34" fill="${sk}"/>${h}</g>`,200,220,2.2),esc_=c=>{const n=parseInt(c.slice(1),16);return'#'+[16,8,0].map(k=>Math.round(((n>>k)&255)*.78).toString(16).padStart(2,'0')).join('')};
+{const VT=VERT,cs=async(sk,c,h)=>svgT(`<g transform="translate(100 100)"><path d="M-62 120Q-62 44-24 38L24 38Q62 44 62 120V340H-62z" fill="${c}"/><path d="M10 40l14-2q38 6 38 82V340H22V120q8-40-12-80z" fill="${esc_(c)}"/><rect x="-13" y="12" width="26" height="34" fill="${sk}"/>${h}</g>`,200,VT?430:220,2.2),esc_=c=>{const n=parseInt(c.slice(1),16);return'#'+[16,8,0].map(k=>Math.round(((n>>k)&255)*.78).toString(16).padStart(2,'0')).join('')};
  const H=[(c)=>`<circle cy="-12" r="40" fill="${c}"/>`,c=>`<path d="M-26-4q-4-44 26-44t26 44q2 22-26 24-28-2-26-24z" fill="${c}"/>`,c=>`<path d="M-26-4q-4-44 26-44t26 44q8 40 10 62H-36q2-22 10-62z" fill="${c}"/>`,c=>`<circle cx="0" cy="-58" r="16" fill="${c}"/><path d="M-26-4q-4-44 26-44t26 44q2 22-26 24-28-2-26-24z" fill="${c}"/>`,()=>`<ellipse cy="-14" rx="56" ry="16" fill="#D9AE5A"/><path d="M-28-16q0-36 28-36t28 36z" fill="#EFCB7E"/><path d="M-28-24h56v9h-56z" fill="#C8301C"/>`,c=>`<path d="M-26-4q-4-44 26-44t26 44q2 22-26 24-28-2-26-24z" fill="${c}"/><g fill="#E23A78"><circle cx="-24" cy="-34" r="11"/><circle cx="22" cy="-36" r="11"/></g><g fill="#FFC93C"><circle cx="-8" cy="-46" r="11"/><circle cx="8" cy="-46" r="9"/></g>`];
  const ps=['#5A3320','#8A5233','#B87A4E','#3E2318'],cb=['#1A1012','#2A1712','#1A1012','#4A2A18'],cr=['#7A1F4B','#1F5A6B','#8A4A14','#3E2C7A','#1F5A3E','#8A2A1C'],tx=[];for(let i=0;i<12;i++)tx.push(await cs(ps[i%4],cr[i%6],H[i%6](cb[i%4])));
- let x=-1;const r=rnd(63);let i=0;while(x<LG+1){const o=folha(tx[(i*5+(r()*3|0))%12],2.0,2.2,.05,2);poe(o,x,-.62-r()*.42,6.4+r()*.9,0,.92+r()*.16);x+=1.05+r()*.75;i++}}
+ let x=-1;const r=rnd(63);let i=0;while(x<LG+1){const o=folha(tx[(i*5+(r()*3|0))%12],2.0,VT?4.3:2.2,.05,2);if(VT)poe(o,x,-.75-r()*.42,14.4+r()*.9,0,.92+r()*.16);else poe(o,x,-.62-r()*.42,6.4+r()*.9,0,.92+r()*.16);x+=1.05+r()*.75;i++}}
 /* luzes quentes da noite */
-(DIA?[[38.4,5.8,1.2,34],[44.05,6.2,1.6,46],[49.5,6.4,2.4,30],[55.5,6.4,2.4,34],[60.2,6.8,3.2,52],[64,6,2.4,26],[69,6.6,3.2,44]]:[[4,6.2,3.2,46],[12,5.6,3,40],[20,6.2,3.2,40],[28,6.4,3.2,40],[36,6.8,3.0,44],[44,6.2,3,44],[52,6.2,3,44],[60,6.8,3.2,48],[69,6.6,3.2,44]]).forEach(([x,y,z,f])=>{const l=new T.PointLight('#FFB765',f,11,1.7);l.position.set(x,y,z);cn.add(l)});
+(PRA||CHU?[]:TER||SAL?[4,12,20,28,36,44,52,60,68].map(x=>[x,6.8,3.2,SAL?9:40]):DIA?[[38.4,5.8,1.2,34],[44.05,6.2,1.6,46],[49.5,6.4,2.4,30],[55.5,6.4,2.4,34],[60.2,6.8,3.2,52],[64,6,2.4,26],[69,6.6,3.2,44]]:[[4,6.2,3.2,46],[12,5.6,3,40],[20,6.2,3.2,40],[28,6.4,3.2,40],[36,6.8,3.0,44],[44,6.2,3,44],[52,6.2,3,44],[60,6.8,3.2,48],[69,6.6,3.2,44]]).forEach(([x,y,z,f])=>{const l=new T.PointLight('#FFB765',f,11,1.7);l.position.set(x,y,z);cn.add(l)});
