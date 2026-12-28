@@ -1,0 +1,20 @@
+/* ── acumular: cada quadro é a média de vários, com lente, luz e tempo tremidos. Dá desfoque, sombra macia e rastro de verdade ── */
+const alvo=new T.WebGLRenderTarget(W,H,{type:T.HalfFloatType,colorSpace:T.LinearSRGBColorSpace}),soma=new T.WebGLRenderTarget(W,H,{type:T.HalfFloatType,depthBuffer:false}),oc=new T.OrthographicCamera(-1,1,1,-1,0,1),tri=new T.Mesh(new T.PlaneGeometry(2,2)),cs=new T.Scene();cs.add(tri);const vs='varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}';
+const mS=new T.ShaderMaterial({uniforms:{a:{value:null},k:{value:1}},vertexShader:vs,fragmentShader:'uniform sampler2D a;uniform float k;varying vec2 v;void main(){gl_FragColor=vec4(min(texture2D(a,v).rgb,vec3(9.))*k,1.);}',blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneFactor,depthTest:false,depthWrite:false,transparent:true});
+const BW=W/5|0,BH=H/5|0,rb=[0,1].map(()=>new T.WebGLRenderTarget(BW,BH,{type:T.HalfFloatType,depthBuffer:false})),mB=new T.ShaderMaterial({uniforms:{a:{value:null},d:{value:new T.Vector2()},m:{value:0}},vertexShader:vs,depthTest:false,fragmentShader:`uniform sampler2D a;uniform vec2 d;uniform float m;varying vec2 v;void main(){vec3 q=vec3(0.);if(m<.5){for(int i=0;i<5;i++)for(int j=0;j<5;j++)q+=max(texture2D(a,v+(vec2(float(i),float(j))-2.)*d).rgb-1.7,0.);q/=25.;}else{float w=0.;for(int i=-6;i<=6;i++){float g=exp(-float(i*i)/14.);q+=texture2D(a,v+d*float(i)).rgb*g;w+=g;}q/=w;}gl_FragColor=vec4(q,1.);}`});
+const passaB=(o,t,x,y,m)=>{tri.material=mB;mB.uniforms.a.value=o;mB.uniforms.d.value.set(x,y);mB.uniforms.m.value=m;rd.setRenderTarget(t);rd.render(cs,oc)};
+const mF=new T.ShaderMaterial({uniforms:{b:{value:null},a:{value:null},s:{value:0},r:{value:new T.Vector2(W,H)},c:{value:0}},vertexShader:vs,depthTest:false,fragmentShader:`uniform sampler2D a,b;uniform float s,c;uniform vec2 r;varying vec2 v;
+vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+void main(){vec3 q=texture2D(a,v).rgb;q+=texture2D(b,v).rgb*1.5;
+q*=1.12;vec2 d=(v-vec2(.5,.47))*vec2(1.,1.15);q*=mix(1.,.34,smoothstep(.3,.86,length(d))*(1.-c*.45));q=aces(q);q=pow(q,vec3(1./2.2));q=mix(vec3(dot(q,vec3(.3,.59,.11))),q,1.0);q+=(h(v*r+s)-.5)*.028;gl_FragColor=vec4(q,1.);}`});
+const hal=(i,b)=>{let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=Math.floor(i/b)}return r};
+const ref=new T.Vector3(),up=new T.Vector3(),fw=new T.Vector3();
+function quadro(t,fps=30){const n=Math.round(AM*(1+.7*agito(t))),ob=.5/fps*.56;rd.setRenderTarget(soma);rd.setClearColor(0,1);rd.clear();
+ for(let k=0;k<n;k++){const te=t+(k/n-.5)*ob*2;pose(te);cam.updateMatrixWorld();const id=k+1+Math.round(t*fps)*0,r1=Math.sqrt(hal(id,2)),a1=hal(id,3)*PI*2,lx=Math.cos(a1)*r1*foco.a,ly=Math.sin(a1)*r1*foco.a;ref.setFromMatrixColumn(cam.matrixWorld,0);up.setFromMatrixColumn(cam.matrixWorld,1);cam.position.addScaledVector(ref,lx).addScaledVector(up,ly);cam.updateMatrixWorld();
+  /* gira a lente em torno do ponto de foco por deslocamento da projeção, e meio pixel de tremido pra alisar bordas */
+  cam.updateProjectionMatrix();const e=cam.projectionMatrix.elements,fx=e[0],fy=e[5];e[8]+=-lx/foco.d*fx+(hal(id,5)-.5)*2/W;e[9]+=-ly/foco.d*fy+(hal(id,7)-.5)*2/H;cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+  const u=hal(id,11)*PI*2,v=Math.sqrt(hal(id,13))*.42;key.position.x+=Math.cos(u)*v;key.position.z+=Math.sin(u)*v;const q=Math.sqrt(hal(id,17)),z=hal(id,19)*PI*2;domo.position.copy(domo.target.position).add(fw.set(Math.cos(z)*q*.94,Math.sqrt(1-q*q*.88),Math.sin(z)*q*.94).multiplyScalar(14));
+  rd.setRenderTarget(alvo);rd.clear();rd.render(cn,cam);tri.material=mS;mS.uniforms.a.value=alvo.texture;mS.uniforms.k.value=1/n;rd.setRenderTarget(soma);rd.autoClear=false;rd.render(cs,oc);rd.autoClear=true}
+ passaB(soma.texture,rb[0],1/W,1/H,0);passaB(rb[0].texture,rb[1],1/BW,0,1);passaB(rb[1].texture,rb[0],0,1/BH,1);tri.material=mF;mF.uniforms.a.value=soma.texture;mF.uniforms.b.value=rb[0].texture;mF.uniforms.s.value=(t*61)%17;mF.uniforms.c.value=.8;rd.setRenderTarget(null);rd.render(cs,oc);return true}
+
+

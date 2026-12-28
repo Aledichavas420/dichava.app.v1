@@ -1,0 +1,3 @@
+/* ── luz ── */
+const key=new T.SpotLight('#FFF0DA',430,60,.5,.95,2);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.near=3;key.shadow.camera.far=34;key.shadow.bias=-.0012;key.shadow.normalBias=.012;cn.add(key,key.target);
+const domo=new T.DirectionalLight('#EFE9DA',1.5);domo.castShadow=true;domo.shadow.mapSize.set(512,512);Object.assign(domo.shadow.camera,{left:-7,right:7,top:7,bottom:-7,near:1,far:30});domo.shadow.camera.updateProjectionMatrix();domo.shadow.bias=-.002;domo.shadow.normalBias=.03;cn.add(domo,domo.target);const amb=new T.AmbientLight('#E8DFCB',.62);cn.add(amb);
