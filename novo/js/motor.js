@@ -360,16 +360,48 @@ async function confirmarResetar(){
     if(errPw){ if(er){er.textContent='Senha incorreta.';er.classList.add('on');} shk(pwEl); if(btn){btn.disabled=false;btn.textContent='Apagar meus dados';} return; }
     if(btn) btn.textContent='Apagando…';
     // esvazia o backup na nuvem (blob em registros.dados)
-    try{ await _SB.from('registros').update({dados:{}}).eq('user_id',U.id); }catch(e){}
+    // e o que a pessoa deixou nos recursos coletivos (sql/conta-apagar-setup.sql). Se algo falhar, não diz que apagou.
+    const ra=await _SB.rpc('rede_apagar_meus_dados'); if(ra.error)throw ra.error;
+    const rb=await _SB.from('registros').update({dados:{}}).eq('user_id',U.id); if(rb.error)throw rb.error;
     // apaga os dados locais desta conta (mantém a sessão/login)
-    try{ Object.keys(localStorage).filter(k=>k.startsWith('dr_')&&k.indexOf(U.id)!==-1&&k!=='dr_session').forEach(k=>localStorage.removeItem(k)); }catch(e){}
+    limpaAparelho(false);
     closeMod('mreset'); try{vib([20,40,20]);}catch(e){}
     toast('✓ Seus dados foram resetados. Recomeçando… 💚');
     setTimeout(()=>{ location.href=location.pathname; }, 1000);
   }catch(e){
-    if(er){er.textContent='Não consegui resetar agora. Tente de novo.';er.classList.add('on');}
+    if(er){er.textContent='Não consegui apagar tudo agora. Tente de novo.';er.classList.add('on');}
     if(btn){btn.disabled=false;btn.textContent='Apagar meus dados';}
   }
+}
+
+/* tira deste aparelho o que é da conta. Outras contas no mesmo aparelho têm o próprio id na chave e ficam. */
+function limpaAparelho(tudo){
+  const outra=/[0-9a-f]{8}-[0-9a-f]{4}-/, pref=['dr_pz_off','dr_sfx','dr_jg_aba'];
+  try{ Object.keys(localStorage).filter(k=>k.startsWith('dr_')&&(k.indexOf(U.id)!==-1||(!outra.test(k)&&!pref.includes(k)&&(tudo||/^dr_(jg|gbest)_/.test(k))))&&(tudo||k!=='dr_session')).forEach(k=>localStorage.removeItem(k)); }catch(e){}
+}
+function abrirExcluirConta(){
+  if(typeof U==='undefined'||!U||U.id==='demo'){toast('Disponível só na sua conta.');return;}
+  const el=document.getElementById('exc-pw'); if(el)el.value='';
+  const er=document.getElementById('exc-pw-e'); if(er)er.classList.remove('on');
+  openMod('mexcluir'); try{aplicarIcones(document.getElementById('mexcluir'));}catch(e){}
+}
+async function confirmarExcluirConta(){
+  const pwEl=document.getElementById('exc-pw'), er=document.getElementById('exc-pw-e'), btn=document.getElementById('exc-btn');
+  const diz=t=>{er.textContent=t;er.classList.add('on');}, volta=()=>{btn.disabled=false;btn.textContent='Excluir minha conta';};
+  er.classList.remove('on');
+  if(!pwEl.value){diz('Digite sua senha.');shk(pwEl);return;}
+  if(!_SB||typeof U==='undefined'||!U){toast('Indisponível offline.');return;}
+  btn.disabled=true;btn.textContent='Verificando…';
+  try{
+    const {error:errPw}=await _SB.auth.signInWithPassword({email:U.email,password:pwEl.value});
+    if(errPw){diz('Senha incorreta.');shk(pwEl);volta();return;}
+    btn.textContent='Excluindo…';
+    const {error}=await _SB.rpc('excluir_conta_app');
+    if(error){volta();diz(/conta_profissional/.test(error.message||'')?'Esta conta também é usada no painel profissional, com dados de pacientes. A exclusão é feita pelo painel.':'Não consegui excluir agora. Nada foi apagado. Tente de novo.');return;}
+    try{await _SB.auth.signOut({scope:'local'});}catch(e){}
+    limpaAparelho(true); closeMod('mexcluir'); toast('Conta excluída. Se cuida.');
+    setTimeout(()=>{location.href=location.pathname;},1600);
+  }catch(e){volta();diz('Não consegui excluir agora. Tente de novo.');}
 }
 
 let U=null,_eReg=null,_eFiss=null,_eCmp=null;

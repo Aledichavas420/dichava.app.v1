@@ -425,6 +425,7 @@ if(self!==top&&!(function(){try{return top.location.origin===location.origin&&/[
     <button class="lin" onclick="atualizarApp()"><span class="lin-ic" data-ic="arrows-clockwise"></span><span class="lin-tx"><b>Buscar atualização</b><small>A versão mais nova, agora</small></span><i data-ic="caret-right-b"></i></button>
     <button class="lin" onclick="logout()"><span class="lin-ic" data-ic="sign-out"></span><span class="lin-tx"><b>Sair da conta</b></span><i data-ic="caret-right-b"></i></button>
     <button class="lin dan" onclick="abrirResetar()"><span class="lin-ic" data-ic="trash"></span><span class="lin-tx"><b>Apagar meus dados</b><small>Registros, metas e histórico. A conta continua.</small></span><i data-ic="caret-right-b"></i></button>
+    <button class="lin dan" onclick="abrirExcluirConta()"><span class="lin-ic" data-ic="user-circle"></span><span class="lin-tx"><b>Excluir minha conta</b><small>Apaga o login e tudo o que é seu.</small></span><i data-ic="caret-right-b"></i></button>
   </div>
   <p class="nota">Este app é um recurso complementar. Ele apoia, mas não substitui, o acompanhamento com um profissional de saúde.</p>
 </div>
@@ -1057,10 +1058,20 @@ if(self!==top&&!(function(){try{return top.location.origin===location.origin&&/[
 <div class="ov" id="mreset" onclick="if(event.target===this)closeMod('mreset')"><div class="sheet"><div class="sp">
   <div class="mh"></div>
   <div class="mt c">Resetar meus dados</div>
-  <div class="mb c" style="margin-bottom:14px">Isso apaga <b>todos os seus registros, metas, diário, finanças e histórico</b>, aqui e na nuvem. Sua conta e seu login continuam. <b>Não dá para desfazer.</b></div>
+  <div class="mb c" style="margin-bottom:14px">Isso apaga <b>todos os seus registros, metas, diário, finanças e histórico</b>, e também a sua participação na rede e no ranking, aqui e na nuvem. Sua conta e seu login continuam. <b>Não dá para desfazer.</b></div>
   <button class="btn bout bfull" onclick="closeMod('mreset');backupJSON()" style="margin-bottom:12px">↓ Baixar backup antes</button>
   <div class="fld"><div class="lbl">Digite sua senha para confirmar</div><div class="pwwrap"><input class="inp" id="reset-pw" type="password" placeholder="Sua senha" autocomplete="current-password"><button aria-label="Mostrar ou ocultar senha" title="Mostrar ou ocultar senha" type="button" class="pweye" data-icon="pw-eye" onclick="togPw('reset-pw',this)"></button></div><div class="em" id="reset-pw-e">Senha incorreta.</div></div>
   <button class="btn bfull" id="reset-btn" onclick="confirmarResetar()" style="margin-top:6px;background:#C62828;color:#fff">Apagar meus dados</button>
+</div></div></div>
+
+<div class="ov" id="mexcluir" onclick="if(event.target===this)closeMod('mexcluir')"><div class="sheet"><div class="sp">
+  <div class="mh"></div>
+  <div class="mt c">Excluir minha conta</div>
+  <div class="mb c" style="margin-bottom:14px">Isso apaga <b>sua conta, seu login e todos os seus dados</b>, aqui e na nuvem, inclusive as conversas com profissionais pelo app. O que um profissional anotou no prontuário dele continua com ele. <b>Não dá para desfazer.</b></div>
+  <button class="btn bout bfull" onclick="closeMod('mexcluir');backupJSON()" style="margin-bottom:12px">↓ Baixar backup antes</button>
+  <div class="fld"><div class="lbl">Digite sua senha para confirmar</div><div class="pwwrap"><input class="inp" id="exc-pw" type="password" placeholder="Sua senha" autocomplete="current-password"><button aria-label="Mostrar ou ocultar senha" title="Mostrar ou ocultar senha" type="button" class="pweye" data-icon="pw-eye" onclick="togPw('exc-pw',this)"></button></div><div class="em" id="exc-pw-e">Senha incorreta.</div></div>
+  <button class="btn bfull" id="exc-btn" onclick="confirmarExcluirConta()" style="margin-top:6px;background:#C62828;color:#fff">Excluir minha conta</button>
+  <button class="btn bout bfull" onclick="closeMod('mexcluir')" style="margin-top:10px">Voltar</button>
 </div></div></div>
 
 <!-- PEDIR NOTIFICAÇÕES (primeiro acesso) -->

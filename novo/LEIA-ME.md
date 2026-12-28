@@ -127,6 +127,15 @@ Nada de apoio imediato fica trancado. Quem já usa o app recebe de uma vez tudo 
 
 Antes de lançar: rodar `sql/rede-viva-setup.sql` depois de `sql/rede-junto-setup.sql`.
 
+## Apagar dados e excluir conta (`js/motor.js`, `sql/conta-apagar-setup.sql`)
+
+- **Apagar meus dados:** além do backup, apaga a participação nos recursos coletivos, no ranking, no termômetro, na pausa coletiva e no Passa adiante. A conta continua.
+- **Excluir minha conta:** apaga também o login. Não guarda e-mail nem motivo. Conta de profissional ou de equipe de clínica é recusada, porque nela há dados de pacientes: a exclusão é pelo painel.
+- Se o banco falhar, a tela avisa e nada é apagado do aparelho.
+- Recurso novo que guardar algo por pessoa precisa entrar na lista de `rede_apagar_meus_dados()`.
+
+Antes de lançar: rodar `sql/conta-apagar-setup.sql` por último, depois dos outros três. Sem ele, os dois botões avisam que não conseguiram.
+
 ## Página do anúncio (`comece/`)
 Entrada para quem clica no anúncio do vídeo "Sem sermão". Uma página só, sem menu: a pergunta "Como você tá?" (a cena se aquece ao responder, nada é salvo), três recursos, uma respiração de dez segundos, quem criou, dúvidas e o botão de criar conta.
 - O botão leva a `https://dichava.app/` e repassa o que vier no link do anúncio (`?utm_source=...`, `?ref=...`).
@@ -135,4 +144,4 @@ Entrada para quem clica no anúncio do vídeo "Sem sermão". Uma página só, se
 - Não tem pixel nem outra medição instalada.
 
 ## Vídeos de papel (`tools/reel/`)
-Fontes dos reels (Viajar com óleo, com a acaflor: `mala-meio.js` montado por `monta-mala.py`, e `trilha-mala.js`, que soma efeitos à narração original; Natal: `cena.js` e `trilha.js`; Carnaval: `monta-carnaval.py` transforma `cena.js` em `carnaval.js` (tambor, sombrinha de frevo, máscaras, confete), com marchinha original em `trilha-carnaval.js`; Lembrete com a acaflor, com o recorte de quem fala: pasta `lembrete/`, sem a gravação nem os quadros; Sem sermão: `sermao-meio.js` montado por `monta-sermao.py`, e `trilha-sermao.js`) e das imagens da página do anúncio (`still-roda.js`). Precisa de `three.module.min.js` 0.170, Playwright, ffmpeg e de um atalho `novo` para a pasta `novo/` ao lado dos arquivos. Os vídeos prontos não ficam no repositório.
+Fontes dos reels (Viajar com óleo, com a acaflor: `mala-meio.js` montado por `monta-mala.py`, e `trilha-mala.js`, que soma efeitos à narração original; Natal: `cena.js` e `trilha.js`; Carnaval: `monta-carnaval.py` transforma `cena.js` em `carnaval.js` (tambor, sombrinha de frevo, máscaras, confete), com marchinha original em `marchinha.py` (tocada pelo fluidsynth com a FluidR3_GM, licença MIT), efeitos em `fx-carnaval.js` e mistura em `mix-c.sh`; Lembrete com a acaflor, com o recorte de quem fala: pasta `lembrete/`, sem a gravação nem os quadros; Sem sermão: `sermao-meio.js` montado por `monta-sermao.py`, e `trilha-sermao.js`) e das imagens da página do anúncio (`still-roda.js`). Precisa de `three.module.min.js` 0.170, Playwright, ffmpeg e de um atalho `novo` para a pasta `novo/` ao lado dos arquivos. Os vídeos prontos não ficam no repositório.
