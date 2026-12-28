@@ -10,7 +10,7 @@ const estandarte=(cx,base,w,h,f,o={})=>{const g=new T.Group(),t=quad(w,h,(x,W,H)
  const v=M(new T.CylinderGeometry(.085,.085,w+.7,14),fr);v.rotation.z=PI/2;v.position.y=.03;g.add(v);for(const d of[-1,1]){const b=M(new T.SphereGeometry(.2,18,14),fr);b.position.set(d*(w/2+.42),.03,0);g.add(b);const c=M(new T.CylinderGeometry(.025,.025,1.1,6),fr);c.position.set(d*(w/2+.2),-.5,.06);g.add(c);const bo=M(new T.ConeGeometry(.13,.5,14),K('#E23A78'));bo.position.set(d*(w/2+.2),-1.2,.06);g.add(bo)}
  const m=M(new T.CylinderGeometry(.075,.075,base+.7,12),K('#7A4A2A'));m.position.set(0,-base/2+.4,-.16);g.add(m);const es=estrela(.34,.1,K('#FFC93C'));es.position.set(0,.62,0);g.add(es);poe(g,cx,base,o.z??-.7);return g};
 const est=(x,X,Y,r,c)=>{x.fillStyle=c;x.beginPath();for(let i=0;i<10;i++){const a=i/10*PI*2-PI/2,k=i%2?r*.42:r;x[i?'lineTo':'moveTo'](X+Math.cos(a)*k,Y+Math.sin(a)*k)}x.fill()};
-if(KIT)estandarte(4,7.55,5.9,6.0,(x,W,H)=>{const S0='#5A0522',c=W/2;corpo(x,'Carnaval sem sermão',c,160,74,W,{c:'#FFE3A1',p:700});est(x,c-430,136,22,'#F2BE4A');est(x,c+430,136,22,'#F2BE4A');tit(x,'Kit do',c,420,290,{so:S0,c:'#FFF6DF'});tit(x,'bloco',c+4,740,390,{so:S0,c:'#FFCB45'});
+if(KIT)estandarte(4,7.55,5.9,6.0,(x,W,H)=>{const S0='#5A0522',c=W/2;corpo(x,'Unidos do Dichava',c,160,78,W,{c:'#FFE3A1',p:700});est(x,c-430,136,22,'#F2BE4A');est(x,c+430,136,22,'#F2BE4A');tit(x,'Kit do',c,420,290,{so:S0,c:'#FFF6DF'});tit(x,'bloco',c+4,740,390,{so:S0,c:'#FFCB45'});
  x.save();x.translate(c,930);x.rotate(-.018);x.fillStyle='#0E8F8A';x.beginPath();x.moveTo(-500,-84);x.lineTo(500,-84);x.lineTo(452,0);x.lineTo(500,84);x.lineTo(-500,84);x.lineTo(-452,0);x.closePath();x.fill();x.restore();corpo(x,'Seis coisas para curtir|e voltar bem',c,912,68,W,{c:'#FFFFFF',p:700,lh:1.08});corpo(x,'dichava.app',c,1112,62,W,{c:'#FFE3A1',p:700})});
 
 /* ══ 2. barraca de comida ══ */
@@ -53,7 +53,7 @@ if(KIT){const g=new T.Group(),fe=K('#1F3B34');const p=M(new T.CylinderGeometry(.
  poe(g,36.1,0,-.6)}
 
 /* lampiões de rua, do entardecer em diante */
-for(const x of DES?[8,16,24,32,40,48,56,64]:KIT?[32.35,39.95,48.0,64.1]:[.15,8.1,16.05,32.6,40.0,48.05,64.1]){const g=new T.Group(),fe=K('#1B2A33'),p=M(new T.CylinderGeometry(.06,.1,5.2,12),fe);p.position.y=2.6;g.add(p);const b=M(new T.CylinderGeometry(.22,.32,.5,14),fe);b.position.y=.25;g.add(b);const l=new T.Mesh(new T.CylinderGeometry(.2,.13,.5,6),luzM('#FFD08A',1.2+2.2*noite(x)));l.position.y=5.45;g.add(l);const h=M(new T.ConeGeometry(.32,.3,6),fe);h.position.y=5.85;g.add(h);const q=M(new T.SphereGeometry(.06,10,8),fe);q.position.y=6.05;g.add(q);poe(g,x,0,-2.3)}
+for(const x of DES||MIX_?[8,16,24,32,40,48,56,64]:KIT?[32.35,39.95,48.0,64.1]:[.15,8.1,16.05,32.6,40.0,48.05,64.1]){const g=new T.Group(),fe=K('#1B2A33'),p=M(new T.CylinderGeometry(.06,.1,5.2,12),fe);p.position.y=2.6;g.add(p);const b=M(new T.CylinderGeometry(.22,.32,.5,14),fe);b.position.y=.25;g.add(b);const l=new T.Mesh(new T.CylinderGeometry(.2,.13,.5,6),luzM('#FFD08A',1.2+2.2*noite(x)));l.position.y=5.45;g.add(l);const h=M(new T.ConeGeometry(.32,.3,6),fe);h.position.y=5.85;g.add(h);const q=M(new T.SphereGeometry(.06,10,8),fe);q.position.y=6.05;g.add(q);poe(g,x,0,-2.3)}
 
 /* ══ 6. tapume com lambe-lambe ══ */
 if(KIT){const g=new T.Group(),W=7.9,H=6.5,ma=['#8A6242','#7C5638','#966C4A'];for(let i=0;i<14;i++){const a=caixa(W/14-.02,H+(i%3)*.08,.12,K(ma[i%3]));a.position.set(-W/2+(i+.5)*W/14,H/2,0);g.add(a)}
@@ -90,7 +90,7 @@ if(KIT)await boneco(60.1,(x,w,h)=>tit(x,'Manda no grupo',w/2,232,158,{c:'#FFF6DF
 /*AMIGO*/
 /* ══ quem está na rua ══ */
 /* [tipo,x,z,escala,lado] */
-(DES?GDES:KIT?[[3,.75,.9,.86,1],[1,7.55,.8,.86,-1],[0,8.35,1.4,.9,1],[2,1.6,1.9,.84,1],[11,6.35,2.0,.84,-1],[4,2.9,3.0,.82,1],[6,5.2,3.1,.82,1],
+(DES||MIX_?GDES:KIT?[[3,.75,.9,.86,1],[1,7.55,.8,.86,-1],[0,8.35,1.4,.9,1],[2,1.6,1.9,.84,1],[11,6.35,2.0,.84,-1],[4,2.9,3.0,.82,1],[6,5.2,3.1,.82,1],
  [5,16.0,1.0,.88,-1],[9,9.4,2.6,.84,1],[8,14.7,2.9,.82,-1],[10,11.2,3.6,.8,1],
  [2,16.75,.6,.88,1],[7,23.6,.5,.88,-1],[10,24.35,1.2,.9,1],[6,18.3,2.6,.82,1],[4,21.7,2.7,.82,-1],
  [9,25.0,1.4,.86,1],[0,31.6,.9,.9,-1],[5,32.5,1.6,.86,1],[8,26.5,3.2,.8,1],[2,29.6,3.4,.8,-1],
