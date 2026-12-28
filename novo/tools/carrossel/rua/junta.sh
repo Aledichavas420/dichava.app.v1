@@ -1,0 +1,8 @@
+python3 - <<'E'
+p=open('../pop/papel.js',encoding='utf8').read().split('\n')
+acha=lambda s:next(l for l in p if l.startswith(s))
+est=acha('const estrela=').replace(',m=AMA)',',m)').replace('uvCaixa(','uvCaixa2(').replace('mat(m))}','m)}')
+c=open('cab.js',encoding='utf8').read().replace("s.vertexShader='varying float vWX;'+","s.vertexShader='varying float vWX;\\n'+").replace("s.fragmentShader=GL+","s.fragmentShader=GL+'\\n'+")
+mm=open('mundo.js',encoding='utf8').read();imp=mm.split('\n')[0];mm='\n'.join(mm.split('\n')[1:])
+open('rua.js','w',encoding='utf8').write(imp+'\n'+c+'\n'+est+'\n'+acha('const luzM=')+'\n'+acha('async function dichavaldo')+'\n'+acha('const GORROC=')+"\nconst PELES=['#5A3320','#8A5233','#C68A5C','#E8B78F','#3E2318'];\n"+mm+open('letreiros.js',encoding='utf8').read()+open('fim.js',encoding='utf8').read())
+E

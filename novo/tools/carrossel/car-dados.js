@@ -1,0 +1,60 @@
+const SERIES={
+'1-usuarios':{m:'#4A33A6',a:'#FFC93C',l:[
+ {capa:'O dichava mudou',u:'Veja por onde começar',o:[['celhome',1,150,0,5],['dichn',.62,-215,-6,-6]]},
+ {h:'Vai misturar?',p:'Toque em duas substâncias. O app mostra o risco, o porquê e os sinais de alerta.',o:[['celcombo',1,0,0,4]]},
+ {h:'Respirar junto',p:'Quem está respirando na mesma hora vira uma luz em volta do círculo. Ninguém vê quem é quem.',o:[['celresp',1,0,0,-5]]},
+ {h:'Floresta da rede',p:'Cada pessoa que se cuida na semana planta uma árvore. A amarela é a sua, e cresce a cada cuidado.',o:[['celrede',1,-40,0,4],['planta',.62,300,10,0]]},
+ {h:'Cinco jogos novos',p:'Areia, caixinha de música, desenho, tintas e pedras. Para ocupar a mão enquanto a vontade passa.',o:[['celjogos',.94,-170,0,-7],['celcaixinha',1,170,0,6]]},
+ {h:'Discreto, se você quiser',p:'Dá para mudar o nome e o ícone na tela do celular. E você pode apagar seus dados ou a conta quando quiser.',o:[['cadeado',.95,0,0,5]]},
+ {h:'Nem tudo aparece no primeiro dia',p:'Os recursos abrem aos poucos, conforme você usa. Assim dá tempo de conhecer cada um.',o:[['planta',1,0,14,0]],fs:78},
+ {capa:'Já está no ar',u:'Crie sua conta de graça em dichava.app',o:[['dichn',.98,0,0,-3]],ro:'Já usa? É só abrir o app de novo'}]},
+'2-profissionais':{m:'#12594A',a:'#FFC93C',l:[
+ {capa:'O seu dia inteiro numa tela',u:'O painel do dichava mudou',o:[['note',1,0,10,-2,960]],fs:118},
+ {h:'Quem vem hoje',p:'Quem já confirmou, o que falta receber e qual é a próxima consulta. É a primeira coisa que você vê.',o:[['celpainel',1,0,0,4]]},
+ {h:'A agenda como a sua semana é',p:'Por dia, semana ou mês, com o status de cada consulta e as sessões que se repetem.',o:[['noteagenda',1,0,14,2,900]],fs:78},
+ {h:'Prontuário em linha do tempo',p:'O que a pessoa trouxe, o que vocês trabalharam e o plano da próxima. AUDIT e PHQ-9 já saem pontuadas.',o:[['pasta',.95,0,10,-3]],fs:78},
+ {h:'Conversa fora do seu WhatsApp',p:'Quem te encontra pelo app fala com você dentro do painel. O seu número pessoal continua pessoal.',o:[['balao',.78,120,-60,4],['balao',.5,-250,16,-8]],fs:78},
+ {h:'Cabe no bolso',p:'O painel também funciona no celular. Dá para conferir o dia no caminho do consultório.',o:[['celagenda',1,150,0,6],['celpainel',.92,-165,0,-6]]},
+ {pl:[['Essencial','79,90','Para organizar a sua prática, com até 50 pacientes. Não inclui perfil no diretório.'],['Profissional','179,90','Pacientes ilimitados, perfil na rede, agendamento online e lembretes automáticos.'],['Clínica','299,90','Tudo do Profissional, para equipes de até 5 profissionais.']],ro:'Todos incluem a área do paciente. Sem fidelidade.'},
+ {capa:'Já é da rede?',u:'Seus pacientes e sua agenda continuam no lugar',o:[['note',.98,0,6,2,820]],ro:'Quer entrar? O link está na bio'}]},
+'3-kit-do-bloco':{m:'#8E1F62',a:'#FFC93C',cf:1,l:[
+ {capa:'Kit do bloco',u:'O que levar para curtir e voltar bem',o:[['pochete',.86,0,6,-3,800],['serpentina',.2,-330,-350,-18],['serpentina2',.22,330,-300,14]],fs:158},
+ {h:'Água',p:'Um gole de água entre uma bebida e outra. Dançando no calor, a referência é meio litro por hora, aos poucos. Tudo de uma vez também faz mal.',o:[['agua',1,0,0,6]],fs:108},
+ {h:'Comida antes',p:'De estômago vazio, a bebida bate mais rápido. Coma antes de sair e no meio do caminho.',o:[['lanche',.98,0,6,-4,800]],fs:100},
+ {h:'Protetor e sombra',p:'Passe antes de sair e de novo a cada duas horas. Sol e bebida desidratam juntos.',o:[['protetor',1,-120,0,-6],['sombrinha',.9,190,-4,4]],fs:94},
+ {h:'Documento e um papel',p:'No papel, o telefone de alguém e os remédios que você toma. A bateria do celular acaba.',o:[['documento',.98,0,-14,-4,840]],fs:90},
+ {h:'Ponto de encontro',p:'Combinem um lugar e um horário para quem se perder. No meio do bloco, o sinal some.',o:[['mapa',1,0,8,0,960]],fs:94},
+ {h:'A volta',p:'Decida como volta antes do primeiro copo. Bebeu ou usou, não dirija.',o:[['onibus',.98,0,6,-2,960]],fs:108},
+ {capa:'Manda no grupo',u:'Alguém passou mal? SAMU&nbsp;192, de&nbsp;graça, 24&nbsp;horas',o:[['dichc',1,0,0,-3]],fs:122}]},
+'4-vai-misturar':{m:'#1F4391',a:'#FFC93C',l:[
+ {capa:'Vai misturar?',u:'O que já se sabe sobre álcool com outras coisas',o:[['copo',.86,-165,0,-5],['energetico',.95,235,0,8]],fs:146},
+ {h:'Você bebe mais do que percebe',p:'A cafeína esconde a embriaguez. O corpo está bêbado, mas a cabeça acha que não.',av:'<b>Ajuda:</b> contar os copos e alternar com água.',al:'#0F6B45',mix:['Álcool','Cafeína','C'],nb:'Energético',im:'energetico',fs:76},
+ {h:'A ordem importa',p:'Beber antes da cannabis deixa o efeito bem mais forte. É assim que muita gente dá "branco".',av:'<b>Sinais:</b> náusea forte e tontura. Pare, sente num lugar fresco e beba água.',mix:['Álcool','Cannabis','C']},
+ {h:'Pesa no coração',p:'No fígado, os dois formam cocaetileno, mais tóxico para o coração que a cocaína sozinha.',av:'<b>Sinais:</b> dor no peito, coração disparado. Ligue 192.',mix:['Álcool','Cocaína / Crack','I'],nb:'Cocaína'},
+ {h:'O calor engana',p:'O álcool desidrata e disfarça o superaquecimento que o MDMA causa. Faça pausas em lugar fresco.',av:'<b>Sinais:</b> pele muito quente, confusão. Ligue 192.',mix:['Álcool','MDMA','C']},
+ {h:'A respiração pode parar',p:'Calmante e álcool freiam o corpo juntos. A combinação aparece em muitas mortes. Evite sempre.',av:'<b>Sinais:</b> não acorda, respira devagar. Ligue 192.',mix:['Álcool','Benzodiaz.','P'],nb:'Calmantes',fs:78},
+ {h:'Já misturou?',p:'Não fique só. Conte para alguém o que tomou e pare por aqui.',av:'<b>Ligue 192</b> se tiver desmaio, convulsão, dor no peito ou respiração lenta. Diga o que a pessoa usou.',o:[['fone192',1,0,20,5]]},
+ {capa:'Confira antes',u:'São 55 combinações no app, de graça',o:[['celcombo',1,0,0,4]],fs:134}]},
+'5-amigo-passou-mal':{m:'#A33420',a:'#FFC93C',l:[
+ {capa:'Seu amigo passou mal. E agora?',u:'Salve este post antes de sair',o:[['ambulancia',.6,190,-226,0,470],['delado',.8,-30,-22,-1,900]],fs:112},
+ {n:1,h:'Fique junto',p:'Leve para um lugar calmo e com vento. Fale o nome da pessoa e faça uma pergunta simples.',o:[['balao',.96,0,0,-3,800]]},
+ {n:2,h:'Veja se responde e se respira',p:'Chame alto e toque no ombro. Olhe se o peito sobe e desce.',o:[['coracao',.9,0,0,-4]],fs:80},
+ {n:3,h:'Não acorda? Ligue 192',p:'O SAMU é de graça e funciona 24 horas. Diga onde vocês estão e o que a pessoa usou. Se não respira, siga o que o atendente orientar.',o:[['fone192',1,0,0,5]],fs:80},
+ {n:4,h:'Respira, mas não acorda? De lado',p:'Vire a pessoa de lado, com a cabeça apoiada, para não engasgar se vomitar. Não saia de perto.',o:[['delado',.8,0,-60,-2,900]],fs:80},
+ {h:'O que não ajuda',li:['Café','Banho frio','Forçar o vômito','Deixar dormindo sozinho'],p:'Nada disso corta o efeito do álcool. Só o tempo corta.',o:[['copo',1,0,16,-6]],fs:88},
+ {h:'Ligue 192 na hora se tiver',li:['Desmaio ou convulsão','Respiração lenta ou que para','Dor no peito','Lábios ou unhas azulados','Pele muito quente e confusão'],o:[['ambulancia',.98,0,16,-1,760]],fs:78},
+ {capa:'Manda pra sua turma',u:'Mais cuidado sem sermão em dichava.app',o:[['dichn',1,0,0,-3]],fs:114}]},
+'6-parceria':{m:'#8E1F62',a:'#FFC93C',cf:1,l:[
+ {h:'Quem cuida do bloco com a gente',p:'Neste carnaval, dichavando e acaflor estão juntos no cuidado de quem vai para a rua.',html:'<div class="lg" style="margin-top:34px"><img src="sp/c/acaflor.png"></div>',o:[['turma',.95,0,8,-1,840]],fs:86,ro:'@dichavandoard'},
+ {h:'Quem cuida do bloco com a gente',p:'Neste carnaval, a gente se juntou para cuidar de quem vai para a rua.',html:'<div class="lg" style="margin-top:34px"><div class="vz">logo do<br>parceiro</div></div>',o:[['turma',.95,0,8,-1,840]],fs:86,ro:'@dichavandoard'}]},
+'7-cinzas':{m:'#33256F',a:'#FFC93C',l:[
+ {h:'Como você tá?',p:'Pode ser só cansaço. Pode ser aquele vazio que vem depois. Água, comida de verdade, sono e companhia ajudam o corpo a voltar.',av:'<b>Se pesar demais,</b> o CVV atende no 188, de graça, 24 horas.',al:'#4A33A6',o:[['lua',1,0,-6,0]],fs:100}]},
+'8-stories':{st:1,m:'#8E1F62',a:'#FFC93C',cf:1,l:[
+ {h:'Amanhã tem novidade',p:'O dichava vai mudar de cara. Volta aqui na terça.',o:[['dia12',1,0,0,-3]],m:'#4A33A6'},
+ {h:'O combinado antes de sair',li:['Quem volta com quem?','Onde a gente se encontra se alguém se perder?','Quem fica de olho em quem?'],o:[['turma',.95,0,10,0,860]],fs:90},
+ {h:'Sábado: água',p:'Um gole entre uma bebida e outra. Já bebeu água hoje?',o:[['agua',1,0,0,5]]},
+ {h:'Domingo: comida',p:'Pare vinte minutos e coma de verdade. O bloco espera.',o:[['lanche',.95,0,10,-3,760]]},
+ {h:'Segunda: a turma',p:'Tem alguém quieto demais? Chega perto e pergunta.',o:[['turma',.95,0,10,0,860]]},
+ {h:'Terça: descanso',p:'O corpo também precisa de folga. Dormir faz parte da festa.',o:[['lua',.95,0,0,0]]},
+ {h:'Como você tá?',p:'Me conta aqui embaixo. Se estiver pesado demais, o CVV atende no 188, de graça.',o:[['dichn',.9,0,0,-3]],m:'#33256F',cf:0}]}
+};
