@@ -4,7 +4,7 @@
    Banco: sql/rede-junto-setup.sql. Sem ele, ou sem internet, as telas funcionam como antes. */
 const JUNTO = (() => {
   const el = i => document.getElementById(i), demo = () => !_SB || !U || U.id === 'demo', pl = (n, a, b) => `${n} ${n === 1 ? a : b}`;
-  const rpc = async f => { const { data, error } = await _SB.rpc(f); if (error) throw error; return data; };
+  const rpc = async f => { if (!redePode(f)) throw new Error('termo'); const { data, error } = await _SB.rpc(f); if (error) throw error; return data; };
 
   /* ═══ Respirar junto ═══ */
   let relogio = 0, dif = 0, outros = 0, vez = 0, visita = 0;
@@ -50,7 +50,7 @@ const JUNTO = (() => {
   async function manda(b) {
     if (mandando) return; mandando = true; b.disabled = true; vib([8, 30, 14]);
     const cx = b.closest('.fc'), v = document.createElement('i'); v.className = 'voa'; const r = b.getBoundingClientRect(), q = cx.getBoundingClientRect(); v.style.left = r.left - q.left + r.width / 2 + 'px'; v.style.top = r.top - q.top + 'px'; cx.append(v);
-    let foi = true; try { if (demo()) { dem.precisam--; est = { ...dem }; } else { est = await rpc('forca_enviar'); foi = est.foi; } } catch (e) { mandando = false; b.disabled = false; v.remove(); toast('Não consegui mandar agora. Tente de novo em instantes.'); return; }
+    let foi = true; try { if (demo()) { dem.precisam--; est = { ...dem }; } else { est = await rpc('forca_enviar'); foi = est.foi; } } catch (e) { mandando = false; b.disabled = false; v.remove(); if (e.message !== 'termo') toast('Não consegui mandar agora. Tente de novo em instantes.'); return; }
     setTimeout(() => { cx.querySelector('b').textContent = foi ? 'Sua luz chegou em alguém' : 'Já tem luz pra todo mundo'; cx.querySelector('p').textContent = foi ? 'Essa pessoa vai ver que não está só.' : 'Obrigado por aparecer.'; b.remove(); }, 900);
     setTimeout(() => { mandando = false; pinta(); }, 4600);
   }
@@ -61,12 +61,12 @@ const JUNTO = (() => {
   async function pedir(b) {
     b.disabled = true;
     try { if (demo()) { dem.meu = { luzes: 0 }; est = { ...dem }; [3500, 6500, 10500].forEach(t => setTimeout(() => { if (dem.meu) { dem.meu.luzes++; ve(); } }, t)); } else est = await rpc('forca_pedir'); ls('dr_fcn_' + uid(), 0); vistas = 0; closeMod('mforca'); goPg('p-home'); pinta(); setTimeout(() => { const c = el('h-forca'); c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 350); }
-    catch (e) { toast('Não consegui agora. Tente de novo em instantes.'); }
+    catch (e) { if (e.message !== 'termo') toast('Não consegui agora. Tente de novo em instantes.'); }
     b.disabled = false;
   }
   async function parar() { try { if (demo()) dem.meu = null; else await rpc('forca_parar'); vistas = -1; est = null; pinta(); toast('Que bom. Luz apagada.'); ve(); } catch (e) { toast('Não consegui agora. Tente de novo em instantes.'); } }
 
-  let vou = 0; const _fiss = salvFiss; salvFiss = function () { const n = gFs().length; _fiss(); if (gFs().length > n && !(est && est.meu) && (ls('dr_fcn_' + uid()) || 0) < 2) { vou = Date.now(); espera(0); } };
+  let vou = 0; const _fiss = salvFiss; salvFiss = function () { const n = gFs().length; _fiss(); if (gFs().length > n && termoOk() && !(est && est.meu) && (ls('dr_fcn_' + uid()) || 0) < 2) { vou = Date.now(); espera(0); } };
   /* espera o aviso de registro sair e a comemoração fechar; se a pessoa já foi fazer outra coisa, deixa pra lá */
   const espera = n => setTimeout(() => { if (n > 14 || !naHome()) return; document.querySelector('.ov.on,#celebra.on,#fdesbloq.on') ? espera(n + 1) : openMod('mforca'); }, n ? 900 : 3200);
   const _ind = nudgeIndica; nudgeIndica = function (...a) { if (Date.now() - vou < 8000) return; return _ind(...a);   /* um convite por vez */ };

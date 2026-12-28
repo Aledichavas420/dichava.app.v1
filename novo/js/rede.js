@@ -20,14 +20,14 @@ SUBFEATS.splice(SUBFEATS.findIndex(s => s.id === 'jogos'), 1);
 
 const REDE = (() => {
   const el = i => document.getElementById(i), demo = () => !_SB || !U || U.id === 'demo', num = n => Number(n || 0).toLocaleString('pt-BR');
-  const rpc = async (f, a) => { const { data, error } = await _SB.rpc(f, a); if (error) throw error; return data; };
-  const aberto = id => _showAll || demo() || subElegivel(SUBFEATS.find(s => s.id === id)), erro = () => toast('Não consegui agora. Tente de novo em instantes.');
+  const rpc = async (f, a) => { if (!redePode(f)) throw new Error('termo'); const { data, error } = await _SB.rpc(f, a); if (error) throw error; return data; };
+  const aberto = id => _showAll || demo() || subElegivel(SUBFEATS.find(s => s.id === id)), erro = e => e && e.message === 'termo' || toast('Não consegui agora. Tente de novo em instantes.');
   const ex = t => demo() ? `<p class="rd-ex">${t || 'Números de exemplo da demonstração.'}</p>` : '';
 
   /* ═══ Floresta ═══ cada tipo de cuidado conta uma vez por dia; os cinco juntos são o máximo do dia */
   const TIPO = { registro: 'registro', resistencia: 'resistencia', reflexao: 'reflexao', humor: 'humor', pausa: 'pausa', tbreak: 'pausa', dia: 'pausa' };
   const cuid = () => { const f = ls('dr_fl_' + uid()); return f && f.d === hoje() ? f : { d: hoje(), m: [] }; };
-  const planta = m => { m = TIPO[m]; const f = cuid(); if (!m || f.m.includes(m)) return; f.m.push(m); ls('dr_fl_' + uid(), f); cartao(); if (f.m.length === 1 && aberto('rede')) setTimeout(() => toast('Sua árvore cresceu na Floresta da rede.'), 3600); if (!demo()) rpc('rede_plantar').catch(() => { const g = cuid(); g.m = g.m.filter(x => x !== m); ls('dr_fl_' + uid(), g); }); };
+  const planta = m => { m = TIPO[m]; if (!demo() && !termoOk()) return; const f = cuid(); if (!m || f.m.includes(m)) return; f.m.push(m); ls('dr_fl_' + uid(), f); cartao(); if (f.m.length === 1 && aberto('rede')) setTimeout(() => toast('Sua árvore cresceu na Floresta da rede.'), 3600); if (!demo()) rpc('rede_plantar').catch(() => { const g = cuid(); g.m = g.m.filter(x => x !== m); ls('dr_fl_' + uid(), g); }); };
   const _xp = addXP; addXP = function (n, m) { _xp(n, m); if (n) planta(m); };
   const _voto = termoVote; termoVote = async function (b, o) { planta('humor'); const r = await _voto(b, o); linhaAjudou(); return r; };
   const _resp = iniciarResp; iniciarResp = function () { _resp(); planta('pausa'); };
@@ -70,7 +70,7 @@ const REDE = (() => {
     el('rd-fazer').innerHTML = L.filter(l => l[4]).map(l => `<button class="lin" onclick="${l[3]}"><span class="lin-ic">${ic(IC[l[0]] ? l[0] : 'heart')}</span><span class="lin-tx"><b>${l[1]}</b><small>${l[2]}</small></span>${ic('caret-right-b')}</button>`).join('');
   }
   const escolhe = () => { const m = est && est.meu; el('uf-l').innerHTML = Object.entries(BRASIL).sort((a, b) => a[1][0].localeCompare(b[1][0], 'pt')).map(([u, b]) => `<button${u === m ? ' aria-pressed="true"' : ''} onclick="REDE.estado('${u}')">${esc(b[0])}</button>`).join(''); openMod('muf'); };
-  async function estado(u) { try { if (demo()) { ls('dr_uf_demo', u); est = exEstado(); } else est = await rpc('rede_estado', { p_uf: u }); closeMod('muf'); mapa(est); vib(8); if (u && !demo() && !est.luzes[u]) toast('Escolhido. A luz acende com o seu próximo cuidado do dia.'); } catch (e) { erro(); } }
+  async function estado(u) { try { if (demo()) { ls('dr_uf_demo', u); est = exEstado(); } else est = await rpc('rede_estado', { p_uf: u }); closeMod('muf'); mapa(est); vib(8); if (u && !demo() && !est.luzes[u]) toast('Escolhido. A luz acende com o seu próximo cuidado do dia.'); } catch (e) { erro(e); } }
 
   /* ═══ O que ajudou ═══ a ordem das respostas é o que fica no banco: só acrescente no fim */
   const OPS = ['Caminhar', 'Banho', 'Respirar fundo', 'Ouvir música', 'Falar com alguém', 'Dormir', 'Comer alguma coisa', 'Beber água', 'Escrever', 'Ocupar as mãos', 'Ficar perto da natureza', 'Esperar passar'];
@@ -87,7 +87,7 @@ const REDE = (() => {
   function barras(r) { el('aj-s').textContent = r.lista.length ? `${demo() ? 'Exemplo: ' : ''}respostas de ${num(r.pessoas)} pessoas nos últimos 30 dias` : 'Ainda tem pouca resposta aqui. A sua já ajuda a próxima pessoa.'; const m = r.lista[0] ? r.lista[0].pc : 1; el('aj-l').innerHTML = r.lista.map(l => `<li><span style="--w:${Math.max(8, l.pc / m * 100)}%">${OPS[l.o]}</span><b>${l.pc}%</b></li>`).join(''); if (r.minhas) sel = r.minhas.slice(); chips(); }
   const chips = () => { el('aj-c').innerHTML = OPS.map((o, i) => `<button aria-pressed="${sel.includes(i)}" onclick="REDE.marca(${i})">${o}</button>`).join(''); el('aj-b').disabled = !sel.length; };
   const marca = i => { if (sel.includes(i)) sel = sel.filter(x => x !== i); else { if (sel.length === 3) sel.shift(); sel.push(i); } vib(4); chips(); };
-  async function conta(b) { b.disabled = true; try { if (demo()) ls('dr_aj_demo', { h: hum, o: sel }); else barras(await rpc('ajudou_marcar', { p_humor: hum, p_opcoes: sel })); toast('Guardado. Vai ajudar mais gente.'); closeMod('majudou'); } catch (e) { erro(); } b.disabled = false; }
+  async function conta(b) { b.disabled = true; try { if (demo()) ls('dr_aj_demo', { h: hum, o: sel }); else barras(await rpc('ajudou_marcar', { p_humor: hum, p_opcoes: sel })); toast('Guardado. Vai ajudar mais gente.'); closeMod('majudou'); } catch (e) { erro(e); } b.disabled = false; }
 
   /* ═══ Dupla de pausa ═══ */
   const SIN = ['Tô firme', 'Hoje tá difícil', 'Força', 'Dormi bem', 'Quase cedi, mas fiquei', 'Valeu por estar aí'];
@@ -106,8 +106,8 @@ const REDE = (() => {
   async function verDupla() { if (document.hidden || !el('tb-dupla')) return; try { pin(demo() ? dex : await rpc('dupla_ver')); } catch (e) { const c = el('tb-dupla'); if (c && !dp) c.remove(); } }
   const responde = (s, t) => setTimeout(() => { if (dex.estado === 'dupla') { dex.sinais.push({ s, em: new Date().toISOString() }); dex.sinais = dex.sinais.slice(-6); if (el('tb-dupla')) { pin(dex); vib(10); } } }, t);
   async function entrar(b) { b.disabled = true; const tb = gTb(), r = rosto(); if (!tb) return; try { if (demo()) { dex = { estado: 'fila' }; setTimeout(() => { if (dex.estado === 'fila') { dex = { estado: 'dupla', par: { f: 7, j: 21, n: 38, dia: tbDiaAtual(tb), trilha: tb.trilha, quieto: 0 }, sinais: [{ s: 0, em: new Date().toISOString() }] }; pin(dex); vib([12, 40, 12]); } }, 3500); pin(dex); } else pin(await rpc('dupla_entrar', { p_inicio: tb.inicio, p_trilha: tb.trilha, p_f: r.f, p_j: r.j, p_n: r.n })); } catch (e) { b.disabled = false; erro(); } }
-  async function sinal(i) { vib(8); try { if (demo()) { dex.sinais.push({ s: i, eu: true, em: new Date().toISOString() }); dex.sinais = dex.sinais.slice(-6); pin(dex); responde(i === 1 ? 2 : i === 2 ? 5 : 0, 2600); } else pin(await rpc('dupla_sinal', { p_sinal: i })); } catch (e) { erro(); } }
-  async function sair(b) { if (b !== 1 && b.dataset.v !== '1') { b.dataset.v = '1'; b.textContent = 'Sair mesmo?'; setTimeout(() => { if (b.isConnected) { b.dataset.v = ''; b.textContent = 'Sair da dupla'; } }, 4000); return; } try { if (demo()) dex = { estado: 'fora' }; else await rpc('dupla_sair'); pin({ estado: 'fora' }); } catch (e) { erro(); } }
+  async function sinal(i) { vib(8); try { if (demo()) { dex.sinais.push({ s: i, eu: true, em: new Date().toISOString() }); dex.sinais = dex.sinais.slice(-6); pin(dex); responde(i === 1 ? 2 : i === 2 ? 5 : 0, 2600); } else pin(await rpc('dupla_sinal', { p_sinal: i })); } catch (e) { erro(e); } }
+  async function sair(b) { if (b !== 1 && b.dataset.v !== '1') { b.dataset.v = '1'; b.textContent = 'Sair mesmo?'; setTimeout(() => { if (b.isConnected) { b.dataset.v = ''; b.textContent = 'Sair da dupla'; } }, 4000); return; } try { if (demo()) dex = { estado: 'fora' }; else await rpc('dupla_sair'); pin({ estado: 'fora' }); } catch (e) { erro(e); } }
   const _rtb = renderTbreak; renderTbreak = function () { _rtb(); const c = el('tb-coletivo'), tb = gTb(); clearInterval(tdp); if (!c || !tb) return; dp = null; c.insertAdjacentHTML('afterend', '<section class="dupla" id="tb-dupla"></section>'); verDupla(); tdp = setInterval(() => { if (el('vtbreak').classList.contains('on') && !demo()) verDupla(); }, 30000); };
   const _treset = tbReset; tbReset = function () { const t = gTb(); _treset(); if (t && !gTb()) { dex = { estado: 'fora' }; if (!demo()) rpc('dupla_sair').catch(() => { }); } };
 

@@ -911,3 +911,7 @@ input[type=checkbox]{accent-color:var(--v);width:22px;height:22px;flex:none}
 .dp-pr{display:flex;gap:26px;margin:4px 0 14px 8px}.dp-pr i{width:17px;height:17px;border-radius:50%;background:#FFE08A;box-shadow:0 0 0 9px rgba(255,224,138,.22);animation:proc 2.4s ease-in-out infinite}.dp-pr i+i{animation-direction:reverse;animation-delay:.3s}@keyframes proc{50%{transform:translateX(18px)}}
 @media(prefers-reduced-motion:reduce){.dp-pr i{animation:none!important}.rd-voce{transition:none}}
 #rd-meta h3{font:700 18px/1.2 var(--t);margin:22px 0 0}.rd-faz{margin-top:10px}
+
+/* aviso de mudança na política */
+.tv-l{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:10px}.tv-l li{position:relative;padding-left:22px;font-size:calc(15px*var(--fz,1));line-height:1.5;color:var(--tx)}.tv-l li::before{content:'';position:absolute;left:4px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--ve)}
+.tv-p{display:block;margin:0 0 14px;padding:8px 0;min-height:44px;background:none;border:0;color:var(--ve);font:700 calc(15px*var(--fz,1))/1.4 inherit;font-family:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.tv-n{margin:12px 0 0;font-size:calc(14px*var(--fz,1));line-height:1.5;color:var(--txs)}

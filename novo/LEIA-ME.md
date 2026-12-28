@@ -138,6 +138,14 @@ A Política de Privacidade do app (`js/motor.js`, item 4 "Recursos coletivos" e 
 
 Antes de lançar: rodar `sql/conta-apagar-setup.sql` por último, depois dos outros três. Sem ele, os dois botões avisam que não conseguiram.
 
+## Política nova e aceite (`js/motor.js`, `TERMO_V`)
+
+- Quem já usava o app vê uma vez o aviso "Nossa política de privacidade mudou" (`mtermov`). Conta nova já aceita o texto atual no cadastro e não vê.
+- "Agora não" mantém o app funcionando com os recursos coletivos desligados: `redePode()` barra os envios automáticos e, quando a pessoa toca em um deles, mostra o aviso.
+- Em Configurações, Termo de consentimento, dá para sair (apaga o que estava guardado) ou voltar.
+- O aceite fica em `dr_termov_*` e a recusa em `dr_termox_*`, junto do backup da conta.
+- Mudou algo importante na política? Troque `TERMO_V` e a lista do aviso. Recurso novo que grave algo por pessoa entra em `REDE_AUTO` ou `REDE_TOQUE`.
+
 ## Página do anúncio (`comece/`)
 Entrada para quem clica no anúncio do vídeo "Sem sermão". Uma página só, sem menu: a pergunta "Como você tá?" (a cena se aquece ao responder, nada é salvo), três recursos, uma respiração de dez segundos, quem criou, dúvidas e o botão de criar conta.
 - O botão leva a `https://dichava.app/` e repassa o que vier no link do anúncio (`?utm_source=...`, `?ref=...`).

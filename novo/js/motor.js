@@ -876,6 +876,43 @@ async function posLogin(){
 async function logout(){if(!confirm('Sair?'))return;if(_SB)await _SB.auth.signOut().catch(()=>{});U=null;ls('dr_session',null);showV('va');toast('Até logo! 💚')}
 
 /* ══ CONSENTIMENTO ══ */
+/* versão da política. Mudou algo importante no texto? Troque aqui: quem já usa vê o aviso uma vez */
+const TERMO_V='2027-01';
+const termoOk=()=>!!U&&(U.id==='demo'||ls('dr_termov_'+U.id)===TERMO_V);
+function marcaTermo(){ls('dr_termo_'+U.id,new Date().toISOString());ls('dr_termov_'+U.id,TERMO_V);syncToCloud();}
+/* o que grava algo da pessoa nos recursos coletivos só roda com a política atual aceita. O ranking tem a própria autorização.
+   Automático: não envia e não incomoda. Toque da pessoa: mostra o aviso. */
+const REDE_AUTO=['rede_plantar','respirar_ping','termometro_votar','tbreak_ping'],REDE_TOQUE=['rede_estado','ajudou_marcar','dupla_entrar','forca_pedir','forca_enviar','passa_enviar'];
+let _redeQuis=false;
+function redePode(f){
+  if(termoOk()||(!REDE_AUTO.includes(f)&&!REDE_TOQUE.includes(f)))return true;
+  if(REDE_TOQUE.includes(f)){_redeQuis=true;document.querySelectorAll('.ov.on').forEach(o=>closeMod(o.id));openMod('mtermov');}
+  return false;
+}
+/* aviso para quem já usava o app. Devolve true se abriu */
+function avisaTermo(){
+  if(!U||U.id==='demo'||U.tipo==='pro'||termoOk()||ls('dr_termox_'+U.id)===TERMO_V)return false;
+  _redeQuis=false;openMod('mtermov');return true;
+}
+function termoNovo(sim){
+  if(sim){marcaTermo();if(_redeQuis)toast('Pronto. Pode tocar de novo.');else toast('Combinado. Bom te ver por aqui.');}
+  else{ls('dr_termox_'+U.id,TERMO_V);syncToCloud();toast('Tudo bem. Os recursos coletivos ficam desligados.');}
+  closeMod('mtermov');const quis=_redeQuis;_redeQuis=false;
+  if(!quis)setTimeout(primeiroAcesso,500);
+}
+function primeiroAcesso(){try{if(!ls('dr_tut_'+uid()))abrirTutorial();else pedirPushPrimeiroAcesso();}catch(e){}}
+/* sair (ou voltar) pelo Termo de consentimento, em Configurações */
+async function redeSair(b){
+  if(!termoOk()){closeMod('mtermol');_redeQuis=true;openMod('mtermov');return;}
+  if(b.dataset.v!=='1'){b.dataset.v='1';b.textContent='Toque de novo para sair';setTimeout(()=>{b.dataset.v='';pintaRedeSair();},4000);return;}
+  b.disabled=true;
+  try{const {error}=await _SB.rpc('rede_apagar_meus_dados');if(error)throw error;
+    localStorage.removeItem('dr_termov_'+U.id);ls('dr_termox_'+U.id,TERMO_V);localStorage.removeItem('dr_fl_'+U.id);localStorage.removeItem('dr_rkp_'+U.id);ls('dr_rk_'+U.id,{aceita:false});syncToCloud();
+    closeMod('mtermol');toast('Você saiu dos recursos coletivos, e o que estava guardado foi apagado.');
+  }catch(e){toast('Não consegui agora. Tente de novo em instantes.');}
+  b.disabled=false;b.dataset.v='';
+}
+function pintaRedeSair(){const b=document.getElementById('rede-sair');if(!b)return;b.style.display=U&&U.id!=='demo'&&ls('dr_termo_'+U.id)?'':'none';if(b.dataset.v!=='1')b.textContent=termoOk()?'Sair dos recursos coletivos':'Participar dos recursos coletivos';}
 function idadeAnos(dob){
   if(!dob)return null;
   const d=new Date(dob+'T00:00:00'),h=new Date();
@@ -914,7 +951,7 @@ async function aceitarTermo(){
     if(!document.getElementById('chk-t').checked){shk(document.querySelector('[for="chk-t"]'));toast('⚠️ Marque a caixa de consentimento.');return;}
     ls('dr_dob_'+U.id,dob);
   }
-  ls('dr_termo_'+U.id,new Date().toISOString());
+  marcaTermo();
   closeMod('mtermo');
   if(isPro){await rotearPro();return;}
   const o=gO();if(!o)startOb();else entrar();
@@ -922,7 +959,7 @@ async function aceitarTermo(){
 function mostrarTermo(){
   const dt=ls('dr_termo_'+U.id);
   if(dt){const d=new Date(dt);document.getElementById('termo-dt').textContent=d.toLocaleDateString('pt-BR')+' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});}
-  openMod('mtermol');
+  pintaRedeSair();openMod('mtermol');
 }
 
 /* ══ ONBOARDING ══ */
@@ -969,7 +1006,7 @@ function renderOb(){
       <div class="fld"><div class="lbl">E-mail</div><input class="inp" id="ob-email" type="email" placeholder="seu@email.com" autocomplete="email" inputmode="email"><div class="em" id="ob-email-e">E-mail inválido.</div></div>
       <div class="fld"><div class="lbl">Senha</div><input class="inp" id="ob-pw" type="password" placeholder="Crie uma senha forte" autocomplete="new-password"><div class="pwhint">🔒 Use <b>8+ caracteres</b> com maiúscula, minúscula, número e símbolo.</div><div class="em" id="ob-pw-e">Senha muito fraca.</div></div>
       <label class="ob-check"><input type="checkbox" id="ob-18"><span>Confirmo que tenho <strong>18 anos ou mais</strong>.</span></label>
-      <label class="ob-check"><input type="checkbox" id="ob-termo"><span>Li e aceito os <a onclick="event.preventDefault();abrirRegras()" style="color:var(--ve);font-weight:700">termos e as regras da comunidade</a>.</span></label>
+      <label class="ob-check"><input type="checkbox" id="ob-termo"><span>Li e aceito os <a onclick="event.preventDefault();abrirRegras()" style="color:var(--ve);font-weight:700">termos e as regras da comunidade</a> e a <a onclick="event.preventDefault();verDoc('privacidade')" style="color:var(--ve);font-weight:700">política de privacidade</a>.</span></label>
       <div class="em" id="ob-conta-e" style="margin-top:4px"></div>`;
     return;
   }
@@ -1114,7 +1151,7 @@ function aplicarOnboardMeta(ob){
     if(ob.metas&&ob.metas.length)sM(ob.metas.map((t,i)=>({id:'m'+i+Date.now(),titulo:t,ok:false,criada:hoje()})));
     if(ob.perfil)sPerfil(ob.perfil);
     {const f=gFin();if(ob.fin&&ob.fin.ativo){const mensal=parseBRL(ob.fin.mensal),red=+ob.fin.reduzir||0;if(mensal>0){const alvo=mensal*(1-red/100);f.base=(alvo/4.345).toFixed(2);f.baseMensal=alvo.toFixed(2);f.mensalAtual=mensal.toFixed(2);f.reduzir=red;}}sFin(f);}
-    ls('dr_termo_'+U.id,new Date().toISOString());
+    marcaTermo();
     return true;
   }catch(e){return false;}
 }
@@ -1134,7 +1171,7 @@ async function finalizarOnboarding(){
   btn.disabled=false;btn.textContent='Criar conta e entrar';
   if(!r.ok){err.textContent=r.err;err.classList.add('on');return;}
   if(r.needsConfirm){mostrarConfirmeEmail(r.email);return;}
-  ls('dr_termo_'+U.id,new Date().toISOString());
+  marcaTermo();
   salvarOnboard();
   document.getElementById('vo').classList.remove('on');
   entrar();
@@ -1145,7 +1182,7 @@ function mostrarConfirmeEmail(email){
   try{mostrarLogin();document.getElementById('li-e').value=email||'';}catch(e){}
   toast('📧 Enviamos um link de confirmação para '+(email||'seu e-mail')+'. Toque no link (confira o spam) e você já entra com tudo salvo. 💚');
 }
-function abrirRegras(){const dt=document.getElementById('termo-dt');if(dt)dt.textContent='—';openMod('mtermol');}
+function abrirRegras(){const dt=document.getElementById('termo-dt');if(dt)dt.textContent='—';pintaRedeSair();openMod('mtermol');}
 
 /* ══ ENTRAR ══ */
 function entrar(){
@@ -1162,7 +1199,7 @@ function entrar(){
   agNotif();
   try{renderPremUI();aplicarGateSons();}catch(e){}
   try{carregarPlano();}catch(e){}
-  setTimeout(()=>{try{if(!ls('dr_tut_'+uid()))abrirTutorial();else pedirPushPrimeiroAcesso();}catch(e){}},1200);
+  setTimeout(()=>{if(!avisaTermo())primeiroAcesso();},1200);
 }
 
 /* ══ CHECK-IN ══ */
@@ -1194,7 +1231,7 @@ async function termoVote(btn,op){
   sCK({data:hoje(),emoji:o.e,label:o.op});
   try{var _ont=(function(){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-1);return isoLocal(d);})();if(gR().some(function(r){return r.data===_ont;})){var _d1=gD1();if(_d1.ref!==_ont)sD1({ref:_ont,data:hoje(),emoji:o.e,label:o.op});}}catch(e){}
   try{renderDiaHoje();}catch(e){}
-  if(_SB&&U&&U.id!=='demo'){
+  if(_SB&&U&&U.id!=='demo'&&redePode('termometro_votar')){
     try{const{data}=await _SB.rpc('termometro_votar',{p_opcao:o.op});if(data)termoRenderAgg(data);}catch(e){}
   }
   setTimeout(()=>{try{renderCkStrip();}catch(e){}try{toast('✓ Humor registrado 💚');}catch(e){}},500);
@@ -1687,7 +1724,7 @@ function passaOferecer(){
   setTimeout(function(){try{passaRenderChips();openMod('mpassa');}catch(e){}},900);
 }
 async function passaEnviar(i){
-  if(_SB&&U&&U.id!=='demo'){try{await _SB.rpc('passa_enviar',{p_frase:i});}catch(e){}}
+  if(_SB&&U&&U.id!=='demo'){if(!redePode('passa_enviar'))return;try{await _SB.rpc('passa_enviar',{p_frase:i});}catch(e){}}
   try{closeMod('mpassa');}catch(e){}
   try{toast('Enviado. Vai chegar em algu\u00e9m \ud83d\udc9a');}catch(e){}
 }
@@ -5556,7 +5593,7 @@ window.addEventListener('load',function(){
 const DOCS={
   termos:{t:'Termos de Uso',h:`<h2>Termos de Uso</h2><div class="doc-upd">dichava.app · atualizado em jul/2026</div><p>Bem-vindo(a) ao <b>dichava.app</b>. Ao usar o aplicativo, você concorda com estes Termos. Leia com atenção.</p><h3>1. O que é o dichava.app</h3><p>É uma ferramenta de <b>autoconhecimento e redução de danos</b>: registro de uso, reflexões, modo de crise, respiração, informação e ferramentas de cuidado. <b>Não é um serviço médico</b> e não realiza diagnóstico ou tratamento.</p><h3>2. Quem pode usar</h3><p>Destinado a pessoas com <b>18 anos ou mais</b>. Ao usar, você declara ter a idade mínima e capacidade civil.</p><h3>3. Sua conta</h3><p>Você é responsável por manter a confidencialidade da sua senha e pelas atividades na sua conta. Avise-nos em caso de uso não autorizado.</p><h3>4. Uso adequado</h3><p>Você concorda em usar o app de forma pessoal e lícita, sem tentar burlar mecanismos de segurança, sobrecarregar o serviço ou usar os conteúdos para fins ilegais.</p><h3>5. Conteúdo informativo</h3><p>Os artigos e materiais têm caráter <b>educativo</b>, baseados em evidências e em política de saúde pública. Não constituem prescrição nem recomendação individual — decisões sobre sua saúde devem contar com profissionais.</p><h3>6. Premium e pagamentos</h3><p>Algumas funções são oferecidas em um plano <b>premium</b> pago. O núcleo de redução de danos permanece <b>gratuito</b>. Preços e forma de pagamento são exibidos antes da confirmação. <b>Não há cobrança recorrente automática</b> e você tem <b>direito de arrependimento de 7 dias</b> (art. 49 do CDC). As regras completas estão nos <b>Termos da Assinatura Premium</b>.</p><h3>7. Propriedade intelectual</h3><p>Nome, marca, conteúdo e código do dichava.app são protegidos. É vedada a reprodução sem autorização — exceto seus próprios dados, que são seus.</p><h3>8. Isenção de responsabilidade</h3><p>O app é oferecido "no estado em que se encontra". Não garantimos disponibilidade contínua ou ausência de erros. <b>Em emergências, procure ajuda imediata</b> (SAMU 192 · CVV 188).</p><h3>9. Limitação</h3><p>Na máxima extensão permitida por lei, não nos responsabilizamos por danos indiretos decorrentes do uso ou da impossibilidade de uso do app.</p><h3>10. Alterações</h3><p>Podemos atualizar estes Termos. Mudanças relevantes serão comunicadas no app; o uso contínuo após a atualização significa concordância.</p><h3>11. Lei aplicável</h3><p>Estes Termos são regidos pelas leis do <b>Brasil</b>.</p><h3>12. Contato</h3><p>Dúvidas: <b>contato@dichava.app</b>.</p>`},
   assinatura:{t:'Termos da Assinatura Premium',h:`<h2>Termos da Assinatura Premium</h2><div class="doc-upd">dichava.app · atualizado em jul/2026 · em conformidade com o Código de Defesa do Consumidor (Lei nº 8.078/1990)</div><p>Estes termos valem para quem contrata o <b>dichava premium</b>. O núcleo de redução de danos do app <b>é e continua gratuito</b>.</p><h3>1. O que você contrata</h3><p>O Premium libera recursos adicionais (insights avançados, finanças detalhadas, relatórios em PDF, pausa de tolerância guiada, backup na nuvem, entre outros). A lista vigente é a exibida na <b>tela de planos</b> no momento da compra.</p><h3>2. Planos e preços</h3><p>Os valores de cada plano (mensal, anual e vitalício) são exibidos <b>antes da confirmação</b>, em reais (BRL). O pagamento é feito de forma <b>direta</b> (ex.: Pix ou cartão), sem loja de aplicativos intermediária.</p><h3>3. Renovação</h3><p><b>Não há cobrança recorrente automática.</b> Cada plano é um pagamento avulso pelo período contratado. Ao fim do período, o acesso premium se encerra até que você opte por renovar — <b>nenhuma cobrança é feita sem uma nova ação sua</b>. O plano <b>vitalício</b> é pagamento único.</p><h3>4. Cancelamento</h3><p>Você pode deixar de renovar quando quiser, <b>sem multa e sem fidelidade</b>. O acesso permanece ativo até o fim do período já pago. Como não há cobrança recorrente, não é preciso "cancelar" para evitar cobranças futuras.</p><h3>5. Direito de arrependimento (7 dias)</h3><p>Por ser uma compra fora do estabelecimento físico, você tem <b>7 (sete) dias corridos</b>, contados do pagamento, para desistir e receber a <b>devolução integral</b> do valor pago, nos termos do <b>art. 49 do Código de Defesa do Consumidor</b>. Basta solicitar por e-mail (item 8), informando o e-mail da sua conta.</p><h3>6. Reembolso</h3><p>Dentro dos 7 dias de arrependimento, o reembolso é <b>integral</b>. Após esse prazo, não há reembolso proporcional do período já contratado, salvo em caso de <b>falha do serviço</b> atribuível ao dichava (ex.: indisponibilidade prolongada por nossa causa). O reembolso é feito pelo mesmo meio de pagamento sempre que possível, em prazo razoável.</p><h3>7. Mudanças de preço</h3><p>Eventuais mudanças de preço <b>não afetam</b> períodos já pagos e valem apenas para novas contratações. Você sempre vê o valor antes de confirmar.</p><h3>8. Como cancelar ou pedir reembolso</h3><p>Envie um e-mail para <b>contato@dichava.app</b> com o e-mail da sua conta e o que deseja (arrependimento, reembolso ou dúvida). Respondemos o quanto antes.</p><h3>9. Suporte e disponibilidade</h3><p>Fazemos o possível para manter o serviço no ar, mas ele é oferecido "no estado em que se encontra". Falhas pontuais podem ocorrer e serão tratadas com boa-fé.</p><h3>10. Lei aplicável e foro</h3><p>Aplica-se a legislação brasileira, em especial o Código de Defesa do Consumidor. Fica eleito o <b>foro do domicílio do consumidor</b> para eventuais controvérsias.</p><h3>11. Aceite</h3><p>Ao marcar "Li e aceito os Termos da Assinatura Premium" e confirmar a compra, você declara que leu e concorda com estes termos.</p><h3>12. Pagamento</h3><p>O pagamento é processado com segurança por meio de um provedor de pagamentos (PagBank). O acesso premium é liberado após a confirmação do pagamento.</p><h3>13. Contato</h3><p><b>contato@dichava.app</b></p>`},
-  privacidade:{t:'Política de Privacidade',h:`<h2>Política de Privacidade</h2><div class="doc-upd">Em conformidade com a LGPD (Lei nº 13.709/2018) · jan/2027</div><p>Sua privacidade é levada a sério, ainda mais por tratarmos de um tema sensível. Esta política explica o que fazemos com seus dados.</p><h3>1. Quem trata seus dados</h3><p>O dichava.app, projeto de redução de danos criado por Alexandre Monteiro (@dichavandoard). Contato do encarregado: <b>contato@dichava.app</b>.</p><h3>2. Quais dados tratamos</h3><p>Apenas os que <b>você mesmo(a) insere</b>: registros de uso, humor, reflexões, metas, valores e gastos, cartas e configurações; e dados de conta (<b>e-mail e senha</b>). Não acessamos a <b>localização do seu aparelho</b>, e não coletamos seus contatos nem dados para publicidade. Se quiser participar do Mapa de luzes, você mesmo(a) escolhe seu estado. Se você conversar com o Dichavaldo (nosso assistente de IA, o mascote de apoio do app), tratamos também as mensagens que você escolhe enviar a ele.</p><h3>3. Para que usamos</h3><p>Somente para o app funcionar: exibir seu histórico e insights, sincronizar entre aparelhos (backup) e enviar as notificações de cuidado que você ativar.</p><h3>4. Recursos coletivos</h3><p>O app tem recursos em que uma pessoa apoia a outra. Neles, ninguém digita texto, e as outras pessoas <b>nunca veem seu nome, seu e-mail nem seus registros</b>. No nosso banco de dados, essas informações ficam ligadas à sua conta, para o recurso funcionar.</p><p><b>Respirar junto.</b> Ao fazer a respiração, guardamos que você está respirando agora e em que dia participou. As outras pessoas veem só a quantidade.</p><p><b>Mandar força.</b> Só se você pedir. Guardamos o horário do pedido e quem mandou força para quem. Não guardamos o motivo nem a substância. O pedido deixa de aparecer em 24 horas.</p><p><b>Floresta.</b> Quando você se cuida no app, guardamos quantos cuidados fez no dia, até cinco, sem dizer quais.</p><p><b>O que ajudou.</b> Só se você responder. Guardamos o humor e as opções marcadas. A rede vê porcentagens, a partir de cinco pessoas.</p><p><b>Mapa de luzes.</b> Só se você escolher seu estado. O mapa mostra apenas a intensidade da luz.</p><p><b>Dupla de pausa.</b> Só se você entrar. A outra pessoa vê um apelido sorteado, o dia e a duração da sua pausa e os sinais prontos que você enviar.</p><p><b>Ranking dos jogos.</b> Só se você autorizar. Aparecem um apelido sorteado e sua pontuação. Ao sair, tudo é apagado.</p><h3>5. Base legal</h3><p>Tratamos seus dados com base no <b>seu consentimento</b>, inclusive os dados sensíveis de saúde (art. 7º, I, e art. 11, I, da LGPD). Você pode <b>retirar o consentimento a qualquer momento</b>.</p><h3>6. Onde ficam os dados</h3><p>A maior parte fica <b>no seu aparelho</b> (armazenamento local). O que é sincronizado vai para o <b>Supabase</b>, provedor de banco de dados e autenticação, com acesso restrito por regras de segurança (RLS) ao próprio dono dos dados.</p><h3>7. Compartilhamento</h3><p>Seus dados <b>não são vendidos</b> nem compartilhados com terceiros para fins comerciais. Usamos apenas operadores necessários ao funcionamento (ex.: Supabase), que tratam os dados por nossa conta. Quando você conversa com o Dichavaldo (nosso assistente de IA de apoio), as mensagens que você envia são processadas pela Anthropic (provedora do modelo de inteligência artificial), como operadora, apenas para gerar a resposta naquele momento. O conteúdo das conversas não é armazenado por nós: guardamos apenas uma contagem anônima por aparelho, para evitar abuso e controlar custos. O Dichavaldo é um apoio automático, não é profissional de saúde e não substitui atendimento.</p><h3>8. Segurança</h3><p>Adotamos autenticação, regras de acesso por usuário, além de <b>PIN de bloqueio</b> e <b>Modo discreto</b> no app. Nenhum sistema é 100% infalível, mantenha seu aparelho protegido.</p><h3>9. Retenção</h3><p>Mantemos seus dados enquanto a conta existir. Os dados dos recursos coletivos ficam guardados enquanto sua conta existir ou até você apagá-los. Em Configurações, <b>Apagar meus dados</b> remove o que você registrou e sua participação nesses recursos, e <b>Excluir minha conta</b> remove também o seu login. O que um profissional anotou no prontuário dele continua com ele.</p><h3>10. Seus direitos</h3><p>Você pode a qualquer momento <b>acessar, corrigir, exportar e apagar</b> seus dados (em Configurações), além de <b>revogar o consentimento</b>.</p><h3>11. Transferência internacional</h3><p>Os servidores do provedor podem estar fora do Brasil (por exemplo, a Anthropic, provedora de IA que processa as mensagens do Dichavaldo, nos Estados Unidos); nesses casos, o tratamento observa as salvaguardas da LGPD.</p><h3>12. Menores</h3><p>O app é para maiores de 18 anos e não é direcionado a crianças e adolescentes.</p><h3>13. Alterações</h3><p>Podemos atualizar esta política; mudanças relevantes serão avisadas no app.</p><h3>14. Contato</h3><p><b>contato@dichava.app</b>.</p>`},
+  privacidade:{t:'Política de Privacidade',h:`<h2>Política de Privacidade</h2><div class="doc-upd">Em conformidade com a LGPD (Lei nº 13.709/2018) · jan/2027</div><p>Sua privacidade é levada a sério, ainda mais por tratarmos de um tema sensível. Esta política explica o que fazemos com seus dados.</p><h3>1. Quem trata seus dados</h3><p>O dichava.app, projeto de redução de danos criado por Alexandre Monteiro (@dichavandoard). Contato do encarregado: <b>contato@dichava.app</b>.</p><h3>2. Quais dados tratamos</h3><p>Apenas os que <b>você mesmo(a) insere</b>: registros de uso, humor, reflexões, metas, valores e gastos, cartas e configurações; e dados de conta (<b>e-mail e senha</b>). Não acessamos a <b>localização do seu aparelho</b>, e não coletamos seus contatos nem dados para publicidade. Se quiser participar do Mapa de luzes, você mesmo(a) escolhe seu estado. Se você conversar com o Dichavaldo (nosso assistente de IA, o mascote de apoio do app), tratamos também as mensagens que você escolhe enviar a ele.</p><h3>3. Para que usamos</h3><p>Somente para o app funcionar: exibir seu histórico e insights, sincronizar entre aparelhos (backup) e enviar as notificações de cuidado que você ativar.</p><h3>4. Recursos coletivos</h3><p>O app tem recursos em que uma pessoa apoia a outra. Neles, ninguém digita texto, e as outras pessoas <b>nunca veem seu nome, seu e-mail nem seus registros</b>. No nosso banco de dados, essas informações ficam ligadas à sua conta, para o recurso funcionar.</p><p><b>Respirar junto.</b> Ao fazer a respiração, guardamos que você está respirando agora e em que dia participou. As outras pessoas veem só a quantidade.</p><p><b>Mandar força.</b> Só se você pedir. Guardamos o horário do pedido e quem mandou força para quem. Não guardamos o motivo nem a substância. O pedido deixa de aparecer em 24 horas.</p><p><b>Floresta.</b> Quando você se cuida no app, guardamos quantos cuidados fez no dia, até cinco, sem dizer quais.</p><p><b>O que ajudou.</b> Só se você responder. Guardamos o humor e as opções marcadas. A rede vê porcentagens, a partir de cinco pessoas.</p><p><b>Mapa de luzes.</b> Só se você escolher seu estado. O mapa mostra apenas a intensidade da luz.</p><p><b>Dupla de pausa.</b> Só se você entrar. A outra pessoa vê um apelido sorteado, o dia e a duração da sua pausa e os sinais prontos que você enviar.</p><p><b>Ranking dos jogos.</b> Só se você autorizar. Aparecem um apelido sorteado e sua pontuação. Ao sair, tudo é apagado.</p><p><b>Termômetro, contagem de pausas e Passa adiante.</b> Guardamos o humor que você marcou no dia, as datas da sua Pausa de Tolerância e a frase pronta que você escolheu deixar. As outras pessoas veem só os totais ou a frase, sem saber de quem veio.</p><p>Você pode sair dos recursos coletivos quando quiser, em <b>Configurações, Termo de consentimento</b>. O app continua funcionando sem eles.</p><h3>5. Base legal</h3><p>Tratamos seus dados com base no <b>seu consentimento</b>, inclusive os dados sensíveis de saúde (art. 7º, I, e art. 11, I, da LGPD). Você pode <b>retirar o consentimento a qualquer momento</b>.</p><h3>6. Onde ficam os dados</h3><p>A maior parte fica <b>no seu aparelho</b> (armazenamento local). O que é sincronizado vai para o <b>Supabase</b>, provedor de banco de dados e autenticação, com acesso restrito por regras de segurança (RLS) ao próprio dono dos dados.</p><h3>7. Compartilhamento</h3><p>Seus dados <b>não são vendidos</b> nem compartilhados com terceiros para fins comerciais. Usamos apenas operadores necessários ao funcionamento (ex.: Supabase), que tratam os dados por nossa conta. Quando você conversa com o Dichavaldo (nosso assistente de IA de apoio), as mensagens que você envia são processadas pela Anthropic (provedora do modelo de inteligência artificial), como operadora, apenas para gerar a resposta naquele momento. O conteúdo das conversas não é armazenado por nós: guardamos apenas uma contagem anônima por aparelho, para evitar abuso e controlar custos. O Dichavaldo é um apoio automático, não é profissional de saúde e não substitui atendimento.</p><h3>8. Segurança</h3><p>Adotamos autenticação, regras de acesso por usuário, além de <b>PIN de bloqueio</b> e <b>Modo discreto</b> no app. Nenhum sistema é 100% infalível, mantenha seu aparelho protegido.</p><h3>9. Retenção</h3><p>Mantemos seus dados enquanto a conta existir. Os dados dos recursos coletivos ficam guardados enquanto sua conta existir ou até você apagá-los. Em Configurações, <b>Apagar meus dados</b> remove o que você registrou e sua participação nesses recursos, e <b>Excluir minha conta</b> remove também o seu login. O que um profissional anotou no prontuário dele continua com ele.</p><h3>10. Seus direitos</h3><p>Você pode a qualquer momento <b>acessar, corrigir, exportar e apagar</b> seus dados (em Configurações), além de <b>revogar o consentimento</b>.</p><h3>11. Transferência internacional</h3><p>Os servidores do provedor podem estar fora do Brasil (por exemplo, a Anthropic, provedora de IA que processa as mensagens do Dichavaldo, nos Estados Unidos); nesses casos, o tratamento observa as salvaguardas da LGPD.</p><h3>12. Menores</h3><p>O app é para maiores de 18 anos e não é direcionado a crianças e adolescentes.</p><h3>13. Alterações</h3><p>Podemos atualizar esta política; mudanças relevantes serão avisadas no app.</p><h3>14. Contato</h3><p><b>contato@dichava.app</b>.</p>`},
   ciencia:{t:'Base científica',h:`<h2>O que embasa o dichava</h2><div class="doc-upd">Base científica, ética e legal · jul/2026</div><p>O dichava.app não é opinião solta: apoia-se na <b>redução de danos</b>, em <b>política pública de saúde</b> e em conhecimento científico. Aqui está o que fundamenta o app.</p><h3>1. Nossa abordagem: redução de danos</h3><p>Partimos de um princípio pragmático e humanista: o uso de substâncias existe, e o cuidado deve <b>reduzir riscos e sofrimento</b> sem exigir abstinência como condição. A pessoa no centro, sem julgamento.</p><h3>2. Respaldo legal no Brasil</h3><p>A redução de danos é reconhecida oficialmente: <b>Portaria GM/MS nº 1.028/2005</b> (institui a RD como estratégia de saúde pública no SUS), <b>Lei nº 11.343/2006</b> (Lei de Drogas) e a Política Nacional sobre Drogas.</p><h3>3. Fundamentos das ferramentas</h3><p><b>Automonitoramento:</b> registrar comportamento e emoções aumenta a consciência e apoia mudança — base de intervenções psicológicas. <b>Respiração e grounding:</b> técnicas de regulação do sistema nervoso usadas no manejo de ansiedade e fissura. <b>Reflexão guiada e metas:</b> inspiradas em abordagens como a Terapia Cognitivo-Comportamental e a entrevista motivacional.</p><h3>4. Fontes e referências</h3><p>Organização Mundial da Saúde (OMS), UNODC, Ministério da Saúde, <b>Conselho Federal de Psicologia</b> (Referências Técnicas para atuação em álcool e outras drogas), <b>Plataforma Brasileira de Política de Drogas</b>, CETAD/UFBA, Centro de Convivência É de Lei, além de autores como Claude Olievenstein, Antônio Nery Filho e Denis Petuco.</p><h3>5. Quem constrói</h3><p>Idealizado por <b>Alexandre Monteiro</b> — psicólogo clínico e gestalt-terapeuta (CRP-16/7696), antiproibicionista, com atuação e especialização em saúde mental, dependência química e educação sobre drogas — a partir do trabalho do <b>@dichavandoard</b>.</p><h3>6. O que o app NÃO é</h3><p>Não faz diagnóstico, não prescreve e <b>não substitui</b> acompanhamento médico, psicológico ou serviços de saúde.</p><h3>7. Em caso de emergência</h3><p>Procure ajuda imediatamente: <b>SAMU 192</b> · <b>CVV 188</b> (apoio emocional, 24h).</p>`}
 };
 let _docFrom='cfg';
@@ -5838,7 +5875,7 @@ async function tbColetivo(ativa,tb){
   if(!_SB||!U||U.id==='demo'){el.style.display='none';return;}
   try{
     let n;
-    if(ativa&&tb){const{data}=await _SB.rpc('tbreak_ping',{p_inicio:tb.inicio,p_trilha:tb.trilha});n=data;}
+    if(ativa&&tb&&redePode('tbreak_ping')){const{data}=await _SB.rpc('tbreak_ping',{p_inicio:tb.inicio,p_trilha:tb.trilha});n=data;}
     else{const{data}=await _SB.rpc('tbreak_ativos');n=data;}
     n=parseInt(n,10);if(isNaN(n))n=0;
     el.innerHTML=tbColetivoHTML(ativa,n);
