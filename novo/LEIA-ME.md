@@ -134,6 +134,8 @@ Antes de lançar: rodar `sql/rede-viva-setup.sql` depois de `sql/rede-junto-setu
 - Se o banco falhar, a tela avisa e nada é apagado do aparelho.
 - Recurso novo que guardar algo por pessoa precisa entrar na lista de `rede_apagar_meus_dados()`.
 
+A Política de Privacidade do app (`js/motor.js`, item 4 "Recursos coletivos" e item 9) já descreve isso. No lançamento, levar o mesmo texto para `landing/privacidade.html` e conferir a data.
+
 Antes de lançar: rodar `sql/conta-apagar-setup.sql` por último, depois dos outros três. Sem ele, os dois botões avisam que não conseguiram.
 
 ## Página do anúncio (`comece/`)
