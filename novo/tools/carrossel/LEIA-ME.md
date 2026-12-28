@@ -9,6 +9,11 @@
   - **O que é igual em tudo:** o layout da capa (vou ali / verbo / e volto bem / faixa do tema), as letras, as pessoas e o trio no fim. **O que muda:** o lugar, o objeto que segura o texto e as cores do fundo.
   - **Padrão do desenho:** papel recortado, cor chapada com uma dobra mais escura, sem contorno, sem rosto, luz da esquerda. Cores: as seis das alas, creme, roxo escuro e o verde do Dichavaldo.
   - `tudo.sh` faz as telas altas (1200 x 1920) em `alto/`. `exporta.py` recorta carrossel, stories e imagens da página (ajuste os caminhos no alto do arquivo). `video.py tema` faz o vídeo de 1080 x 1920 (precisa de opencv e das músicas de `../../reel/marchinha.py`; a versão calma usa os canais `3,4,2,8,9`).
+  - **Vídeos do boneco gigante** (substituem os vídeos de `video.py`, que só passeavam pelos carrosséis). Um boneco de Olinda com o peito aberto: surdo é o coração, sanfonas são os pulmões, luzes do chapéu são a cabeça. Sete roteiros: `figado`, `bala`, `brigadeiro`, `lolo`, `doce`, `acelera` e `dicas`.
+    - `roteiros.json` tem os textos, a câmera, a hora do dia, o ritmo do coração (`vel`), a respiração (`resp`) e os efeitos. `boneco.js` é o boneco, `temas.js` é o que muda em cada vídeo.
+    - `som.py tema` faz a trilha: a marchinha de `../../reel/marchinha.py` acelera, abafa, balança ou para junto com o coração (precisa de scipy, mido e fluidsynth).
+    - Como fazer: `python3 junta-bon.py`, `node prova-b.js figado .5 pasta 3 10 20` para ver quadros soltos, `python3 som.py figado` e `bash tudo-bon.sh figado` para o vídeo final (1080 x 1920, 30 quadros por segundo). Precisa de `papel.js` em `../pop/`, dos logos e do `three.module.min.js` na pasta.
+    - O cartão final tem três espaços de logo. Revisar os textos com profissional de saúde antes de postar.
   - `final.sh` renderiza as três em tamanho final (uns 8 minutos).
 - `bloco/`: logo e identidade do bloco Unidos do Dichava. `logo.py` gera os vetores (precisa de fonttools e brotli).
 - `car-dados.js` e `car.html`: primeira versão, um objeto e um cartão por slide. O layout foi recusado; os textos servem de base.
