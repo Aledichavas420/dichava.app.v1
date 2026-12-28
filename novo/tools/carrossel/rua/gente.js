@@ -25,6 +25,9 @@ const POSE={
  copo:{oE:[68,136],mE:[74,170],oD:[138,132],mD:[134,98],jE:[86,234],pE:[84,290],jD:[114,234],pD:[116,290]},
  toca:{oE:[66,128],mE:[92,122],oD:[134,128],mD:[118,120],jE:[84,232],pE:[78,290],jD:[116,232],pD:[126,290]},
  aponta:{oE:[70,138],mE:[82,168],oD:[146,96],mD:[182,78],jE:[86,234],pE:[82,290],jD:[116,234],pD:[122,290]},
+ sentado:{oE:[66,128],mE:[80,158],oD:[134,128],mD:[120,158],jE:[70,226],pE:[70,290],jD:[130,226],pD:[134,290],dy:58},
+ apoia:{oE:[62,112],mE:[30,104],oD:[134,128],mD:[122,160],jE:[70,226],pE:[70,290],jD:[130,226],pD:[134,290],dy:58},
+ liga:{oE:[70,138],mE:[82,168],oD:[138,120],mD:[122,70],jE:[86,234],pE:[82,290],jD:[116,234],pD:[122,290]},
  segura:{oE:[72,132],mE:[104,124],oD:[132,120],mD:[106,96],jE:[84,232],pE:[76,290],jD:[116,234],pD:[122,290]}};
 export const gente=(o={})=>{const p=POSE[o.pose||'festa'],dy=p.dy||0,[sk,sk2]=PELE[o.pele??1],c=o.top||'#E23A78',c2=esc(c),b=o.baixo||'#2B3F8C',b2=esc(b,.8),X=100+(o.inc||0),Y=56+dy,sh=94+dy,hip=168+dy;const mv=q=>[q[0],q[1]+dy];
  const perna=(j,f,w,k,k2)=>o.saia||o.curto?linha([[X+(f[0]<100?-10:10),hip],j,f],w-3,k?sk:sk2):linha([[X+(f[0]<100?-10:10),hip],j,f],w,k?b:b2);
@@ -65,4 +68,7 @@ export const TIPOS=[
  {pose:'copo',pele:1,top:'#D2361F',listra:'#F6EFE2',baixo:'#F6EFE2',cabelo:'careca',chapeu:'cone',mao:'celular'},
  {pose:'anda',pele:0,top:'#FFC93C',saia:'#D2361F',cabelo:'coque',chapeu:'turbante',colar:'#12A5A0'},
  {pose:'frevo',pele:3,top:'#12A5A0',listra:'#FFC93C',baixo:'#E23A78',curto:1,cabelo:'longo',corc:'#7A3A1C',mao:'sombrinha',pe:'#FFC93C'},
- {pose:'segura',pele:4,top:'#FFC93C',baixo:'#2B3F8C',cabelo:'black',frente:surdo('#2B69C4','#FFC93C')}];
+ {pose:'segura',pele:4,top:'#FFC93C',baixo:'#2B3F8C',cabelo:'black',frente:surdo('#2B69C4','#FFC93C')},
+ {pose:'sentado',pele:1,top:'#EE5A2A',baixo:'#2B3F8C',cabelo:'curto',colar:'#FFC93C'},
+ {pose:'apoia',pele:2,top:'#12A5A0',baixo:'#6A3FB5',cabelo:'longo',corc:'#3A1D12',chapeu:'flores'},
+ {pose:'liga',pele:4,top:'#FFC93C',baixo:'#C8301C',cabelo:'black',mao:'celular'}];

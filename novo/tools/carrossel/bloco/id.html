@@ -1,0 +1,32 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:San;src:url(san.woff2);font-weight:900}@font-face{font-family:Gab;src:url(novo/fontes/gabarito.woff2);font-weight:400 900}
+*{box-sizing:border-box;margin:0}body{width:2000px;background:#FFF6DF;color:#2A1540;font:500 30px/1.35 Gab}
+.g{display:grid;grid-template-columns:repeat(12,1fr);gap:0}.b{position:relative;display:grid;place-items:center;overflow:hidden}
+h2{font:900 62px/1 San}h3{font:800 34px/1.1 Gab}
+.pt{position:absolute;inset:0;opacity:.9}
+.al{display:grid;grid-template-columns:repeat(6,1fr)}.al div{padding:38px 30px 40px;min-height:290px;color:#fff}.al b{display:block;font:900 44px/1.05 San;margin-bottom:12px}.al p{font-size:25px;line-height:1.28}.al code{display:block;margin-top:18px;font:700 23px Gab;opacity:.85}
+</style><body>
+<div class=g>
+ <div class=b style="grid-column:span 7;height:1080px;background:#5B2A8C"><svg class=pt id=p1></svg><img src=logo-A.svg style="height:960px;position:relative"></div>
+ <div style="grid-column:span 5;display:grid;grid-template-rows:1fr 1fr 1fr">
+  <div class=b style="background:#E23A78"><img src=logo-horizontal.svg style="width:700px"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr"><div class=b style="background:#12A5A0"><img src=logo-simbolo.svg style="height:310px"></div><div class=b style="background:#FFC93C"><img src=logo-simbolo.svg style="height:310px"></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr"><div class=b style="background:#5B2A8C"><img src=logo-mono-claro.svg style="height:300px"></div><div class=b style="background:#fff"><img src=logo-mono-escuro.svg style="height:300px"></div></div>
+ </div></div>
+<div class=al id=al></div>
+<div class=g>
+ <div style="grid-column:span 5;padding:64px 60px;background:#FFF6DF"><p style="font:900 118px/1.02 San;color:#8E1540">Vou ali<br>e volto bem</p><p style="margin-top:22px;font-size:28px">Sansita Swashed Black, para títulos e letreiros</p><p style="font:800 56px/1.15 Gab;margin-top:44px">Água, comida, turma e a volta combinada</p><p style="margin-top:14px;font-size:28px">Gabarito, para textos e informações</p></div>
+ <div class=b style="grid-column:span 7;height:620px;background:#2A1540"><svg id=ap viewBox="0 0 1160 620" width=1160 height=620></svg></div>
+</div>
+<script type=module>
+const C=['#E23A78','#F2B632','#12A5A0','#EE5A2A','#2B69C4','#7B4BD0'];
+const A=[['do Cuidado','Coletivos de redução de danos e quem acolhe na rua'],['da Folia','Blocos, músicos, artistas e quem faz a festa'],['da Saúde','Psicologia, medicina, enfermagem e a rede de profissionais'],['das Associações','Associações de pacientes e de cannabis medicinal'],['dos Direitos','Advocacia, pesquisa e movimentos sociais'],['da Rua','Ambulantes, bares, casas e quem trabalha na folia']];
+al.innerHTML=A.map(([t,d],i)=>`<div style="background:${C[i]};color:${i===1?'#2A1540':'#fff'}"><b>Ala ${t}</b><p>${d}</p><code>${C[i]}</code></div>`).join('');
+const som=(x,y,r,o=1,rot=0)=>{let s=`<g transform="translate(${x} ${y}) rotate(${rot})" opacity="${o}">`;for(let i=0;i<6;i++){const a=(i-1.5-.5)*Math.PI/3,b=a+Math.PI/3,m=(a+b)/2;s+=`<path d="M0 0L${Math.cos(a)*r} ${Math.sin(a)*r}Q${Math.cos(m)*r*.74} ${Math.sin(m)*r*.74} ${Math.cos(b)*r} ${Math.sin(b)*r}z" fill="${C[i]}"/>`}return s+'</g>'};
+let s='';for(let j=0;j<8;j++)for(let i=0;i<9;i++)s+=som(70+i*150+(j%2)*75,60+j*142,34,.34,(i*37+j*61)%60);p1.setAttribute('viewBox','0 0 1167 1080');p1.innerHTML=s;
+const L=(f,x,y,w,h)=>`<image href="${f}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+/* camiseta, copo, leque */
+let k=`<g transform="translate(40 60)"><path d="M120 20Q190 70 260 20L350 60 385 190 310 215 300 170V490H80V170L70 215-5 190 30 60z" fill="#5B2A8C"/><path d="M300 170V490H200V56q34-4 60-36l90 40 35 130-75 25z" fill="#4A2175"/><path d="M120 20Q190 70 260 20" fill="none" stroke="#FFC93C" stroke-width="10"/><path d="M-5 190l75 25M385 190l-75 25" stroke="#FFC93C" stroke-width="10"/><path d="M80 470h220v20H80z" fill="#FFC93C"/>${L('logo-A.svg',92,96,198,203)}</g>`;
+k+=`<g transform="translate(500 90)"><path d="M0 40h230l-26 400q-3 26-30 26H56q-27 0-30-26z" fill="#12A5A0"/><path d="M130 40h100l-26 400q-3 26-30 26h-44z" fill="#0E8783"/><ellipse cx="115" cy="40" rx="115" ry="22" fill="#DDF3F1"/><ellipse cx="115" cy="42" rx="98" ry="15" fill="#8CCBEA"/>${L('logo-simbolo.svg',24,110,180,180)}<text x="115" y="350" text-anchor="middle" font-family="San" font-weight="900" font-size="34" fill="#FFF6DF">primeiro</text><text x="115" y="390" text-anchor="middle" font-family="San" font-weight="900" font-size="42" fill="#FFC93C">água</text></g>`;
+{let q='';const n=12,R=310;for(let i=0;i<n;i++){const a=(-165+i*150/n)*Math.PI/180,b=(-165+(i+1)*150/n)*Math.PI/180;q+=`<path d="M${Math.cos(a)*70} ${Math.sin(a)*70}L${Math.cos(a)*R} ${Math.sin(a)*R}L${Math.cos((a+b)/2)*(R+14)} ${Math.sin((a+b)/2)*(R+14)}L${Math.cos(b)*R} ${Math.sin(b)*R}L${Math.cos(b)*70} ${Math.sin(b)*70}z" fill="${C[(i/2|0)%6]}"/><path d="M${Math.cos((a+b)/2)*70} ${Math.sin((a+b)/2)*70}L${Math.cos((a+b)/2)*(R+14)} ${Math.sin((a+b)/2)*(R+14)}L${Math.cos(b)*R} ${Math.sin(b)*R}L${Math.cos(b)*70} ${Math.sin(b)*70}z" fill="#000" opacity=".13"/>`}k+=`<g transform="translate(945 500) scale(.62)">${q}<path d="M-22 0L-70-70M22 0L70-70M0 0V-74" stroke="#FFC93C" stroke-width="16" stroke-linecap="round"/><circle r="22" fill="#FFC93C"/></g>`+L('logo-simbolo.svg',885,300,120,120)}
+ap.innerHTML=k;
+</script></body>
