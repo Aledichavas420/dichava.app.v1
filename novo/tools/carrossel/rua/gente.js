@@ -15,10 +15,12 @@ const CHAPEU={flores:(x,y)=>[[-17,-12,'#E23A78'],[-8,-20,'#FFC93C'],[4,-22,'#EE5
  cartola:(x,y)=>`<path d="M${x-28} ${y-12}h56v7h-56z" fill="#2A1540"/><path d="M${x-17} ${y-46}h34l-3 36h-28z" fill="#2A1540"/><path d="M${x-15} ${y-20}h30v7h-30z" fill="#FFC93C"/>`,
  cone:(x,y)=>`<path d="M${x-14} ${y-14}L${x+3} ${y-54} ${x+15} ${y-13}z" fill="#12A5A0"/><path d="M${x-8} ${y-28}l18-4 3 8-24 5z" fill="#FFC93C"/><circle cx="${x+3}" cy="${y-55}" r="6" fill="#E23A78"/>`,
  turbante:(x,y)=>`<path d="M${x-20} ${y-4}q-3-26 20-26t20 26q-20-12-40 0z" fill="#EE5A2A"/><path d="M${x-19} ${y-9}q20-14 38 0M${x-14} ${y-19}q14-10 30 0" stroke="#FFC93C" stroke-width="4" fill="none"/><circle cx="${x+4}" cy="${y-31}" r="8" fill="#EE5A2A"/>`,
+ tric:(x,y)=>`<path d="M${x-32} ${y-10}q32-16 64 0-8-24-20-26-12 10-24 0-12 2-20 26z" fill="#1E1430"/><path d="M${x-31} ${y-10}q32-15 62 0" stroke="#E9A92A" stroke-width="4" fill="none"/>`,
+ coroa:(x,y)=>`<path d="M${x-19} ${y-9}l-6-28 13 12 12-18 12 18 13-12-6 28q-19-8-38 0z" fill="#FFC93C"/><circle cx="${x}" cy="${y-20}" r="5" fill="#7B2FA0"/>`,
  orelha:(x,y)=>`<path d="M${x-18} ${y-14}l-6-24 18 12zM${x+18} ${y-14}l6-24-18 12z" fill="#2A1540"/>`,nada:()=>''};
 /* sombrinha de frevo */
 const sombrF=(x,y,r,g=0)=>`<g transform="translate(${x} ${y}) rotate(${g})"><path d="M0 ${r*1.05}V0" stroke="#5B4030" stroke-width="4"/>${['#D2361F','#FFC93C','#2FA84F','#2B69C4'].map((c,i)=>{const a=-r+i*r/2,b=a+r/2;return`<path d="M${a} 0Q${(a*.7).toFixed(1)} ${-r*.62} 0 ${-r*.66}Q${(b*.7).toFixed(1)} ${-r*.62} ${b} 0Q${(a+b)/2} ${-r*.1} ${a} 0z" fill="${c}"/>`}).join('')}<circle cy="${-r*.68}" r="3.500" fill="#FFC93C"/></g>`;
-const POSE={
+export const POSE={
  festa:{oE:[58,86],mE:[44,42],oD:[142,88],mD:[158,46],jE:[84,232],pE:[76,290],jD:[116,232],pD:[124,290]},
  frevo:{oE:[60,104],mE:[46,132],oD:[146,84],mD:[150,40],jE:[64,204],pE:[92,238],jD:[134,214],pD:[150,276],dy:-14},
  anda:{oE:[70,136],mE:[86,164],oD:[132,138],mD:[150,120],jE:[82,232],pE:[60,286],jD:[118,228],pD:[138,290]},
@@ -29,7 +31,7 @@ const POSE={
  apoia:{oE:[62,112],mE:[30,104],oD:[134,128],mD:[122,160],jE:[70,226],pE:[70,290],jD:[130,226],pD:[134,290],dy:58},
  liga:{oE:[70,138],mE:[82,168],oD:[138,120],mD:[122,70],jE:[86,234],pE:[82,290],jD:[116,234],pD:[122,290]},
  segura:{oE:[72,132],mE:[104,124],oD:[132,120],mD:[106,96],jE:[84,232],pE:[76,290],jD:[116,234],pD:[122,290]}};
-export const gente=(o={})=>{const p=POSE[o.pose||'festa'],dy=p.dy||0,[sk,sk2]=PELE[o.pele??1],c=o.top||'#E23A78',c2=esc(c),b=o.baixo||'#2B3F8C',b2=esc(b,.8),X=100+(o.inc||0),Y=56+dy,sh=94+dy,hip=168+dy;const mv=q=>[q[0],q[1]+dy];
+export const gente=(o={})=>{const p=typeof o.pose==='object'?o.pose:POSE[o.pose||'festa'],dy=p.dy||0,[sk,sk2]=PELE[o.pele??1],c=o.top||'#E23A78',c2=esc(c),b=o.baixo||'#2B3F8C',b2=esc(b,.8),X=100+(o.inc||0),Y=56+dy,sh=94+dy,hip=168+dy;const mv=q=>[q[0],q[1]+dy];
  const perna=(j,f,w,k,k2)=>o.saia||o.curto?linha([[X+(f[0]<100?-10:10),hip],j,f],w-3,k?sk:sk2):linha([[X+(f[0]<100?-10:10),hip],j,f],w,k?b:b2);
  const braco=(e,m,l,k)=>linha([[X+l*25,sh+8],mv(e),mv(m)],13,k?sk:sk2)+(o.manga===0?'':linha([[X+l*25,sh+8],[X+l*25+(mv(e)[0]-X-l*25)*.62,sh+8+(mv(e)[1]-sh-8)*.62]],19,k?c:c2));
  let s='';if(o.asas)s+=`<path d="M100 ${sh+14}C40 ${sh-54} 4 ${sh-20} 18 ${sh+26}S70 ${sh+66} 100 ${sh+34}C130 ${sh+66} 168 ${sh+70} 182 ${sh+26}S160 ${sh-54} 100 ${sh+14}z" fill="${o.asas}"/><path d="M100 ${sh+22}Q56 ${sh-14} 32 ${sh+10}M100 ${sh+28}Q60 ${sh+22} 40 ${sh+40}M100 ${sh+22}Q144 ${sh-14} 168 ${sh+10}M100 ${sh+28}Q140 ${sh+22} 160 ${sh+40}" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none"/>`;

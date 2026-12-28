@@ -20,3 +20,13 @@
 - `papel.js`: objetos de papel com fundo transparente.
 
 Fontes Sansita Swashed e Caveat Brush: licença SIL Open Font 1.1.
+
+## Vídeos dos carnavais famosos
+
+Cinco vídeos sem boneco: `ouvido` (Salvador), `mar` (Veneza), `pesca` (Nova Orleans), `lente` (Rio) e `nota` (Recife e Ouro Preto).
+
+- `rua/mundos.js`: cenários e animação de cada lugar. O céu, os letreiros, os efeitos e o cartão final vêm de `boneco.js`.
+- `rua/roteiros2.json`: textos, tempos, efeitos e sons.
+- `rua/musicas.py`: músicas originais (samba, guitarra baiana, barcarola, banda de metais e frevo).
+- Prova: `python3 junta-mundos.py && node prova-m.js lente .5 pasta 2 7 12`.
+- Final: `python3 som2.py lente && bash tudo-m.sh lente`.
