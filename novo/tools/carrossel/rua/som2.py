@@ -16,11 +16,11 @@ src=open(fonte).read().split('# abertura')[0].replace('Q=.4;T0=5.0','Q=1.0;T0=0'
 exec(src)
 TOT=gb[-1]
 exec(open('musicas.py',encoding='utf8').read())
-ALT={'lente':0,'ouvido':2,'mar':0,'pesca':0,'nota':0}[T];CFG=(ALT,)
+ALT={'lente':0,'ouvido':2,'mar':0,'mascara':0,'nota':0}[T];CFG=(ALT,)
 prato(0,100 if T!='mar' else 40)
-{'lente':toca_samba,'ouvido':toca_salvador,'mar':toca_veneza,'pesca':toca_nola,'nota':lambda x:toca_frevo(x,R['ze'])}[T](TOT)
+{'lente':toca_samba,'ouvido':toca_salvador,'mar':toca_ciranda,'mascara':toca_mascara,'nota':lambda x:toca_frevo(x,R['ze'])}[T](TOT)
 fimb=TOT-1.6
-CAL={'lente':[(9.0,13.6,{CL,CV,TU,SX}),(28.8,33.4,{CL,CV})],'ouvido':[(13.0,17.2,{TU})],'mar':[(0,6.6,{TU,TR3,PI})],'pesca':[],'nota':[(16.6,21.4,{TU,SX,CL})]}[T]
+CAL={'lente':[(9.0,13.6,{CL,CV,TU,SX}),(28.8,33.4,{CL,CV})],'ouvido':[(13.0,17.2,{TU})],'mar':[(0,6.6,{TU,TR3,PI})],'mascara':[],'nota':[(16.6,21.4,{TU,SX,CL})]}[T]
 m=mido.MidiFile(ticks_per_beat=480);tr=mido.MidiTrack();m.tracks.append(tr);tr.append(mido.MetaMessage('set_tempo',tempo=500000))
 for c,p in PROG.items():tr.append(mido.Message('program_change',channel=c,program=p))
 for c,p in PAN.items():tr.append(mido.Message('control_change',channel=c,control=10,value=p));tr.append(mido.Message('control_change',channel=c,control=7,value=VOL[c]));tr.append(mido.Message('control_change',channel=c,control=91,value=34))
@@ -31,7 +31,7 @@ for t,on,c,p,v in ev:
     if on and any(a<=s<z and c not in k for a,z,k in CAL):continue
     if on and linr(R['vel'],s)<.05:continue
     L.append((s,on,c,p if c==DR else p+CFG[0],v))
-for p,c in {'lente':((57,TU),(60,TB1),(64,TR2),(69,TR1),(72,CL)),'mar':((60,TU),(64,CV),(67,PI),(72,TR1),(76,CL)),'pesca':((65,TU),(57,TB1),(69,TR2),(72,TR1),(77,CL))}.get(T,((62,TU),(65,TB1),(69,TR2),(74,TR1),(77,CL))):
+for p,c in {'lente':((57,TU),(60,TB1),(64,TR2),(69,TR1),(72,CL)),'mar':((60,TU),(55,CV),(64,PI),(72,TR1),(76,CL)),'mascara':((65,TU),(57,TB1),(69,TR2),(72,TR1),(77,CL))}.get(T,((62,TU),(65,TB1),(69,TR2),(74,TR1),(77,CL))):
     q=p+CFG[0];s=float(tb(fimb));L+=[(s,1,c,q-(24 if c==TU else 0),112),(s+.35,0,c,q-(24 if c==TU else 0),0)]
 L+=[(float(tb(fimb)),1,DR,49,118 if T!='mar' else 30),(float(tb(fimb)),1,DR,36,120 if T!='mar' else 1)]
 L.sort(key=lambda e:(e[0],e[1]));u=0

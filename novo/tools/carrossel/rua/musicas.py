@@ -55,62 +55,45 @@ def toca_salvador(TOT):
         a,c,l=seq[i%4];mel(a,b,l,leg=.92)
         for j,ch in enumerate(c):reggae(b+j*2,ch)
         prato(b,90);b+=16;i+=1
-# ── barcarola de Veneza (6/8: cada tempo é uma colcheia)
-V1="E5 2 A5 1 A5 2 G5 1 F5 2 E5 1 D5 3 D5 2 G5 1 G5 2 F5 1 E5 3 C5 3 C5 2 F5 1 F5 2 E5 1 D5 2 C5 1 B4 3 B4 2 C5 1 D5 2 G#4 1 A4 5 r 1"
-V1c="Am Dm G C F Dm E7 Am".split()
-V2="G5 2 E5 1 C6 2 B5 1 A5 3 F5 3 F5 2 D5 1 B5 2 A5 1 G5 3 E5 3 A5 2 G5 1 F5 2 E5 1 D5 2 E5 1 F5 3 E5 2 D5 1 B4 2 D5 1 C5 5 r 1"
-V2c="C F G C F Dm G C".split()
-def barca(t,ch,n=1):
-    r,q=BX[ch];nota(TU,r+12,t,2.6,88*n);nota(TU,q+12 if q<43 else q,t+3,2.6,72*n)
+# ── ciranda da baía, devagar (compasso de 6 tempos do motor = 4 passos de roda)
+C1="E5 1.5 D5 .5 C5 1 G4 1 D5 1.5 E5 .5 D5 2 F5 1.5 E5 .5 D5 1 B4 1 E5 3 r 1 A5 1.5 G5 .5 F5 1 A5 1 G5 2 E5 2 D5 1 E5 1 F5 1 D5 1 C5 3 r 1"
+C1c="C G G C F C G C".split()
+C2="E5 1 A5 1 C6 1 B5 .5 A5 .5 G5 2 E5 2 A5 1 G5 1 F5 1 E5 1 G5 3 r 1 F5 1 A5 1 G5 1 F5 1 E5 2 C5 2 D5 1 G5 1 F5 1 B4 1 C5 3 r 1"
+C2c="Am Em F C Dm Am G C".split()
+def ciranda(t,ch,n=1):
+    p=1.5;r,q=BX[ch];nota(TU,r+12 if r<36 else r,t,2.2,92*n);nota(TU,q+(12 if q<36 else 0),t+2*p,1.3,74*n)
+    dr(36,t,104*n,.4);dr(41,t,84*n,.4)
+    for b,v in((1,52),(2,64),(3,58)):dr(43,t+b*p,v*n,.3)
+    for i in range(8):dr(70,t+i*p/2,(56 if i%2==0 else 34)*n)
+    for b in(1,2.5,3):dr(37,t+b*p,46*n)
     A=ch_ac(ch,55)
-    for k in(1,2,4,5):
-        for p in A:nota(CV,p,t+k,.7,60*n,.004)
-    for p in A:nota(TR3,p,t,5.8,46*n)
-    seq=[A[0],A[1],A[2],A[1]+12,A[2],A[1]]
-    for k,p in enumerate(seq):nota(PI,p+12,t+k,1.4,48*n)
-def toca_veneza(TOT):
-    PROG.update({TR1:25,TR2:25,SX:21,CL:73,PI:46,CV:24,TU:32,TR3:48});VOL.update({TR1:112,SX:80,CL:84,PI:88,TR3:74,CV:84,TU:104});b=0;i=0
-    def bandolim(a,t,o=0,v=84):
-        s=0;x=a.split()
-        for j in range(0,len(x),2):
-            d=float(x[j+1])
-            if x[j]!='r':
-                n=max(2,int(d*4))
-                for h in range(n):nota(TR1 if h%2 else TR2,nn(x[j])+o,t+s+h*d/n,d/n*1.2,(v if h==0 else v-26)+random.randint(-4,4),.003)
-            s+=d
+    for k,j in enumerate((0,1,2,1,0,2,1,2)):nota(CV,A[j]+(12 if k%4==2 else 0),t+k*p/2,.9,(66 if k%2==0 else 50)*n,.004)
+    for q_ in A:nota(TR3,q_,t,5.8,40*n)
+def toca_ciranda(TOT):
+    PROG.update({TR1:73,SX:21,CL:71,CV:25,TU:32,TR3:48,PI:24});VOL.update({TR1:112,SX:84,CL:90,TR3:66,CV:96,TU:104,PI:84});b=0;i=0
     while b<TOT+2:
-        a,c=[(V1,V1c),(V2,V2c)][i%2];bandolim(a,b);mel(a,b,[(SX,-12,.62)] if i%2==0 else [(CL,0,.8)],78,.97)
-        for j,ch in enumerate(c):barca(b+j*6,ch)
+        a,c=[(C1,C1c),(C2,C2c)][i%2];mel(a,b,[(TR1,0,.95),(SX,-12,.6)] if i%2==0 else [(CL,0,.85),(PI,0,.6)],88,.95,1.5)
+        for j,ch in enumerate(c):ciranda(b+j*6,ch)
         b+=48;i+=1
-# ── banda de metais de Nova Orleans, colcheias balançadas
-N1="F5 1 A5 .67 C6 .33 D6 .67 C6 .33 A5 1 C6 .67 A5 .33 F5 1 G5 1.67 r .33 E5 1 G5 .67 Bb5 .33 C6 .67 Bb5 .33 G5 1 Bb5 .67 G5 .33 E5 1 F5 1.67 r .33"
-N1c="F F F C7 C7 C7 C7 F".split()
-N2="D6 1 D6 .67 C6 .33 Bb5 .67 A5 .33 Bb5 1 C6 1 C6 .67 A5 .33 F5 1 A5 1 G5 .67 A5 .33 B5 .67 A5 .33 G5 1 D5 1 C6 .67 Bb5 .33 G5 .67 E5 .33 F5 1.67 r .33"
-N2c="Bb Bb F F G7 G7 C7 F".split()
-def rua_nola(t,ch,n=1):
-    r,q=BX[ch];nota(TU,r,t,.7,112*n);nota(TU,q,t+1,.7,104*n)
-    if int(t/2)%4==3:nota(TU,q+2,t+1.67,.3,96*n)
-    for b in(0,1):
-        for p in ch_ac(ch,60):nota(CV,p,t+b,.3,82*n,.004);
-        for p in ch_ac(ch,60)[1:]:nota(CV,p,t+b+.67,.2,60*n,.004)
-    dr(36,t,112*n);dr(36,t+1,96*n)
-    if int(t/2)%2==1:dr(36,t+1.67,118*n);dr(49,t+1.67,58*n,.5)
-    for b,v in((0,60),(.33,34),(.67,92),(1,66),(1.33,40),(1.67,96)):dr(38,t+b,v*n)
-    for b in(.0,.67,1,1.67):dr(54,t+b,62*n)
-    dr(56,t+.67,50*n)
-def obl(t,ch):# clarinete borda por cima
-    A=ch_ac(ch,72);A=A+[A[0]+12];o=random.choice([[0,1,2,3,2,1],[3,2,1,2,1,0],[1,2,3,2,3,1]])
-    for k,b in enumerate((0,.33,.67,1,1.33,1.67)):nota(CL,A[o[k]],t+b,.3,66,.005)
-def rosna(t,ch):# trombone escorrega
-    A=ch_ac(ch,48);nota(TB1,A[0]-2,t+.8,.18,80);nota(TB1,A[0],t+1,.8,96);nota(TB1,A[1],t,.6,84)
-def toca_nola(TOT):
-    PROG[CV]=105;b=0;i=0
+# ── marchinha dos mascarados
+M1="C5 .5 F5 .5 A5 .5 F5 .5 G5 1 F5 1 E5 .5 G5 .5 Bb5 .5 G5 .5 A5 1.5 r .5 C6 .5 A5 .5 F5 .5 A5 .5 Bb5 1 G5 1 E5 .5 G5 .5 F5 .5 E5 .5 F5 1.5 r .5"
+M1c="F F C7 F F Gm C7 F".split()
+M2="D6 .5 D6 .5 C6 .5 Bb5 .5 Bb5 1 D6 1 C6 .5 C6 .5 Bb5 .5 A5 .5 A5 1 C6 1 Bb5 .5 Bb5 .5 A5 .5 G5 .5 G5 .5 A5 .5 Bb5 1 A5 .5 G5 .5 D5 .5 E5 .5 F5 1.5 r .5"
+M2c="Bb Bb F F Gm C7 C7 F".split()
+def marcha(t,ch,n=1):
+    r,q=BX[ch];nota(TU,r,t,.6,112*n);nota(TU,q,t+1,.6,102*n);dr(36,t,114*n);dr(41,t+1,106*n,.3);dr(36,t+1,84*n)
+    for b,v in((0,62),(.5,92),(.75,56),(1,70),(1.5,96),(1.75,60)):dr(38,t+b,v*n)
+    for b in(0,.5,1,1.5):dr(54,t+b,66*n)
+    for b in(.5,1.5):
+        dr(42,t+b,68*n)
+        for p in ch_ac(ch,62):nota(CV,p,t+b,.25,86*n,.004)
+        for p in ch_ac(ch,55)[:2]:nota(TB1,p,t+b,.22,70*n)
+def toca_mascara(TOT):
+    PROG[CV]=25;b=0;i=0
     while b<TOT+2:
-        a,c=[(N1,N1c),(N1,N1c),(N2,N2c),(N2,N2c)][i%4];mel(a,b,[(TR1,0,1)] if i%2==0 else [(TR1,0,.95),(SX,-12,.85)],leg=.78)
-        for j,ch in enumerate(c):
-            rua_nola(b+j*2,ch);rosna(b+j*2,ch)
-            if i>0:obl(b+j*2,ch)
-        prato(b,84);b+=16;i+=1
+        a,c=[(M1,M1c),(M1,M1c),(M2,M2c),(M2,M2c)][i%4];mel(a,b,[[(TR1,0,1)],[(TR1,0,.9),(CL,12,.6)],[(TR1,0,1),(SX,-12,.9)],[(SX,0,1),(PI,12,.55)]][i%4],100,.8)
+        for j,ch in enumerate(c):marcha(b+j*2,ch)
+        prato(b,86);b+=16;i+=1
 # ── frevo do Recife: metais perguntam, palhetas respondem
 F1_="r .25 A4 .25 D5 .25 E5 .25 F5 .5 D5 .5 r .25 F5 .25 E5 .25 F5 .25 A5 1 r .25 A5 .25 G5 .25 F5 .25 E5 .5 C#5 .5 r .25 E5 .25 F5 .25 E5 .25 D5 1"
 F1r="r .25 D6 .25 C6 .25 Bb5 .25 A5 .25 G5 .25 F5 .5 r .25 A5 .25 Bb5 .25 A5 .25 G5 .25 F5 .25 E5 .5 r .25 G5 .25 F5 .25 E5 .25 D5 .25 C#5 .25 E5 .5 r .25 F5 .25 E5 .25 C#5 .25 D5 1"

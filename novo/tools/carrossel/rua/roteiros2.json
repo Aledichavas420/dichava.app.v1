@@ -382,7 +382,7 @@
 3.7,
 "A mesma avenida,",
 "seis jeitos de sentir",
-"Rio de Janeiro, na Sapucaí"
+""
 ],
 [
 4.4,
@@ -636,16 +636,16 @@
 [
 3.8,
 6.6,
-"Dançou frevo",
-"no Recife",
-"De mão em mão, copo e troco"
+"Pagou a bebida,",
+"caiu no frevo",
+""
 ],
 [
 7.0,
 11.6,
-"Desceu a ladeira",
-"em Ouro Preto",
-"No bolso suado, no chão molhado"
+"Desceu a ladeira,",
+"caiu na poça",
+"Bolso suado, chão e mais cem mãos"
 ],
 [
 12.8,
@@ -731,183 +731,6 @@
 16,
 32
 ]
-},
-"pesca": {
-"dur": 34,
-"cx": 22.05,
-"cort": [
-"#1D4E99",
-"#C9431A"
-],
-"dia": [
-[
-0,
-0.4
-],
-[
-20,
-0.56
-],
-[
-29,
-0.66
-],
-[
-34,
-0.72
-]
-],
-"vel": [
-[
-0,
-0.92
-],
-[
-34,
-0.92
-]
-],
-"resp": [
-[
-0,
-0.35
-],
-[
-34,
-0.35
-]
-],
-"fx": {},
-"abafa": [
-[
-0,
-0
-],
-[
-34,
-0
-]
-],
-"wow": [
-[
-0,
-0
-],
-[
-34,
-0
-]
-],
-"textos": [
-[
-0.4,
-3.9,
-"O bolo que esconde",
-"uma surpresa",
-"Nova Orleans, no Mardi Gras"
-],
-[
-4.5,
-6.9,
-"Quem acha a fava",
-"vira rei da festa",
-""
-],
-[
-7.3,
-10.9,
-"Com a bala,",
-"a surpresa é outra",
-""
-],
-[
-11.2,
-14.8,
-"Por fora iguais,",
-"por dentro não",
-""
-],
-[
-15.6,
-19.7,
-"Cor e desenho não",
-"dizem o que tem",
-"Às vezes nem quem vendeu sabe"
-],
-[
-20.2,
-24.4,
-"Passou mal com uma?",
-"Avise a turma",
-"Conte a cor e o desenho, para ninguém repetir"
-],
-[
-24.9,
-29.0,
-"Estranhou o efeito?",
-"Pare por ali",
-"Tomar outra para compensar é o que complica"
-]
-],
-"sons": [
-[
-4.0,
-"splash"
-],
-[
-5.2,
-"abre"
-],
-[
-5.7,
-"plim"
-],
-[
-6.6,
-"splash"
-],
-[
-7.8,
-"abre"
-],
-[
-8.3,
-"raio"
-],
-[
-9.2,
-"splash"
-],
-[
-10.4,
-"abre"
-],
-[
-10.9,
-"buzina"
-],
-[
-11.8,
-"splash"
-],
-[
-13.0,
-"abre"
-],
-[
-13.5,
-"pof"
-],
-[
-20.6,
-"buzina"
-],
-[
-25.4,
-"alavanca"
-]
-],
-"fat": 0.92
 },
 "ouvido": {
 "dur": 34,
@@ -1064,7 +887,7 @@
 3.9,
 "Atrás do trio, o",
 "ouvido também cansa",
-"Salvador, no Farol da Barra"
+""
 ],
 [
 5.2,
@@ -1302,14 +1125,14 @@
 3.6,
 "Bateu ansiedade?",
 "",
-"Veneza também tem dia de chuva"
+""
 ],
 [
 3.9,
 6.8,
 "Respire comigo",
 "",
-"Siga a gôndola"
+"Siga o barco"
 ],
 [
 7.0,
@@ -1379,5 +1202,182 @@
 ],
 "fat": 1.0,
 "cora": 3
+},
+"mascara": {
+"dur": 34,
+"cx": 22.05,
+"cort": [
+"#1D4E99",
+"#C9431A"
+],
+"dia": [
+[
+0,
+0.4
+],
+[
+20,
+0.56
+],
+[
+29,
+0.66
+],
+[
+34,
+0.72
+]
+],
+"vel": [
+[
+0,
+0.92
+],
+[
+34,
+0.92
+]
+],
+"resp": [
+[
+0,
+0.35
+],
+[
+34,
+0.35
+]
+],
+"fx": {},
+"abafa": [
+[
+0,
+0
+],
+[
+34,
+0
+]
+],
+"wow": [
+[
+0,
+0
+],
+[
+34,
+0
+]
+],
+"textos": [
+[
+0.4,
+3.8,
+"Quem está por trás",
+"da máscara?",
+""
+],
+[
+4.5,
+6.9,
+"Aqui, a surpresa",
+"é boa",
+""
+],
+[
+7.3,
+10.9,
+"Com a bala,",
+"a surpresa é outra",
+""
+],
+[
+11.2,
+14.8,
+"Por fora iguais,",
+"por dentro não",
+""
+],
+[
+15.6,
+19.7,
+"Cor e desenho não",
+"dizem o que tem",
+"Às vezes nem quem vendeu sabe"
+],
+[
+20.2,
+24.4,
+"Passou mal com uma?",
+"Avise a turma",
+"Conte a cor e o desenho, para ninguém repetir"
+],
+[
+24.9,
+29.0,
+"Estranhou o efeito?",
+"Pare por ali",
+"Tomar outra para compensar é o que complica"
+]
+],
+"sons": [
+[
+4.6,
+"tum"
+],
+[
+5.3,
+"abre"
+],
+[
+5.7,
+"plim"
+],
+[
+7.2,
+"tum"
+],
+[
+7.9,
+"abre"
+],
+[
+8.3,
+"raio"
+],
+[
+9.8,
+"tum"
+],
+[
+10.5,
+"abre"
+],
+[
+10.9,
+"buzina"
+],
+[
+12.4,
+"tum"
+],
+[
+13.1,
+"abre"
+],
+[
+13.5,
+"pof"
+],
+[
+20.6,
+"buzina"
+],
+[
+25.1,
+"pof"
+]
+],
+"fat": 0.92
 }
 }
