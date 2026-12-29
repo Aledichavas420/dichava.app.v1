@@ -128,7 +128,7 @@ if(SAL&&!ENQ_){
  bolas(60.05,'Se aconteceu',[['180','Orienta e recebe|denúncia, 24 horas','#7B4BD0'],['190','Se há perigo|agora','#D2361F'],['72h','Prazo no hospital|para prevenir o HIV','#0E8F8A']],'A culpa nunca é sua')}
 
 /* gente nos cantos de cada tela, sem repetir a ordem de um tema para o outro */
-const GLUG=[];if(NOVO){const o={calor:0,prev:3,quim:5,nao:7}[VAR]||0;for(let i=0;i<9;i++){const x=i*8,k=(a)=>[0,4,7,2,9,5,8,10,1,6,3,11][(i*3+a+o*5)%12];if(i===0||i===8)GLUG.push([k(0),x+1.0,2.2,.86,1],[k(5),x+2.5,3.7,.82,1],[k(7),x+(i?6.75:6.0),3.4,.82,-1],[k(9),x+(i?7.7:7.2),1.9,.86,-1]);else GLUG.push([k(0),x+.35,2.0,.86,1],[k(5),x+7.4,2.4,.86,-1],...(i===7?[]:i%2?[[k(7),x+1.6,5.0,.8,1]]:[[k(9),x+6.7,5.0,.8,-1]]))}}
+const GLUG=[];if(NOVO&&!LANC){const o={calor:0,prev:3,quim:5,nao:7}[VAR]||0;for(let i=0;i<9;i++){const x=i*8,k=(a)=>[0,4,7,2,9,5,8,10,1,6,3,11][(i*3+a+o*5)%12];if(i===0||i===8)GLUG.push([k(0),x+1.0,2.2,.86,1],[k(5),x+2.5,3.7,.82,1],[k(7),x+(i?6.75:6.0),3.4,.82,-1],[k(9),x+(i?7.7:7.2),1.9,.86,-1]);else GLUG.push([k(0),x+.35,2.0,.86,1],[k(5),x+7.4,2.4,.86,-1],...(i===7?[]:i%2?[[k(7),x+1.6,5.0,.8,1]]:[[k(9),x+6.7,5.0,.8,-1]]))}}
 
 if(!ENQ_&&CAPA[VAR])CAPA[VAR]();
 /* stories com enquete: a pergunta fica no alto e o vão embaixo é da figurinha do Instagram. cada uma usa um objeto do seu lugar */

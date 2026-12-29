@@ -17,4 +17,4 @@ const trio=async(cx,o)=>{const PARC=o.p,g=new T.Group(),W=o.W||9.4,rx=K(o.c||'#4
  for(const x of o.tr||[-4.4,3.6]){const c=caixa(.12,3.1,.12,K('#8C93A6'));c.position.set(x,6.85,-1.0);g.add(c)}const TR_=o.tr||[-4.4,3.6],LT=TR_[1]-TR_[0],MT=(TR_[0]+TR_[1])/2,tr=caixa(LT+.2,.12,.12,K('#8C93A6'));tr.position.set(MT,8.35,-1.0);g.add(tr);for(let i=0;i<7;i++){const c=M(new T.CylinderGeometry(.13,.17,.32,14),pr);c.rotation.x=.5;c.position.set(TR_[0]+.6+i*(LT-1.2)/6,8.12,-.9);g.add(c);const l=new T.Mesh(new T.CircleGeometry(.14,18),luzM(['#FF6FA8','#FFD27A','#6FE0D6'][i%3],.9+2.3*noite(cx)));l.position.set(TR_[0]+.6+i*(LT-1.2)/6,7.95,-.78);l.rotation.x=.55;g.add(l)}
  for(let i=0;i<24;i++){const b=new T.Mesh(new T.SphereGeometry(.055,10,8),luzM(i%2?'#FFD27A':'#FF8FB8',.95+1.65*noite(cx)));b.position.set(-W/2+.2+i*(W-.4)/23,5.42,.06);g.add(b)}
  poe(g,cx,0,-.6)};
-if(!DES&&!ENQ_)await trio(68.25,{p:PARC});
+if(!DES&&!ENQ_&&!LANC)await trio(68.25,{p:PARC});

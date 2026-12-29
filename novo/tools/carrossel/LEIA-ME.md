@@ -31,3 +31,13 @@ Cinco vídeos sem boneco, todos no Brasil e sem o nome do lugar na tela: `ouvido
 - `rua/musicas.py`: músicas originais (samba, guitarra baiana, ciranda, marchinha e frevo).
 - Prova: `python3 junta-mundos.py && node prova-m.js lente .5 pasta 2 7 12`.
 - Final: `python3 som2.py lente && bash tudo-m.sh lente`.
+
+## Peças do lançamento (11 a 15 de janeiro)
+
+Mesma rua de papel, com telas reais do app e do painel em `rua/lan/` (nomes e valores são dados de exemplo).
+
+- `rua/lancamento.js`: `V=app` é o carrossel "O app mudou", `V=pro` é "O seu dia inteiro numa tela" (um relógio por slide, das 7h às 20h) e `V=rua LEM=vesp ALT=1` é o story "Amanhã tem novidade".
+- Final: `bash junta.sh && bash lancamento.sh`, depois `python3 corta-lancamento.py` recorta em 1080 x 1350 e 1080 x 1920.
+- `rua/mesa.js`: o vídeo "O painel novo". A papelada espalhada entra no notebook e o dia passa na janela. São 34 segundos.
+- Prova: `python3 junta-mesa.py && node prova-v.js x .5 pasta 2 7 12`. Final: `python3 trilha-mesa.py && bash painel.sh`. A trilha é composição própria.
+- `rua/captura-telas.js` é o que tirou as telas, com o app em modo demonstração.
