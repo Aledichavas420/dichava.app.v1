@@ -8,7 +8,7 @@
 @font-face{font-family:Gab;src:url(fontes/gabarito.woff2);font-weight:400 900;font-display:swap}
 :root{color-scheme:light;--rx:#5B2A8C;--rx2:#3E1A66;--tin:#2A1540;--cr:#FFF6DF;--mg:#C2255C;--am:#FFC93C;--vd:#0E6E62}
 *{box-sizing:border-box;min-width:0;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
 body{background:var(--rx);color:var(--tin);font:400 17px/1.55 Gab,Gabarito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:San,"Sansita Swashed",Georgia,serif;font-weight:900;line-height:1.05;text-wrap:balance}
 h1{font-size:clamp(38px,6vw,60px)}h2{font-size:clamp(32px,4.4vw,48px)}h3{font-size:25px}
@@ -16,10 +16,7 @@ p{text-wrap:pretty;max-width:66ch}a{color:inherit}
 .b{padding-block:clamp(44px,6vw,84px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .i{max-width:1180px;margin-inline:auto}
 .rx{background:var(--rx);color:var(--cr)}.cr{background:var(--cr)}.am{background:var(--am)}.vd{background:var(--vd);color:var(--cr)}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--rx2);color:var(--cr);padding-block:8px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));display:flex;gap:20px;align-items:center}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--rx2);z-index:6}
-header img{height:46px;flex:none}nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
-nav a{flex:none;padding:10px 12px;text-decoration:none;font-weight:600;font-size:16px;border-radius:9px}nav a:hover{background:#ffffff1f}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#9B42A3;z-index:6}
 .ab{padding-block:clamp(26px,4vw,46px) 26px}.ab .i{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px 48px;align-items:end}.ab p{font-size:19px;line-height:1.45}
 .bt{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border-radius:13px;border:0;font:700 17px/1.2 Gab,Gabarito,sans-serif;text-decoration:none;cursor:pointer;background:var(--am);color:var(--tin);text-align:center}
 .bt.s{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.bt:hover{filter:brightness(1.06)}.bs{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
@@ -44,7 +41,7 @@ fieldset{border:0;padding:0}legend,label{font-weight:700;font-size:17px;padding:
 details{border-top:2px solid #2A154030;padding:4px 0}details:last-child{border-bottom:2px solid #2A154030}summary{cursor:pointer;font-weight:700;font-size:19px;padding:14px 0;min-height:44px}details p{padding-bottom:16px;font-size:18px}
 .dv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:22px 56px}
 footer .i{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px 60px;align-items:center}footer .cx{display:grid;gap:10px;font-size:18px}footer .pq{margin-top:30px;font-size:15px;opacity:.9}
-@media(max-width:820px){.ab .i,.o,.tr,.dv,footer .i{grid-template-columns:minmax(0,1fr)}.pv{max-width:470px;width:100%;margin-inline:auto}.des .fx .im>img{height:min(118vw,64vh)}header{gap:10px}header img{height:38px}}
+@media(max-width:820px){.ab .i,.o,.tr,.dv,footer .i{grid-template-columns:minmax(0,1fr)}.pv{max-width:470px;width:100%;margin-inline:auto}.des .fx .im>img{height:min(118vw,64vh)}}
 @media(max-width:560px){.dd,.cp{grid-template-columns:minmax(0,1fr)}.dt div{grid-template-columns:minmax(0,1fr)}.bs .bt{flex:1 1 100%}.al{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .o p{font-size:20px}#duvidas .bt.s{color:var(--tin)}
@@ -70,7 +67,7 @@ footer .i{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:3
 .anda{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:16px;flex-wrap:wrap}.anda button{min-height:50px;padding:8px 22px;border:0;border-radius:12px;background:var(--am);color:var(--tin);font:700 17px Gab,sans-serif;cursor:pointer}.anda button:disabled{opacity:.4;cursor:default}.anda span{font-weight:700;min-width:9.5em;text-align:center}
 summary{list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}summary::-webkit-details-marker{display:none}summary::after{content:"+";flex:none;width:36px;height:36px;border-radius:50%;background:var(--am);display:grid;place-items:center;font:700 25px/1 Gab,sans-serif}details[open]>summary::after{content:"−"}summary:hover{color:var(--mg)}
 @media(max-width:940px){.cap button{grid-template-columns:minmax(0,1fr);align-content:start}.cap img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%}}
-@media(max-width:820px){.cv{grid-template-columns:minmax(0,1fr)}.pv.f2{position:sticky;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:3;aspect-ratio:4/2.25;max-width:none}.pv.f2 .d{inset:0 0 auto;translate:0 -36%}.tr input{scroll-margin-top:290px}.tr>div{display:contents}.tr{gap:14px}}
+@media(max-width:820px){.cv{grid-template-columns:minmax(0,1fr)}.pv.f2{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:3;aspect-ratio:4/2.25;max-width:none}.pv.f2 .d{inset:0 0 auto;translate:0 -36%}.tr input{scroll-margin-top:236px}.tr>div{display:contents}.tr{gap:14px}}
 @media(max-width:560px){.set{display:block;width:50px;height:50px;top:24%}.cap{grid-template-columns:minmax(0,1fr)}.cap button{grid-template-columns:84px minmax(0,1fr)}.cap img{width:84px;aspect-ratio:4/5}.sb{grid-template-columns:minmax(0,1fr)}.anda{gap:8px}.anda button{padding:8px 16px}.anda span{min-width:0;flex:1}.ab p{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.vg.vz{animation:none}}
 .fig .meu{color:var(--tin)}
@@ -83,7 +80,7 @@ summary{list-style:none;display:flex;justify-content:space-between;gap:16px;alig
 #msg{background:none;border-radius:0;padding:16px 0 0;margin-top:16px;border-top:2px dashed #2A154050;max-width:none;overflow-wrap:anywhere}
 @media(max-width:940px){#bloco .sb{grid-template-columns:1fr 1fr}.op{grid-template-columns:minmax(0,1fr)}.op button{min-height:0}}
 @media(max-width:560px){.dois{grid-template-columns:minmax(0,1fr);gap:22px}#bloco .sb{grid-template-columns:minmax(0,1fr)}}
-.hc{font-size:clamp(28px,3.2vw,36px);margin:clamp(38px,5vw,58px) 0 10px}.lendo{font:900 clamp(24px,2.6vw,30px)/1.15 San,"Sansita Swashed",serif;margin-bottom:12px;scroll-margin-top:84px}
+.hc{font-size:clamp(28px,3.2vw,36px);margin:clamp(38px,5vw,58px) 0 10px}.lendo{font:900 clamp(24px,2.6vw,30px)/1.15 San,"Sansita Swashed",serif;margin-bottom:12px;scroll-margin-top:20px}
 .hc+.dica{margin-bottom:16px}.hv{font:900 clamp(22px,2.4vw,27px)/1.15 San,"Sansita Swashed",serif;margin:26px 0 4px}.sv{margin:0 0 14px;font-size:17px;max-width:60ch}.cv8{background:var(--rx);color:var(--cr);border-radius:15px;padding:22px 20px;display:flex;flex-direction:column;justify-content:center;gap:12px;text-decoration:none;font-size:17px;line-height:1.4}.cv8 b{font:900 clamp(24px,2.4vw,31px)/1.1 San,"Sansita Swashed",serif;color:var(--am);margin:0}.cap .cv8 span{padding:0}.cv8 u{color:var(--am)!important}
 .carta{padding-bottom:16px!important}.cap{grid-template-columns:repeat(4,minmax(0,1fr))}.cap button{grid-template-columns:minmax(0,1fr)!important;align-content:start;gap:10px}.cap img{width:100%!important;aspect-ratio:4/5!important}.cap span{padding:0 6px 8px}
 .st{position:relative;flex:none;width:min(290px,74vw);aspect-ratio:9/16;scroll-snap-align:start;margin-right:16px;border-radius:16px;overflow:hidden;background:var(--tin)}.st>img,.st video{width:100%!important;height:100%!important;object-fit:cover;display:block;margin:0!important;border-radius:0}
@@ -112,10 +109,17 @@ summary{list-style:none;display:flex;justify-content:space-between;gap:16px;alig
 @media(max-width:820px){.va{grid-template-columns:minmax(0,1fr)}.va h2{font-size:clamp(44px,14vw,84px)}.vq img{max-width:min(360px,88%)}.nu{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){#bloco{transition:none}.pa.v,.vq img.v{animation:none}}
 .ac{font-size:19px;margin-top:12px}
+/* topo: portal de entrada do bloco */
+html{background:#9B42A3}.po{position:relative;overflow:hidden;background:#9B42A3}.po picture{display:block}.po img{display:block;width:100%;height:min(51vw,80vh);object-fit:cover;object-position:50% 8%}
+.po i{position:absolute;top:-24px;left:var(--x);width:9px;height:14px;background:var(--c);border-radius:1px;animation:cai var(--t) linear var(--d) infinite}@keyframes cai{to{transform:translate(46px,min(760px,86vh)) rotate(760deg)}}
+.ab{position:relative;padding-top:74px!important}.ab::before{content:"";position:absolute;inset:0 0 auto;height:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='210' height='40'%3E%3Cpath d='M0 3H210' stroke='%23FFF6DF' stroke-width='3'/%3E%3Cpath d='M4 3h22v31l-11-9-11 9z' fill='%23FFC93C'/%3E%3Cpath d='M34 3h22v31l-11-9-11 9z' fill='%23E23A78'/%3E%3Cpath d='M64 3h22v31l-11-9-11 9z' fill='%2312A5A0'/%3E%3Cpath d='M94 3h22v31l-11-9-11 9z' fill='%23EE5A2A'/%3E%3Cpath d='M124 3h22v31l-11-9-11 9z' fill='%233E7FDB'/%3E%3Cpath d='M154 3h22v31l-11-9-11 9z' fill='%23FFF6DF'/%3E%3Cpath d='M184 3h22v31l-11-9-11 9z' fill='%232FA84F'/%3E%3C/svg%3E") 50% 0 repeat-x}.ab .i{align-items:center}.ab .bs{margin-top:0}.ab p{font-size:clamp(20px,1.9vw,24px)}
+.vis{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:700px){.po img{height:auto;aspect-ratio:1080/1590;object-position:50% 0}}
+@media(prefers-reduced-motion:reduce){.po i{display:none}}
 </style>
-<header><img src="img/unidos-do-dichava-horizontal.svg" alt="Unidos do Dichava"><nav aria-label="Seções"><a href="#datas">Linha do tempo</a><a href="#trio">Seu logo</a><a href="#participar">Participar</a><a href="#duvidas">Dúvidas</a></nav></header>
+<header class="po"><h1 class="vis">Unidos do Dichava. Vamos juntos neste carnaval?</h1><picture><source media="(max-width:700px)" srcset="img/portal-celular.webp" width="1080" height="1590"><img src="img/portal.webp" width="2400" height="1222" alt="Portal de carnaval feito de papel, com o logo do Unidos do Dichava e uma faixa: Vamos juntos neste carnaval? Embaixo, o bloco passa com música e sombrinhas." fetchpriority="high"></picture><div aria-hidden="true"><i style="--x:4%;--c:#E23A78;--t:9s;--d:0s"></i><i style="--x:13%;--c:#FFC93C;--t:12s;--d:-5s"></i><i style="--x:22%;--c:#12A5A0;--t:10s;--d:-8s"></i><i style="--x:31%;--c:#FFF6DF;--t:13s;--d:-2s"></i><i style="--x:42%;--c:#EE5A2A;--t:11s;--d:-6s"></i><i style="--x:52%;--c:#FFC93C;--t:14s;--d:-11s"></i><i style="--x:61%;--c:#3E7FDB;--t:10s;--d:-3s"></i><i style="--x:70%;--c:#E23A78;--t:12s;--d:-9s"></i><i style="--x:79%;--c:#FFF6DF;--t:9s;--d:-6s"></i><i style="--x:87%;--c:#12A5A0;--t:13s;--d:-1s"></i><i style="--x:95%;--c:#FFC93C;--t:11s;--d:-7s"></i></div></header>
 <main>
-<section class="b rx ab"><div class="i"><div><h1>Vamos juntos<br>neste carnaval?</h1></div><div><p>O Unidos do Dichava é um bloco de cuidado no Instagram, feito para quem vai para a rua. A gente queria vocês com a gente.</p><div class="bs"><a class="bt" href="#trio">Ver como fica o logo</a><a class="bt s" href="#participar">Escolher como participar</a></div></div></div></section>
+<section class="b rx ab"><div class="i"><div><p>O Unidos do Dichava é um bloco de cuidado no Instagram, feito para quem vai para a rua. A gente queria vocês com a gente.</p></div><div class="bs"><a class="bt" href="#trio">Ver como fica o logo</a><a class="bt s" href="#participar">Escolher como participar</a></div></div></section>
 <section class="des" aria-label="O desfile das alas"><p class="dica"><svg class="mao" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 11V4.6a1.6 1.6 0 0 1 3.2 0V10l5.9 1.2a2.4 2.4 0 0 1 1.9 2.7l-.7 4.7A4 4 0 0 1 15.3 22h-3a4 4 0 0 1-3.1-1.5l-4.6-5.8a1.5 1.5 0 0 1 2.2-2L9 14.4z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M6.6 6.5a4.4 4.4 0 1 1 8 0"/></svg><span>Arraste para o lado para ver todos os trios</span></p><div class="fx" id="fx" tabindex="0"></div><button class="set a" id="a1" aria-label="Voltar no desfile">‹</button><button class="set p" id="p1" aria-label="Seguir no desfile">›</button></section>
 <section class="b" id="bloco"><div class="i"><div class="va"><div><h2><span>Vou ali</span><span class="pa" id="pa">pro bloco</span><span>e volto bem</span></h2><p class="dica"><svg class="mao" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 11V4.6a1.6 1.6 0 0 1 3.2 0V10l5.9 1.2a2.4 2.4 0 0 1 1.9 2.7l-.7 4.7A4 4 0 0 1 15.3 22h-3a4 4 0 0 1-3.1-1.5l-4.6-5.8a1.5 1.5 0 0 1 2.2-2L9 14.4z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M6.6 6.5a4.4 4.4 0 1 1 8 0"/></svg>Toque em um rolê e veja a dica</p><div class="ro" id="ro" role="group" aria-label="Rolês da campanha"></div></div>
 <div class="vq"><img id="vi" src="img/kit-2.webp" alt="Tela do carrossel Vou ali pro bloco"><button type="button" class="bt" id="vb">Ver o carrossel inteiro</button></div></div>
@@ -200,7 +204,7 @@ const passo=c=>c.firstElementChild.getBoundingClientRect().width,anda=(c,d)=>c.s
 liga=(c,a,p,f)=>{$(a).onclick=()=>anda(c,-1);$(p).onclick=()=>anda(c,1);c.onkeydown=e=>{if(e.target===c&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();anda(c,e.key==='ArrowRight'?1:-1)}};
 const v=()=>{if(!$(a))return;$(a).disabled=c.scrollLeft<4;$(p).disabled=c.scrollLeft+c.clientWidth>c.scrollWidth-4;f&&f(c)};c.addEventListener('scroll',v,{passive:true});addEventListener('resize',v);return v};
 const vai=i=>$(i).scrollIntoView();
-/* o menu rola a página sem trocar o endereço */
+/* os botões rolam a página sem trocar o endereço */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&$(a.getAttribute('href').slice(1))){e.preventDefault();vai(a.getAttribute('href').slice(1))}});
 /* desfile */
 const alt=['Estandarte do Unidos do Dichava',...A.map(a=>'Trio da Ala '+a[0]),'Placas com os três passos para entrar','Boneco gigante do Dichavaldo: vem com a gente'];

@@ -51,3 +51,7 @@ Mesma rua de papel, com telas reais do app e do painel em `rua/lan/` (nomes e va
 ## Foto de perfil de ano novo
 
 `perfil.js` é a cena (Dichavaldo de camisa branca, tiara 2027, fogos de papel). Depois do `junta.sh`: `python3 junta-perfil.py && node prova-p.js 1620 32 saida.png`. Para outro ano, troque os algarismos em `T4`. Pronta em `rua/perfil-e/`.
+
+## Portal do topo da página de parceiros
+
+`topo.js` é a cena (portal com o logo, a faixa e o bloco passando), na mesma rua do desfile. `python3 junta-topo.py`, depois uma fatia por processo: `node prova-topo.js 1 36 tg 36`, `44` e `52`. `python3 cola-topo.py tg portal.png` junta as três para o computador; no celular vai só a fatia do meio.
