@@ -124,3 +124,15 @@ def toca_frevo(TOT,Z=(0,0)):
             for j,ch in enumerate(c):frevo(b+j*2,ch)
         if i%2==0:prato(b,92)
         b+=8;i+=1
+# ── "vou ali e volto bem": marchinha do anúncio de abertura
+V1="C5 .5 F5 .5 A5 1 r .5 A5 .5 G5 .5 F5 .5 D5 .5 G5 .5 Bb5 1 r .5 Bb5 .5 A5 .5 G5 .5 C5 .5 E5 .5 G5 .5 Bb5 .5 D6 1 C6 .5 Bb5 .5 A5 .5 G5 .5 E5 .5 G5 .5 F5 1.5 r .5"
+V1c="F F Gm Gm C7 C7 C7 F".split()
+V2="A5 .75 A5 .25 A5 .5 C6 .5 Bb5 1 D6 1 G5 .75 G5 .25 G5 .5 Bb5 .5 A5 1 G5 1 F5 .5 A5 .5 D6 .5 C6 .5 Bb5 .5 D6 .5 F6 1 E6 .5 D6 .5 Bb5 .5 G5 .5 F5 1.5 r .5"
+V2c="F Bb C7 C7 Dm Bb C7 F".split()
+def toca_vouali(TOT):
+    PROG[CV]=25;b=0;i=0
+    L=[(V1,V1c,[(TR1,0,1)]),(V1,V1c,[(TR1,0,1),(CL,0,.7),(TB1,-12,.7)]),(V2,V2c,[(SX,0,1),(TR1,0,.7),(PI,12,.45)]),(V2,V2c,[(CL,0,1),(PI,12,.6),(SX,-12,.8)]),(V1,V1c,[(TR1,0,1.05),(TR3,-12,.8),(CL,12,.6),(SX,0,.7)])]
+    while b<TOT+2:
+        a,c,l=L[i%5];mel(a,b,l,100,.82)
+        for j,ch in enumerate(c):marcha(b+j*2,ch)
+        prato(b,88);b+=16;i+=1

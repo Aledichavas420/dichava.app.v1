@@ -42,6 +42,13 @@ Mesma rua de papel, com telas reais do app e do painel em `rua/lan/` (nomes e va
 - Prova: `python3 junta-mesa.py && node prova-v.js x .5 pasta 2 7 12`. Final: `python3 trilha-mesa.py && bash painel.sh`. A trilha é composição própria.
 - `rua/captura-telas.js` é o que tirou as telas, com o app em modo demonstração.
 
+## Anúncio de abertura: "Vou ali e volto bem" (18 de janeiro)
+
+Uma caminhada só, sem cortes: sai de casa, acha a turma no portal, atravessa o bloco, o app vira carro alegórico e a pessoa volta para casa ao amanhecer. Não cita substância, porque é a peça que vai ser impulsionada. Substitui o vídeo antigo de `../reel/sermao*`.
+
+- `rua/vouali.js` é a cena (casa, caminhos, câmera, telas do app, cartão final). Textos, hora do dia e sons ficam em `roteiros2.json`, tema `vouali`. A música é a última de `musicas.py`.
+- Prova: `python3 junta-mundos.py && node prova-m.js vouali .5 pasta 2 7 12`. Final: `python3 som2.py vouali && bash tudo-m.sh vouali`.
+
 ## Passou mal: o que escrever
 
 - Regra da campanha: "Procure um posto médico".
