@@ -14,6 +14,7 @@
     - `som.py tema` faz a trilha: a marchinha de `../../reel/marchinha.py` acelera, abafa, balança ou para junto com o coração (precisa de scipy, mido e fluidsynth).
     - Como fazer: `python3 junta-bon.py`, `node prova-b.js figado .5 pasta 3 10 20` para ver quadros soltos, `python3 som.py figado` e `bash tudo-bon.sh figado` para o vídeo final (1080 x 1920, 30 quadros por segundo). Precisa de `papel.js` em `../pop/`, dos logos e do `three.module.min.js` na pasta.
     - O cartão final tem três espaços de logo. Revisar os textos com profissional de saúde antes de postar.
+  - `feriado.js`: os quatro lembretes do feriado ("Vou ali beber água e já volto", um lugar e uma hora do dia para cada) e a quarta de cinzas ("Como você tá?", post e stories). Entram pela variável `LEM` (`agua`, `comida`, `turma`, `descanso`, `cinzas`, `cinzasp`); `feriado.sh` faz as seis telas altas em `fer/`. O post de `cinzasp` é o recorte de 1080 x 1350 a partir de y = 470.
   - `final.sh` renderiza as três em tamanho final (uns 8 minutos).
 - `bloco/`: logo e identidade do bloco Unidos do Dichava. `logo.py` gera os vetores (precisa de fonttools e brotli).
 - `car-dados.js` e `car.html`: primeira versão, um objeto e um cartão por slide. O layout foi recusado; os textos servem de base.

@@ -53,7 +53,7 @@ if(KIT){const g=new T.Group(),fe=K('#1F3B34');const p=M(new T.CylinderGeometry(.
  poe(g,36.1,0,-.6)}
 
 /* lampiões de rua, do entardecer em diante */
-if(!TER&&!SAL)for(const x of DES||MIX_||NOVO?[8,16,24,32,40,48,56,64]:KIT?[32.35,39.95,48.0,64.1]:[.15,8.1,16.05,32.6,40.0,48.05,64.1]){const g=new T.Group(),fe=K('#1B2A33'),p=M(new T.CylinderGeometry(.06,.1,5.2,12),fe);p.position.y=2.6;g.add(p);const b=M(new T.CylinderGeometry(.22,.32,.5,14),fe);b.position.y=.25;g.add(b);const l=new T.Mesh(new T.CylinderGeometry(.2,.13,.5,6),luzM('#FFD08A',1.2+2.2*noite(x)));l.position.y=5.45;g.add(l);const h=M(new T.ConeGeometry(.32,.3,6),fe);h.position.y=5.85;g.add(h);const q=M(new T.SphereGeometry(.06,10,8),fe);q.position.y=6.05;g.add(q);poe(g,x,0,-2.3)}
+if(!TER&&!SAL&&!(LEM&&PRA))for(const x of DES||MIX_||NOVO?[8,16,24,32,40,48,56,64]:KIT?[32.35,39.95,48.0,64.1]:[.15,8.1,16.05,32.6,40.0,48.05,64.1]){const g=new T.Group(),fe=K('#1B2A33'),p=M(new T.CylinderGeometry(.06,.1,5.2,12),fe);p.position.y=2.6;g.add(p);const b=M(new T.CylinderGeometry(.22,.32,.5,14),fe);b.position.y=.25;g.add(b);const l=new T.Mesh(new T.CylinderGeometry(.2,.13,.5,6),luzM('#FFD08A',1.2+2.2*noite(x)));l.position.y=5.45;g.add(l);const h=M(new T.ConeGeometry(.32,.3,6),fe);h.position.y=5.85;g.add(h);const q=M(new T.SphereGeometry(.06,10,8),fe);q.position.y=6.05;g.add(q);poe(g,x,0,-2.3)}
 
 /* ══ 6. tapume com lambe-lambe ══ */
 if(KIT){const g=new T.Group(),W=7.9,H=6.5,ma=['#8A6242','#7C5638','#966C4A'];for(let i=0;i<14;i++){const a=caixa(W/14-.02,H+(i%3)*.08,.12,K(ma[i%3]));a.position.set(-W/2+(i+.5)*W/14,H/2,0);g.add(a)}
@@ -90,7 +90,7 @@ if(KIT)await boneco(60.1,(x,w,h)=>tit(x,'Manda no grupo',w/2,232,158,{c:'#FFF6DF
 /*AMIGO*/
 /* ══ quem está na rua ══ */
 /* [tipo,x,z,escala,lado] */
-(DES||MIX_?GDES:NOVO?GLUG:KIT?[[3,.75,.9,.86,1],[1,7.55,.8,.86,-1],[0,8.35,1.4,.9,1],[2,1.6,1.9,.84,1],[11,6.35,2.0,.84,-1],[4,2.9,3.0,.82,1],[6,5.2,3.1,.82,1],
+(DES||MIX_?GDES:LEM?LG_:NOVO?GLUG:KIT?[[3,.75,.9,.86,1],[1,7.55,.8,.86,-1],[0,8.35,1.4,.9,1],[2,1.6,1.9,.84,1],[11,6.35,2.0,.84,-1],[4,2.9,3.0,.82,1],[6,5.2,3.1,.82,1],
  [5,16.0,1.0,.88,-1],[9,9.4,2.6,.84,1],[8,14.7,2.9,.82,-1],[10,11.2,3.6,.8,1],
  [2,16.75,.6,.88,1],[7,23.6,.5,.88,-1],[10,24.35,1.2,.9,1],[6,18.3,2.6,.82,1],[4,21.7,2.7,.82,-1],
  [9,25.0,1.4,.86,1],[0,31.6,.9,.9,-1],[5,32.5,1.6,.86,1],[8,26.5,3.2,.8,1],[2,29.6,3.4,.8,-1],
@@ -106,7 +106,7 @@ if(KIT)await boneco(60.1,(x,w,h)=>tit(x,'Manda no grupo',w/2,232,158,{c:'#FFF6DF
  [3,56.7,1.4,.86,1],[2,57.8,2.6,.84,1],[11,62.5,2.2,.84,-1],[6,60.9,3.4,.82,1],[1,63.6,1.5,.86,-1],
  [8,64.6,2.4,.86,1],[4,66.2,3.2,.82,1],[7,71.3,3.2,.86,-1],[6,69.3,3.7,.82,-1]]).forEach(([i,x,z,s,f])=>pes(i,x,z,s,f));
 /* multidão de costas na frente, em contraluz */
-{const VT=VERT,cs=async(sk,c,h)=>svgT(`<g transform="translate(100 100)"><path d="M-62 120Q-62 44-24 38L24 38Q62 44 62 120V340H-62z" fill="${c}"/><path d="M10 40l14-2q38 6 38 82V340H22V120q8-40-12-80z" fill="${esc_(c)}"/><rect x="-13" y="12" width="26" height="34" fill="${sk}"/>${h}</g>`,200,VT?430:220,2.2),esc_=c=>{const n=parseInt(c.slice(1),16);return'#'+[16,8,0].map(k=>Math.round(((n>>k)&255)*.78).toString(16).padStart(2,'0')).join('')};
+if(!CIN){const VT=VERT,cs=async(sk,c,h)=>svgT(`<g transform="translate(100 100)"><path d="M-62 120Q-62 44-24 38L24 38Q62 44 62 120V340H-62z" fill="${c}"/><path d="M10 40l14-2q38 6 38 82V340H22V120q8-40-12-80z" fill="${esc_(c)}"/><rect x="-13" y="12" width="26" height="34" fill="${sk}"/>${h}</g>`,200,VT?430:220,2.2),esc_=c=>{const n=parseInt(c.slice(1),16);return'#'+[16,8,0].map(k=>Math.round(((n>>k)&255)*.78).toString(16).padStart(2,'0')).join('')};
  const H=[(c)=>`<circle cy="-12" r="40" fill="${c}"/>`,c=>`<path d="M-26-4q-4-44 26-44t26 44q2 22-26 24-28-2-26-24z" fill="${c}"/>`,c=>`<path d="M-26-4q-4-44 26-44t26 44q8 40 10 62H-36q2-22 10-62z" fill="${c}"/>`,c=>`<circle cx="0" cy="-58" r="16" fill="${c}"/><path d="M-26-4q-4-44 26-44t26 44q2 22-26 24-28-2-26-24z" fill="${c}"/>`,()=>`<ellipse cy="-14" rx="56" ry="16" fill="#D9AE5A"/><path d="M-28-16q0-36 28-36t28 36z" fill="#EFCB7E"/><path d="M-28-24h56v9h-56z" fill="#C8301C"/>`,c=>`<path d="M-26-4q-4-44 26-44t26 44q2 22-26 24-28-2-26-24z" fill="${c}"/><g fill="#E23A78"><circle cx="-24" cy="-34" r="11"/><circle cx="22" cy="-36" r="11"/></g><g fill="#FFC93C"><circle cx="-8" cy="-46" r="11"/><circle cx="8" cy="-46" r="9"/></g>`];
  const ps=['#5A3320','#8A5233','#B87A4E','#3E2318'],cb=['#1A1012','#2A1712','#1A1012','#4A2A18'],cr=['#7A1F4B','#1F5A6B','#8A4A14','#3E2C7A','#1F5A3E','#8A2A1C'],tx=[];for(let i=0;i<12;i++)tx.push(await cs(ps[i%4],cr[i%6],H[i%6](cb[i%4])));
  let x=-1;const r=rnd(63);let i=0;while(x<LG+1){const o=folha(tx[(i*5+(r()*3|0))%12],2.0,VT?4.3:2.2,.05,2);if(VT)poe(o,x,-.75-r()*.42,14.4+r()*.9,0,.92+r()*.16);else poe(o,x,-.62-r()*.42,6.4+r()*.9,0,.92+r()*.16);x+=1.05+r()*.75;i++}}
