@@ -85,7 +85,7 @@ const boneco=async(CX,f1,f2)=>{const g=new T.Group(),D=new T.Group();await dicha
  const t2=quad(5.2,1.3,(x,w,h)=>{x.fillStyle='#FFF6DF';x.beginPath();x.roundRect(0,0,w,h,26);x.fill();f2(x,w,h)},.08),F2=folha(t2,5.2,1.3,.06,3,.45);poe(F2,CX,2.06,1.0,0);F2.rotation.z=-.012;
  const t3=quad(3.0,.66,(x,w,h)=>{x.fillStyle='#FFCB45';x.beginPath();x.roundRect(0,0,w,h,20);x.fill();corpo(x,'dichava.app',w/2,102,86,w,{p:800})},.06),F3=folha(t3,3.0,.66,.06,3,.5);poe(F3,CX,1.4,1.1,0);F3.rotation.z=.018;
  for(const x of[CX-2.85,CX+2.85]){const p=M(new T.CylinderGeometry(.06,.07,5.1,10),K('#7A4A2A'));p.position.set(x,2.55,.7);cn.add(p);const b=M(new T.SphereGeometry(.13,12,10),K('#FFC93C'));b.position.set(x,5.1,.7);cn.add(b)}};
-if(KIT)await boneco(60.1,(x,w,h)=>tit(x,'Manda no grupo',w/2,232,158,{c:'#FFF6DF',so:'#5A0522'}),(x,w,h)=>corpo(x,'Alguém passou mal? Ligue 192|SAMU, de graça, 24 horas',w/2,122,82,w,{p:700,lh:1.22,c:'#8E1540'}));
+if(KIT)await boneco(60.1,(x,w,h)=>tit(x,'Manda no grupo',w/2,232,158,{c:'#FFF6DF',so:'#5A0522'}),(x,w,h)=>corpo(x,'Alguém passou mal?|Procure um posto médico',w/2,122,82,w,{p:700,lh:1.22,c:'#8E1540'}));
 
 /*AMIGO*/
 /* ══ quem está na rua ══ */

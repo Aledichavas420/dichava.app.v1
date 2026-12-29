@@ -10,7 +10,7 @@ c=r(c,"s.fragmentShader=GL+s","s.uniforms.uHora=m.userData.heroi?UHE:UH;s.fragme
 c=r(c,"s.vertexShader='varying float vWX;'+","s.vertexShader='varying float vWX;\\n'+")
 c=r(c,"const rem=m=>{","const UH={value:new T.Vector3(1,1,1)},UHE={value:new T.Vector3(1,1,1)};\nconst rem=m=>{")
 m=open('mundo.js',encoding='utf8').read().split('\n');imp=m[0];m='\n'.join(m[1:])
-m=r(m,"noite=x=>CHU?","noite=x=>1?.85:CHU?")
+m=r(m,"noite=x=>CIN?","noite=x=>1?.85:CIN?")
 m=r(m,"let LZ=1;const luzT=(t,f=1,o={})=>rem(","let LZ=1;const LT=[],luzT=(t,f=1,o={})=>regT(");m=m.replace("const LG=72,","const regT=m=>{LT.push([m,m.emissiveIntensity]);return rem(m)};const LG=72,",1)
 m=r(m,"poe(g,PRA?21.0:17.3,5.15,-15)","(window.SOLP=poe(g,0,5,-20,0,1.5))");m=r(m,"poe(l,DIA?57.55:16.2,4.35,-17)","(window.LUAP=poe(l,0,5,-20,0,1.5))")
 # estrelas e varais proprios

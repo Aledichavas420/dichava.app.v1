@@ -1310,7 +1310,7 @@
 25.6,
 "Sente, no ar livre,",
 "com alguém perto",
-"Longe de fogo. Caiu ou não acorda? 192"
+"Longe de fogo. Caiu ou não acorda? Chame o posto médico~Sem posto por perto? 192"
 ]
 ],
 "sons": [
@@ -2004,8 +2004,8 @@
 24.8,
 28.8,
 "Respira devagar?",
-"Ligue 192",
-"Vire de lado e fique junto até chegar ajuda"
+"Chame o posto médico",
+"Vire de lado e fique junto até chegar ajuda~Sem posto por perto? 192"
 ]
 ],
 "sons": [

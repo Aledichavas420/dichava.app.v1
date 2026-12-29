@@ -41,3 +41,9 @@ Mesma rua de papel, com telas reais do app e do painel em `rua/lan/` (nomes e va
 - `rua/mesa.js`: o vídeo "O painel novo". A papelada espalhada entra no notebook e o dia passa na janela. São 34 segundos.
 - Prova: `python3 junta-mesa.py && node prova-v.js x .5 pasta 2 7 12`. Final: `python3 trilha-mesa.py && bash painel.sh`. A trilha é composição própria.
 - `rua/captura-telas.js` é o que tirou as telas, com o app em modo demonstração.
+
+## Passou mal: o que escrever
+
+- Regra da campanha: "Procure um posto médico".
+- Pessoa que não acorda, desmaia, convulsiona ou respira devagar: "Chame o posto médico mais perto" e, em letra menor, "Sem posto por perto? 192".
+- `car-dados.js` é a versão recusada e ainda tem os textos antigos. Não copie o 192 de lá.
