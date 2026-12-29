@@ -47,3 +47,7 @@ Mesma rua de papel, com telas reais do app e do painel em `rua/lan/` (nomes e va
 - Regra da campanha: "Procure um posto médico".
 - Pessoa que não acorda, desmaia, convulsiona ou respira devagar: "Chame o posto médico mais perto" e, em letra menor, "Sem posto por perto? 192".
 - `car-dados.js` é a versão recusada e ainda tem os textos antigos. Não copie o 192 de lá.
+
+## Foto de perfil de ano novo
+
+`perfil.js` é a cena (Dichavaldo de camisa branca, tiara 2027, fogos de papel). Depois do `junta.sh`: `python3 junta-perfil.py && node prova-p.js 1620 32 saida.png`. Para outro ano, troque os algarismos em `T4`. Pronta em `rua/perfil-e/`.
