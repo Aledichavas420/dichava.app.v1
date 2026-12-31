@@ -62,3 +62,7 @@ Uma caminhada só, sem cortes: sai de casa, acha a turma no portal, atravessa o 
 ## Portal do topo da página de parceiros
 
 `topo.js` é a cena (portal com o logo, a faixa e o bloco passando), na mesma rua do desfile. `python3 junta-topo.py`, depois uma fatia por processo: `node prova-topo.js 1 36 tg 36`, `44` e `52`. `python3 cola-topo.py tg portal.png` junta as três para o computador; no celular vai só a fatia do meio.
+
+## Imagens dos objetivos na página de parceiros
+
+`landing/parceiros/img/objetivo-1.webp` a `-3.webp` são quadros da cena `vouali` sem texto (2.1, 7.6 e 28.3 s), cortados em 1080x1010. Para tirar o texto, esvazie a lista `TX` no começo de `window.quadro` em uma cópia do `mun.js`.
